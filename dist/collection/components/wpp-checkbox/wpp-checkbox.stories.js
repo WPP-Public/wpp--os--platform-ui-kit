@@ -17,7 +17,7 @@ export default {
   },
 };
 export const NoLabel = {
-  render: args => html ` <wpp-checkbox-v4-7-0
+  render: args => html ` <wpp-checkbox-v4-8-0
       @click="${() => console.log('checkbox clicked')}"
       .disabled="${args.disabled}"
       .checked="${args.checked}"
@@ -26,7 +26,7 @@ export const NoLabel = {
       .message="${args.message}"
       .messageType="${args.messageType}"
       .ariaProps="${args.ariaProps}"
-    ></wpp-checkbox-v4-7-0>`,
+    ></wpp-checkbox-v4-8-0>`,
   args: {
     disabled: false,
     checked: false,
@@ -38,7 +38,7 @@ export const NoLabel = {
   },
 };
 export const WithLabel = {
-  render: args => html ` <wpp-checkbox-v4-7-0
+  render: args => html ` <wpp-checkbox-v4-8-0
       @click="${() => console.log('checkbox clicked')}"
       .disabled="${args.disabled}"
       .checked="${args.checked}"
@@ -48,7 +48,7 @@ export const WithLabel = {
       .message="${args.message}"
       .messageType="${args.messageType}"
       .labelConfig="${args.labelConfig}"
-    ></wpp-checkbox-v4-7-0>`,
+    ></wpp-checkbox-v4-8-0>`,
   args: {
     disabled: false,
     checked: false,

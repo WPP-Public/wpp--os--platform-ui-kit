@@ -13,7 +13,7 @@ describe('wpp-hue-slider', () => {
   const setup = async (hue) => {
     const page = await newSpecPage({
       components: [HueSlider],
-      template: () => h("wpp-hue-slider-v4-7-0", { hue: hue, label: "Hue" }),
+      template: () => h("wpp-hue-slider-v4-8-0", { hue: hue, label: "Hue" }),
     });
     const slider = page.root?.shadowRoot?.querySelector('[role="slider"]');
     const emitted = [];

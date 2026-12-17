@@ -81,10 +81,10 @@ export class WppMoreButton {
     return mergeLocales(LOCALES_DEFAULTS, this.locales);
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), disabled: this.disabled || this.loading, name: this.name, type: "button", "data-testid": "wpp-more-button", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, this.loading && !this.disabled ? (h("wpp-spinner-v4-7-0", { size: "s" })) : (h("wpp-icon-more-v4-7-0", { direction: 'horizontal' })))));
+    return (h(Host, { class: this.hostCssClasses(), onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), disabled: this.disabled || this.loading, name: this.name, type: "button", "data-testid": "wpp-more-button", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, this.loading && !this.disabled ? (h("wpp-spinner-v4-8-0", { size: "s" })) : (h("wpp-icon-more-v4-8-0", { direction: 'horizontal' })))));
   }
   static get is() { return "wpp-more-button"; }
-  static get registryIs() { return "wpp-more-button-v4-7-0"; }
+  static get registryIs() { return "wpp-more-button-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

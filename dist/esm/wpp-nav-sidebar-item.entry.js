@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host, g as getElement } from './index-a0877c3d.js';
 import { W as WrappedSlot } from './WrappedSlot-ed0f29d7.js';
-import { g as getSlotEmptyStates, e as truncate, k as transformToVersionedTag } from './utils-711e1d1b.js';
+import { g as getSlotEmptyStates, e as truncate, k as transformToVersionedTag } from './utils-83b264f3.js';
 import './consts-744c144f.js';
 
 const tooltipConfig = {
@@ -76,7 +76,7 @@ const WppNavSidebarItem = class {
       'wpp-nav-sidebar-item': true,
     });
     this.fullLabelProps = () => (this.isLabelTruncated ? { 'aria-describedby': FULL_LABEL_ID } : {});
-    this.item = () => (h(Fragment, null, h(WrappedSlot, { name: "icon-start", wrapperClass: "icon-wrapper", class: "slot-icon-start-fallback", onSlotchange: this.updateSlotData }), h("p", { class: this.labelCssClasses(), part: "label" }, this.isLabelTruncated ? truncate(this.label, this.maxLabelLength) : this.label), this.isLabelTruncated && (h("span", { id: FULL_LABEL_ID, hidden: true }, this.label)), h(WrappedSlot, { name: "icon-end", wrapperClass: this.iconEndCssClasses(), class: "slot-icon-end-fallback" }, this.extended && h("wpp-icon-chevron-v4-7-0", { class: "extended-icon", size: "m", part: "icon-chevron", "aria-hidden": "true" }))));
+    this.item = () => (h(Fragment, null, h(WrappedSlot, { name: "icon-start", wrapperClass: "icon-wrapper", class: "slot-icon-start-fallback", onSlotchange: this.updateSlotData }), h("p", { class: this.labelCssClasses(), part: "label" }, this.isLabelTruncated ? truncate(this.label, this.maxLabelLength) : this.label), this.isLabelTruncated && (h("span", { id: FULL_LABEL_ID, hidden: true }, this.label)), h(WrappedSlot, { name: "icon-end", wrapperClass: this.iconEndCssClasses(), class: "slot-icon-end-fallback" }, this.extended && h("wpp-icon-chevron-v4-8-0", { class: "extended-icon", size: "m", part: "icon-chevron", "aria-hidden": "true" }))));
     // The disclosure toggle for a group of sub-items (W3C ARIA APG): a keyboard-operable button
     // exposing its open state. DOM focus sits here rather than on the host, so assistive tech
     // announces a real control instead of a nameless custom element.
@@ -97,7 +97,7 @@ const WppNavSidebarItem = class {
         this.tooltipInstance = instance;
       },
     };
-    this.renderItemWithTooltip = () => (h("wpp-tooltip-v4-7-0", { text: this.label, config: this.itemTooltipConfig, part: "tooltip" }, this.extended ? this.extendedItem() : this.linkItem()));
+    this.renderItemWithTooltip = () => (h("wpp-tooltip-v4-8-0", { text: this.label, config: this.itemTooltipConfig, part: "tooltip" }, this.extended ? this.extendedItem() : this.linkItem()));
     this.renderItem = () => {
       const currentMaxLengthLabel = this.extended ? this.maxTitleLengthWithSubItems : this.maxTitleLengthWithoutSubItems;
       const isNeedToTruncate = this.label.length > currentMaxLengthLabel;
@@ -154,9 +154,9 @@ const WppNavSidebarItem = class {
     return this.label.length > this.maxLabelLength;
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), exportparts: "label, icon-chevron, extended-item, link-item, tooltip, title, divider, icon-start, icon-end, ws-inner, icon-start, icon-end, ws-wrapper" }, this.groupTitle && (h("p", { class: "group-title", part: "title" }, this.groupTitle)), this.renderItem(), this.divide && h("wpp-divider-v4-7-0", { class: "slot-divider-fallback", part: "divider" })));
+    return (h(Host, { class: this.hostCssClasses(), exportparts: "label, icon-chevron, extended-item, link-item, tooltip, title, divider, icon-start, icon-end, ws-inner, icon-start, icon-end, ws-wrapper" }, this.groupTitle && (h("p", { class: "group-title", part: "title" }, this.groupTitle)), this.renderItem(), this.divide && h("wpp-divider-v4-8-0", { class: "slot-divider-fallback", part: "divider" })));
   }
-  static get registryIs() { return "wpp-nav-sidebar-item-v4-7-0"; }
+  static get registryIs() { return "wpp-nav-sidebar-item-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "active": ["handleActiveChange"]

@@ -22,7 +22,7 @@ describe('wpp-autocomplete', () => {
     const renderAutocompleteWithLabel = async (disabled = false) => {
       const page = await newSpecPage({
         components: [WppAutocomplete, WppLabel, WppInternalLabel],
-        template: () => h("wpp-autocomplete-v4-7-0", { disabled: disabled, labelConfig: { text: 'Autocomplete label' } }),
+        template: () => h("wpp-autocomplete-v4-8-0", { disabled: disabled, labelConfig: { text: 'Autocomplete label' } }),
       });
       await page.waitForChanges();
       return {
@@ -320,7 +320,7 @@ describe('wpp-autocomplete', () => {
       const getItemKey = (v) => v?.id;
       const page = await newSpecPage({
         components: [WppAutocomplete],
-        template: () => h("wpp-autocomplete-v4-7-0", { type: "extended", multiple: true, getItemKey: getItemKey }),
+        template: () => h("wpp-autocomplete-v4-8-0", { type: "extended", multiple: true, getItemKey: getItemKey }),
       });
       const inst = page.rootInstance;
       const spyUpdate = (inst.updatePlaceholderText = jest.fn());
@@ -878,7 +878,7 @@ describe('wpp-autocomplete', () => {
       const renderWith = async (props) => {
         const page = await newSpecPage({
           components: [WppAutocomplete, WppInput],
-          template: () => h("wpp-autocomplete-v4-7-0", { list: FRUITS, ...props }),
+          template: () => h("wpp-autocomplete-v4-8-0", { list: FRUITS, ...props }),
         });
         return { page, input: page.root?.shadowRoot?.querySelector('wpp-input')?.shadowRoot?.querySelector('input') };
       };
@@ -909,7 +909,7 @@ describe('wpp-autocomplete', () => {
       const renderOpen = async () => {
         const page = await newSpecPage({
           components: [WppAutocomplete, WppInput],
-          template: () => (h("wpp-autocomplete-v4-7-0", { list: [
+          template: () => (h("wpp-autocomplete-v4-8-0", { list: [
               { value: 'a', label: 'Apple' },
               { value: 'b', label: 'Banana' },
             ] })),

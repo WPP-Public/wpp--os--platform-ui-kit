@@ -26,6 +26,7 @@ export * from './components/wpp-full-screen-modal/types';
 export * from './components/wpp-grid/types';
 export * from './components/wpp-handle/types';
 export * from './components/wpp-inline-edit/types';
+export * from './components/wpp-inline-message/types';
 export * from './components/wpp-input/types';
 export * from './components/wpp-label/types';
 export * from './components/wpp-list-item/types';

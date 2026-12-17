@@ -130,14 +130,14 @@ const WppRadio = /*@__PURE__*/ proxyCustomElement(class WppRadio extends HTMLEle
   }
   render() {
     if (this.decorative) {
-      return (h(Host, { class: this.hostCssClasses(), "aria-hidden": "true", role: "presentation", tabindex: "-1", exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-7-0", { class: this.labelCssClasses(), part: "label" }, h("div", { class: "circle", part: "circle" }))));
+      return (h(Host, { class: this.hostCssClasses(), "aria-hidden": "true", role: "presentation", tabindex: "-1", exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-8-0", { class: this.labelCssClasses(), part: "label" }, h("div", { class: "circle", part: "circle" }))));
     }
     // Each radio's input sits in its own shadow root, so a required radio in a group is a one-option required group
     // of its own: every unchecked one reports itself invalid even once a sibling is checked.
     const isRequired = this.required && !this.isGroupItem;
     // The label names the input through its id, so a radio without a name still needs one
     const inputId = this.name || 'wpp-radio';
-    return (h(Host, { class: this.hostCssClasses(), onKeyUp: this.onKeyUp, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown, exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-7-0", { class: this.labelCssClasses(), typography: "s-body", htmlFor: inputId, disabled: this.disabled, optional: !this.required && !this.isGroupItem, config: this.labelConfig, onClick: this.onClick, tooltipConfig: {
+    return (h(Host, { class: this.hostCssClasses(), onKeyUp: this.onKeyUp, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown, exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-8-0", { class: this.labelCssClasses(), typography: "s-body", htmlFor: inputId, disabled: this.disabled, optional: !this.required && !this.isGroupItem, config: this.labelConfig, onClick: this.onClick, tooltipConfig: {
         ...{
           onCreate: (instance) => {
             this.tippyInstance = instance;
@@ -147,10 +147,10 @@ const WppRadio = /*@__PURE__*/ proxyCustomElement(class WppRadio extends HTMLEle
         ...this.labelTooltipConfig,
       }, part: "label" }, h("input", { class: this.inputCssClasses(), type: "radio", name: this.name, id: inputId, value: this.value, disabled: this.disabled, checked: this.checked, required: isRequired, autoFocus: this.autoFocus, ref: inputRef => (this.inputRef = inputRef), "aria-label": this.ariaProps.label, "aria-required": isRequired.toString(), tabindex: this.disabled ? '-1' : this.index, part: "input" }), h("div", { class: "circle", part: "circle" }))));
   }
-  static get registryIs() { return "wpp-radio-v4-7-0"; }
+  static get registryIs() { return "wpp-radio-v4-8-0"; }
   get host() { return this; }
   static get style() { return wppRadioCss; }
-}, [1, "wpp-radio", "wpp-radio-v4-7-0", {
+}, [1, "wpp-radio", "wpp-radio-v4-8-0", {
     "name": [1],
     "value": [1032],
     "checked": [1540],
@@ -173,44 +173,44 @@ function defineCustomElement() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-radio-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-internal-label-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-label-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-radio-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-internal-label-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-label-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-radio-v4-7-0":
+    case "wpp-radio-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppRadio);
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-internal-label-v4-7-0":
+    case "wpp-internal-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-label-v4-7-0":
+    case "wpp-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$1();
       }

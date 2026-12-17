@@ -102,9 +102,12 @@ export declare class WppButton {
    */
   readonly wppFocus: EventEmitter<FocusEvent>;
   /**
-   * Method that sets focus on the native button.
+   * Method that sets focus on the native button. The keyboard focus ring shows unless `focusVisible` is
+   * false, which suits focus moved in response to a pointer press.
    */
-  setFocus(): Promise<void>;
+  setFocus(options?: {
+    focusVisible?: boolean;
+  }): Promise<void>;
   onUpdateAriaProps(): void;
   connectedCallback(): void;
   disconnectedCallback(): void;

@@ -76,12 +76,12 @@ export class OpacitySlider {
     window.addEventListener('mousemove', this.handleMouseMove);
   }
   render() {
-    return (h(Host, { class: "wpp-opacity-slider" }, h("div", { class: "slider-container" }, h("wpp-icon-transparent-v4-7-0", { class: "checkerboard" }), h("canvas", null), h("div", { class: "marker", role: "slider", tabIndex: 0, "aria-label": this.label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(this.opacity * 100), "aria-valuetext": `${Math.round(this.opacity * 100)}%`, onKeyDown: this.handleKeyDown, style: {
+    return (h(Host, { class: "wpp-opacity-slider" }, h("div", { class: "slider-container" }, h("wpp-icon-transparent-v4-8-0", { class: "checkerboard" }), h("canvas", null), h("div", { class: "marker", role: "slider", tabIndex: 0, "aria-label": this.label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(this.opacity * 100), "aria-valuetext": `${Math.round(this.opacity * 100)}%`, onKeyDown: this.handleKeyDown, style: {
         left: getSliderMarkerLeft(this.opacity),
       } }))));
   }
   static get is() { return "wpp-opacity-slider"; }
-  static get registryIs() { return "wpp-opacity-slider-v4-7-0"; }
+  static get registryIs() { return "wpp-opacity-slider-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

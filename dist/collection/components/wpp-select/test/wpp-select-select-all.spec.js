@@ -6,7 +6,7 @@ describe('wpp-select: showSelectAllOption', () => {
   const renderMultipleSelect = async (props = {}) => {
     const page = await newSpecPage({
       components: [WppSelect],
-      template: () => (h("wpp-select-v4-7-0", { type: "multiple", withFolder: true, showSelectAllOption: true, list: props.list ?? MOCK_MULTIPLE_LIST, value: props.value ?? [], placeholder: "Choose option", ...props })),
+      template: () => (h("wpp-select-v4-8-0", { type: "multiple", withFolder: true, showSelectAllOption: true, list: props.list ?? MOCK_MULTIPLE_LIST, value: props.value ?? [], placeholder: "Choose option", ...props })),
     });
     await new Promise(resolve => setTimeout(resolve, 0));
     await page.waitForChanges();
@@ -249,7 +249,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should render select-all-option by default for multiple select', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => h("wpp-select-v4-7-0", { type: "multiple", list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option" }),
+        template: () => h("wpp-select-v4-8-0", { type: "multiple", list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option" }),
       });
       await new Promise(resolve => setTimeout(resolve, 0));
       await page.waitForChanges();
@@ -262,7 +262,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should not render select-all-option when showSelectAllOption is explicitly false', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => (h("wpp-select-v4-7-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option" })),
+        template: () => (h("wpp-select-v4-8-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option" })),
       });
       await new Promise(resolve => setTimeout(resolve, 0));
       await page.waitForChanges();
@@ -294,7 +294,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should render original Select All/Clear buttons when showSelectAllOption is false', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => (h("wpp-select-v4-7-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: ['a', 'b'], placeholder: "Choose option" })),
+        template: () => (h("wpp-select-v4-8-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: ['a', 'b'], placeholder: "Choose option" })),
       });
       await new Promise(resolve => setTimeout(resolve, 0));
       await page.waitForChanges();
@@ -311,7 +311,7 @@ describe('wpp-select: showSelectAllOption', () => {
       await page.waitForChanges();
       const selectAllSection = page.root?.shadowRoot?.querySelector('.select-all-section');
       expect(selectAllSection?.children[0]).toEqualHtml(`
-        <wpp-list-item class="select-all-item" multiple="">
+        <wpp-list-item class="select-all-item" multiple="" role="checkbox">
           <p slot="label">Select All (5)</p>
         </wpp-list-item>
       `);
@@ -337,7 +337,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should use custom locale texts for Select All, Clear, and Apply', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => (h("wpp-select-v4-7-0", { type: "multiple", withFolder: true, showSelectAllOption: true, list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option", locales: {
+        template: () => (h("wpp-select-v4-8-0", { type: "multiple", withFolder: true, showSelectAllOption: true, list: MOCK_MULTIPLE_LIST, value: [], placeholder: "Choose option", locales: {
             selectAllText: 'Alles auswählen',
             clearText: 'Löschen',
             applyText: 'Anwenden',
@@ -383,7 +383,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should capture checked items as pinnedItems without withFolder', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => h("wpp-select-v4-7-0", { type: "multiple", list: MOCK_MULTIPLE_LIST, value: ['a', 'c'] }),
+        template: () => h("wpp-select-v4-8-0", { type: "multiple", list: MOCK_MULTIPLE_LIST, value: ['a', 'c'] }),
       });
       await new Promise(resolve => setTimeout(resolve, 0));
       await page.waitForChanges();
@@ -420,7 +420,7 @@ describe('wpp-select: showSelectAllOption', () => {
     it('should not pin items when showSelectAllOption is false', async () => {
       const page = await newSpecPage({
         components: [WppSelect],
-        template: () => (h("wpp-select-v4-7-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: ['a', 'b'], placeholder: "Choose option" })),
+        template: () => (h("wpp-select-v4-8-0", { type: "multiple", withFolder: true, showSelectAllOption: false, list: MOCK_MULTIPLE_LIST, value: ['a', 'b'], placeholder: "Choose option" })),
       });
       await new Promise(resolve => setTimeout(resolve, 0));
       await page.waitForChanges();
@@ -436,9 +436,8 @@ describe('wpp-select: showSelectAllOption', () => {
       instance.isOpen = true;
       await page.waitForChanges();
       const listEl = page.root?.shadowRoot?.querySelector('.list');
-      const pinnedItemEls = listEl?.querySelectorAll('.select-all-section wpp-list-item.pinned-item');
-      // Direct children of list-scrollable (not inside select-all-section) are remaining items
-      const remainingItems = listEl?.querySelectorAll('.list-scrollable > wpp-list-item');
+      const pinnedItemEls = listEl?.querySelectorAll('.pinned-items-section wpp-list-item.pinned-item');
+      const remainingItems = listEl?.querySelectorAll('.options-list > wpp-list-item');
       expect(pinnedItemEls?.length).toBe(2);
       // Pinned items (a, b) are hidden from remaining list, leaving 3 items (c, d, e)
       expect(remainingItems?.length).toBe(3);
@@ -449,19 +448,19 @@ describe('wpp-select: showSelectAllOption', () => {
       instance['pinnedItems'] = getPinnedFromList(instance, ['a', 'b']);
       instance.isOpen = true;
       await page.waitForChanges();
-      const section = page.root?.shadowRoot?.querySelector('.select-all-section');
+      const section = page.root?.shadowRoot?.querySelector('.list-scrollable');
       const dividers = section?.querySelectorAll('wpp-divider');
       expect(dividers?.length).toBe(2);
       expect(dividers?.[0]).toHaveClass('select-all-divider');
       expect(dividers?.[1]).toHaveClass('pinned-items-divider');
     });
-    it('should render pinned items inside select-all-section within scrollable list', async () => {
+    it('should render pinned items inside the listbox within the scrollable list', async () => {
       const page = await renderMultipleSelect({ value: ['a', 'b'] });
       const instance = page.rootInstance;
       instance['pinnedItems'] = getPinnedFromList(instance, ['a', 'b']);
       instance.isOpen = true;
       await page.waitForChanges();
-      const section = page.root?.shadowRoot?.querySelector('.list-scrollable .select-all-section');
+      const section = page.root?.shadowRoot?.querySelector('[role="listbox"] .pinned-items-section');
       const pinnedRows = section?.querySelectorAll('wpp-list-item.pinned-item');
       expect(pinnedRows?.length).toBe(2);
     });
@@ -490,7 +489,7 @@ describe('wpp-select: showSelectAllOption', () => {
         checked: item.value === 'a',
       }));
       await page.waitForChanges();
-      const pinnedRows = Array.from(page.root?.shadowRoot?.querySelectorAll('.select-all-section wpp-list-item.pinned-item') ?? []);
+      const pinnedRows = Array.from(page.root?.shadowRoot?.querySelectorAll('.pinned-items-section wpp-list-item.pinned-item') ?? []);
       const pinnedA = pinnedRows.find(el => el.getAttribute('value') === 'a');
       const pinnedB = pinnedRows.find(el => el.getAttribute('value') === 'b');
       // Pinned rows must reflect the live internalList state, not the stale snapshot.

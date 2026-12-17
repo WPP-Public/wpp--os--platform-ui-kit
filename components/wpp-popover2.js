@@ -418,15 +418,15 @@ const WppPopover = /*@__PURE__*/ proxyCustomElement(class WppPopover extends HTM
   }
   render() {
     const locales = this.mergedLocales;
-    return (h(Host, { class: this.hostCssClasses(), exportparts: this.exportParts() }, h("div", { class: "anchor", part: "anchor", ref: ref => (this.anchorRef = ref), onKeyDown: this.handleTriggerKeyDown, role: "presentation" }, h("slot", { name: "trigger-element", part: "trigger-element", onSlotchange: this.handleTriggerSlotChange })), h("div", { class: "wpp-popover-focus-scope", ref: focusScopeEl => (this.focusScopeEl = focusScopeEl) }, h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleStartSentinelFocus }), h("div", { class: this.contentCssClasses(), part: "content", ref: contentEl => (this.contentEl = contentEl), onKeyDown: this.handlePopperKeyDown, onPointerDown: this.handlePopperPointerDown, role: this.ariaProps.role || 'dialog', "aria-describedby": this.ariaProps.describedby, "aria-labelledby": this.ariaProps.labelledby, "aria-label": this.ariaProps.labelledby ? undefined : this.ariaProps.label, tabindex: "-1" }, this.withSearch && (h("wpp-input-v4-7-0", { ref: inputEl => (this.searchInputEl = inputEl), class: "wpp-search-input", value: this.searchValue, onWppChange: this.handleSearchChange, name: this.internalSearchName, placeholder: locales.searchInputPlaceholder, type: "search", size: "m", ariaProps: { label: locales.searchInputPlaceholder } })), !this.withSearch && this.closable && (h("wpp-action-button-v4-7-0", { onClick: this.handleCrossButtonClick, class: "cross-button", variant: "secondary", ariaProps: { label: locales.closeText } }, h("wpp-icon-cross-v4-7-0", { slot: "icon-end", "aria-hidden": "true" }))), h("slot", null), (this.showClearButton || this.hasFooterActions) && (h("div", { class: "wpp-popover-footer", part: "footer", ref: footerEl => (this.footerEl = footerEl), role: "group", "aria-label": locales.actionsText }, h("div", { class: "wpp-popover-clear-action" }, this.showClearButton && (h("wpp-action-button-v4-7-0", { variant: "secondary", onClick: this.handleClearButtonClick }, locales.clearText))), h("div", { class: "wpp-popover-footer-actions", part: "footer-actions", ref: footerActionsEl => (this.footerActionsEl = footerActionsEl) }, h("slot", { name: "actions", onSlotchange: this.updateSlotData }))))), h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleEndSentinelFocus }))));
+    return (h(Host, { class: this.hostCssClasses(), exportparts: this.exportParts() }, h("div", { class: "anchor", part: "anchor", ref: ref => (this.anchorRef = ref), onKeyDown: this.handleTriggerKeyDown, role: "presentation" }, h("slot", { name: "trigger-element", part: "trigger-element", onSlotchange: this.handleTriggerSlotChange })), h("div", { class: "wpp-popover-focus-scope", ref: focusScopeEl => (this.focusScopeEl = focusScopeEl) }, h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleStartSentinelFocus }), h("div", { class: this.contentCssClasses(), part: "content", ref: contentEl => (this.contentEl = contentEl), onKeyDown: this.handlePopperKeyDown, onPointerDown: this.handlePopperPointerDown, role: this.ariaProps.role || 'dialog', "aria-describedby": this.ariaProps.describedby, "aria-labelledby": this.ariaProps.labelledby, "aria-label": this.ariaProps.labelledby ? undefined : this.ariaProps.label, tabindex: "-1" }, this.withSearch && (h("wpp-input-v4-8-0", { ref: inputEl => (this.searchInputEl = inputEl), class: "wpp-search-input", value: this.searchValue, onWppChange: this.handleSearchChange, name: this.internalSearchName, placeholder: locales.searchInputPlaceholder, type: "search", size: "m", ariaProps: { label: locales.searchInputPlaceholder } })), !this.withSearch && this.closable && (h("wpp-action-button-v4-8-0", { onClick: this.handleCrossButtonClick, class: "cross-button", variant: "secondary", ariaProps: { label: locales.closeText } }, h("wpp-icon-cross-v4-8-0", { slot: "icon-end", "aria-hidden": "true" }))), h("slot", null), (this.showClearButton || this.hasFooterActions) && (h("div", { class: "wpp-popover-footer", part: "footer", ref: footerEl => (this.footerEl = footerEl), role: "group", "aria-label": locales.actionsText }, h("div", { class: "wpp-popover-clear-action" }, this.showClearButton && (h("wpp-action-button-v4-8-0", { variant: "secondary", onClick: this.handleClearButtonClick }, locales.clearText))), h("div", { class: "wpp-popover-footer-actions", part: "footer-actions", ref: footerActionsEl => (this.footerActionsEl = footerActionsEl) }, h("slot", { name: "actions", onSlotchange: this.updateSlotData }))))), h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleEndSentinelFocus }))));
   }
-  static get registryIs() { return "wpp-popover-v4-7-0"; }
+  static get registryIs() { return "wpp-popover-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "config": ["updateConfig"]
   }; }
   static get style() { return wppPopoverCss; }
-}, [1, "wpp-popover", "wpp-popover-v4-7-0", {
+}, [1, "wpp-popover", "wpp-popover-v4-8-0", {
     "config": [1040],
     "shouldCloseOnOutsideClick": [16],
     "closable": [4],
@@ -448,84 +448,84 @@ function defineCustomElement() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-popover-v4-7-0", "wpp-action-button-v4-7-0", "wpp-icon-cross-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-info-message-v4-7-0", "wpp-icon-search-v4-7-0", "wpp-icon-success-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-inline-message-v4-7-0", "wpp-input-v4-7-0", "wpp-internal-label-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-label-v4-7-0", "wpp-spinner-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-popover-v4-8-0", "wpp-action-button-v4-8-0", "wpp-icon-cross-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-info-message-v4-8-0", "wpp-icon-search-v4-8-0", "wpp-icon-success-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-inline-message-v4-8-0", "wpp-input-v4-8-0", "wpp-internal-label-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-label-v4-8-0", "wpp-spinner-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-popover-v4-7-0":
+    case "wpp-popover-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppPopover);
       }
       break;
-    case "wpp-action-button-v4-7-0":
+    case "wpp-action-button-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$f();
       }
       break;
-    case "wpp-icon-cross-v4-7-0":
+    case "wpp-icon-cross-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$e();
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$d();
       }
       break;
-    case "wpp-icon-info-message-v4-7-0":
+    case "wpp-icon-info-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$c();
       }
       break;
-    case "wpp-icon-search-v4-7-0":
+    case "wpp-icon-search-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$b();
       }
       break;
-    case "wpp-icon-success-v4-7-0":
+    case "wpp-icon-success-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$a();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$9();
       }
       break;
-    case "wpp-inline-message-v4-7-0":
+    case "wpp-inline-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$8();
       }
       break;
-    case "wpp-input-v4-7-0":
+    case "wpp-input-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-internal-label-v4-7-0":
+    case "wpp-internal-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-label-v4-7-0":
+    case "wpp-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-spinner-v4-7-0":
+    case "wpp-spinner-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$1();
       }

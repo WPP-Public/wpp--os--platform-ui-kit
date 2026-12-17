@@ -454,7 +454,7 @@ const WppColorPicker$1 = /*@__PURE__*/ proxyCustomElement(class WppColorPicker e
     return mergeLocales(LOCALES_DEFAULTS, this.locales);
   }
   render() {
-    return (h(Host, { role: "button", "aria-label": this._locales.pickerLabel(this.type === 'hex' ? `${this.displayValue}, ${this.hexOpacity}` : this.displayValue), "aria-haspopup": "dialog", "aria-expanded": this.isDropdownVisible ? 'true' : 'false', "aria-disabled": this.disabled, class: this.hostCssClasses(), onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.handleHostKeyDown, tabindex: this.disabled ? -1 : 0 }, h("div", { onClick: this.handleAnchorClick, class: "anchor", ref: anchorEl => (this.anchorEl = anchorEl) }, h("div", { class: "color-container" }, h("div", { class: "color-preview" }, h("div", { style: { backgroundColor: this.displayValue, opacity: this.type === 'hex' ? this.hexOpacity : '1' }, class: "color-preview-box" }), h("wpp-icon-swatch-v4-7-0", { size: "s" })), h("wpp-typography-v4-7-0", { type: "s-body", color: this.disabled ? 'var(--wpp-text-color-disabled)' : undefined }, this.displayValue)), this.type === 'hex' && (h("wpp-typography-v4-7-0", { class: "hex-opacity", type: "s-body", color: this.disabled ? 'var(--wpp-text-color-disabled)' : 'var(--wpp-grey-color-800)' }, this.hexOpacity))), h("div", { class: this.dropdownCssClasses(), ref: elRef => (this.contentEl = elRef), role: "dialog", "aria-label": this._locales.dialogLabel, onKeyDown: this.handlePopupKeyDown }, h("span", { class: "focus-sentinel", tabIndex: 0, onFocus: this.closePopupToTrigger }), this.mode === 'theme and custom' && (h("wpp-segmented-control-v4-7-0", { width: "346px", hugContentOff: true, size: "s", value: this.activeSegment, onWppChange: this.handleSegmentChange }, h("wpp-segmented-control-item-v4-7-0", { variant: "text", value: "theme" }, this._locales.themeTab), h("wpp-segmented-control-item-v4-7-0", { variant: "text", value: "custom" }, this._locales.customTab))), (this.mode === 'custom' || (this.mode === 'theme and custom' && this.activeSegment === 'custom')) && (h("div", { class: "wpp-custom-picker" }, h("wpp-saturation-picker-v4-7-0", { hue: this.hue, saturation: this.saturation, value: this.saturationValue, label: this._locales.saturationLabel, valueText: this._locales.saturationValueText(Math.round(this.saturation), Math.round(this.saturationValue)) }), h("div", { class: "wpp-bottom-pickers" }, h("div", { class: "wpp-sliders" }, h("wpp-hue-slider-v4-7-0", { hue: this.hue, label: this._locales.hueLabel }), h("wpp-opacity-slider-v4-7-0", { hexColor: this.hexColor, opacity: parseInt(this.internalOpacity) / 100, label: this._locales.opacityLabel })), h("div", { class: "wpp-color-preview" }, h("div", { class: "wpp-color", style: { backgroundColor: this.hexColor, opacity: this.internalOpacity } }), h("wpp-icon-swatch-v4-7-0", null))), h("div", { class: "wpp-controls" }, this.isDropdownVisible && (h("wpp-select-v4-7-0", { size: "s", required: true, type: "single", value: this.internalType, ariaProps: { label: this._locales.formatLabel }, onWppChange: this.handleChangeTypeOfPicker, dropdownConfig: {
+    return (h(Host, { role: "button", "aria-label": this._locales.pickerLabel(this.type === 'hex' ? `${this.displayValue}, ${this.hexOpacity}` : this.displayValue), "aria-haspopup": "dialog", "aria-expanded": this.isDropdownVisible ? 'true' : 'false', "aria-disabled": this.disabled, class: this.hostCssClasses(), onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.handleHostKeyDown, tabindex: this.disabled ? -1 : 0 }, h("div", { onClick: this.handleAnchorClick, class: "anchor", ref: anchorEl => (this.anchorEl = anchorEl) }, h("div", { class: "color-container" }, h("div", { class: "color-preview" }, h("div", { style: { backgroundColor: this.displayValue, opacity: this.type === 'hex' ? this.hexOpacity : '1' }, class: "color-preview-box" }), h("wpp-icon-swatch-v4-8-0", { size: "s" })), h("wpp-typography-v4-8-0", { type: "s-body", color: this.disabled ? 'var(--wpp-text-color-disabled)' : undefined }, this.displayValue)), this.type === 'hex' && (h("wpp-typography-v4-8-0", { class: "hex-opacity", type: "s-body", color: this.disabled ? 'var(--wpp-text-color-disabled)' : 'var(--wpp-grey-color-800)' }, this.hexOpacity))), h("div", { class: this.dropdownCssClasses(), ref: elRef => (this.contentEl = elRef), role: "dialog", "aria-label": this._locales.dialogLabel, onKeyDown: this.handlePopupKeyDown }, h("span", { class: "focus-sentinel", tabIndex: 0, onFocus: this.closePopupToTrigger }), this.mode === 'theme and custom' && (h("wpp-segmented-control-v4-8-0", { width: "346px", hugContentOff: true, size: "s", value: this.activeSegment, onWppChange: this.handleSegmentChange }, h("wpp-segmented-control-item-v4-8-0", { variant: "text", value: "theme" }, this._locales.themeTab), h("wpp-segmented-control-item-v4-8-0", { variant: "text", value: "custom" }, this._locales.customTab))), (this.mode === 'custom' || (this.mode === 'theme and custom' && this.activeSegment === 'custom')) && (h("div", { class: "wpp-custom-picker" }, h("wpp-saturation-picker-v4-8-0", { hue: this.hue, saturation: this.saturation, value: this.saturationValue, label: this._locales.saturationLabel, valueText: this._locales.saturationValueText(Math.round(this.saturation), Math.round(this.saturationValue)) }), h("div", { class: "wpp-bottom-pickers" }, h("div", { class: "wpp-sliders" }, h("wpp-hue-slider-v4-8-0", { hue: this.hue, label: this._locales.hueLabel }), h("wpp-opacity-slider-v4-8-0", { hexColor: this.hexColor, opacity: parseInt(this.internalOpacity) / 100, label: this._locales.opacityLabel })), h("div", { class: "wpp-color-preview" }, h("div", { class: "wpp-color", style: { backgroundColor: this.hexColor, opacity: this.internalOpacity } }), h("wpp-icon-swatch-v4-8-0", null))), h("div", { class: "wpp-controls" }, this.isDropdownVisible && (h("wpp-select-v4-8-0", { size: "s", required: true, type: "single", value: this.internalType, ariaProps: { label: this._locales.formatLabel }, onWppChange: this.handleChangeTypeOfPicker, dropdownConfig: {
         placement: 'bottom',
         onShow: (instance) => {
           this.selectTippyInstance = instance;
@@ -465,9 +465,9 @@ const WppColorPicker$1 = /*@__PURE__*/ proxyCustomElement(class WppColorPicker e
       }, list: [
         { value: 'hex', label: this._locales.hexFormat },
         { value: 'rgba', label: this._locales.rgbFormat },
-      ] })), this.internalType === 'hex' ? (h("wpp-input-v4-7-0", { class: "hex-input", size: "s", name: "hexValue", ariaProps: { label: this._locales.hexLabel }, value: this.hexColor.replace('#', ''), onBlur: this.handleInputHexChange })) : (h(Fragment, null, RGB_INPUTS.map((inputName) => (h("wpp-input-v4-7-0", { key: inputName, class: `${inputName}-input`, size: "s", name: inputName, type: "text", ariaProps: { label: this.getRgbInputLabel(inputName) }, value: String(this.rgbInputValues[inputName]), maskOptions: RGB_INPUT_CONFIG, onBlur: this.handleInputRGBChange }))))), h("wpp-input-v4-7-0", { class: "opacity-input", size: "s", name: "opacity", type: "text", ariaProps: { label: this._locales.opacityLabel }, maskOptions: OPACITY_INPUT_CONFIG, value: this.internalOpacity, onBlur: this.handleInputOpacityChange })), h("div", { class: "wpp-saved-colors" }, h("wpp-typography-v4-7-0", { class: "title", type: "s-strong" }, this._locales.savedColorsTitle), h("div", { class: "wpp-colors" }, this.savedColors.map((savedColor) => {
+      ] })), this.internalType === 'hex' ? (h("wpp-input-v4-8-0", { class: "hex-input", size: "s", name: "hexValue", ariaProps: { label: this._locales.hexLabel }, value: this.hexColor.replace('#', ''), onBlur: this.handleInputHexChange })) : (h(Fragment, null, RGB_INPUTS.map((inputName) => (h("wpp-input-v4-8-0", { key: inputName, class: `${inputName}-input`, size: "s", name: inputName, type: "text", ariaProps: { label: this.getRgbInputLabel(inputName) }, value: String(this.rgbInputValues[inputName]), maskOptions: RGB_INPUT_CONFIG, onBlur: this.handleInputRGBChange }))))), h("wpp-input-v4-8-0", { class: "opacity-input", size: "s", name: "opacity", type: "text", ariaProps: { label: this._locales.opacityLabel }, maskOptions: OPACITY_INPUT_CONFIG, value: this.internalOpacity, onBlur: this.handleInputOpacityChange })), h("div", { class: "wpp-saved-colors" }, h("wpp-typography-v4-8-0", { class: "title", type: "s-strong" }, this._locales.savedColorsTitle), h("div", { class: "wpp-colors" }, this.savedColors.map((savedColor) => {
       const { hexValue, opacity } = this.getSavedColorValue(savedColor);
-      return (h("wpp-popover-v4-7-0", { ariaProps: { role: 'dialog', label: this._locales.colorLabel(hexValue, opacity) }, config: {
+      return (h("wpp-popover-v4-8-0", { ariaProps: { role: 'dialog', label: this._locales.colorLabel(hexValue, opacity) }, config: {
           trigger: '',
           onShow: instance => {
             this.currentPopoverInstance = instance;
@@ -477,21 +477,21 @@ const WppColorPicker$1 = /*@__PURE__*/ proxyCustomElement(class WppColorPicker e
             this.isSavedColorPopoverOpen = false;
             this.currentPopoverInstance = undefined;
           },
-        } }, h("div", { onContextMenu: event => this.handleRightClick(event), slot: "trigger-element", class: "saved-color", key: savedColor, tabIndex: 0, "aria-label": this._locales.colorLabel(hexValue, opacity), onClick: () => this.handleClickSavedColor(savedColor), onKeyDown: event => this.handleSavedColorKeyDown(event, savedColor) }, h("div", { class: "saved-color-preview", style: { backgroundColor: savedColor } }), this.hasColorOpacity(savedColor) && h("wpp-icon-swatch-v4-7-0", { size: "s" })), h("div", { class: "popover-content" }, h("wpp-list-item-v4-7-0", { onWppChangeListItem: () => this.handleRemoveSavedColor(savedColor) }, h("span", { slot: "label" }, this._locales.removeColorLabel)))));
-    }), this.savedColors.length < MAXIMUM_NUMBER_OF_SAVED_COLORS && (h("wpp-icon-plus-v4-7-0", { class: "save-color", role: "button", tabIndex: 0, "aria-label": this._locales.saveColorLabel, onClick: this.handleSaveColor, onKeyDown: this.handleSaveColorKeyDown })))))), (this.mode === 'theme' || (this.mode === 'theme and custom' && this.activeSegment === 'theme')) &&
+        } }, h("div", { onContextMenu: event => this.handleRightClick(event), slot: "trigger-element", class: "saved-color", key: savedColor, tabIndex: 0, "aria-label": this._locales.colorLabel(hexValue, opacity), onClick: () => this.handleClickSavedColor(savedColor), onKeyDown: event => this.handleSavedColorKeyDown(event, savedColor) }, h("div", { class: "saved-color-preview", style: { backgroundColor: savedColor } }), this.hasColorOpacity(savedColor) && h("wpp-icon-swatch-v4-8-0", { size: "s" })), h("div", { class: "popover-content" }, h("wpp-list-item-v4-8-0", { onWppChangeListItem: () => this.handleRemoveSavedColor(savedColor) }, h("span", { slot: "label" }, this._locales.removeColorLabel)))));
+    }), this.savedColors.length < MAXIMUM_NUMBER_OF_SAVED_COLORS && (h("wpp-icon-plus-v4-8-0", { class: "save-color", role: "button", tabIndex: 0, "aria-label": this._locales.saveColorLabel, onClick: this.handleSaveColor, onKeyDown: this.handleSaveColorKeyDown })))))), (this.mode === 'theme' || (this.mode === 'theme and custom' && this.activeSegment === 'theme')) &&
       this.themeColorValues.map((colorSection) => {
         const colors = [].concat(...colorSection.colors);
         const hasCheckedColor = colors.some(color => this.isThemeColorChecked(color, colorSection.title));
-        return (h("div", { key: colorSection.title, class: "wpp-color-section", role: "radiogroup", "aria-label": colorSection.title }, h("wpp-typography-v4-7-0", { class: "wpp-color-section-title", type: "s-strong", "aria-hidden": "true" }, colorSection.title), colorSection.colors.map((colorSubsection) => (h("div", { class: "wpp-color-subsection" }, colorSubsection.map((color) => {
+        return (h("div", { key: colorSection.title, class: "wpp-color-section", role: "radiogroup", "aria-label": colorSection.title }, h("wpp-typography-v4-8-0", { class: "wpp-color-section-title", type: "s-strong", "aria-hidden": "true" }, colorSection.title), colorSection.colors.map((colorSubsection) => (h("div", { class: "wpp-color-subsection" }, colorSubsection.map((color) => {
           const index = colors.indexOf(color);
           const isChecked = this.isThemeColorChecked(color, colorSection.title);
-          return (h("div", { key: color.hexValue, class: this.colorBoxCssClasses(color), role: "radio", "aria-checked": isChecked ? 'true' : 'false', "aria-label": this._locales.colorLabel(color.hexValue, color.opacity), tabIndex: isChecked || (!hasCheckedColor && index === 0) ? 0 : -1, onClick: () => this.handleClickThemeColor(color, colorSection.title), onKeyDown: event => this.handleThemeColorKeyDown(event, colors, index, colorSection.title) }, h("div", { class: "wpp-color-box-preview", style: { backgroundColor: color.hexValue, opacity: color.opacity } }), color.opacity !== '100%' && h("wpp-icon-swatch-v4-7-0", { size: "s" }), isChecked && (h("wpp-icon-tick-v4-7-0", { color: contrastWithWhite(this.hexColor) < 3
+          return (h("div", { key: color.hexValue, class: this.colorBoxCssClasses(color), role: "radio", "aria-checked": isChecked ? 'true' : 'false', "aria-label": this._locales.colorLabel(color.hexValue, color.opacity), tabIndex: isChecked || (!hasCheckedColor && index === 0) ? 0 : -1, onClick: () => this.handleClickThemeColor(color, colorSection.title), onKeyDown: event => this.handleThemeColorKeyDown(event, colors, index, colorSection.title) }, h("div", { class: "wpp-color-box-preview", style: { backgroundColor: color.hexValue, opacity: color.opacity } }), color.opacity !== '100%' && h("wpp-icon-swatch-v4-8-0", { size: "s" }), isChecked && (h("wpp-icon-tick-v4-8-0", { color: contrastWithWhite(this.hexColor) < 3
               ? 'var(--wpp-grey-color-900)'
               : 'var(--wpp-white-color)' }))));
         }))))));
       }), h("span", { class: "focus-sentinel", tabIndex: 0, onFocus: this.closePopupToTrigger }))));
   }
-  static get registryIs() { return "wpp-color-picker-v4-7-0"; }
+  static get registryIs() { return "wpp-color-picker-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "hexColor": ["handleHexColorChange"],
@@ -500,7 +500,7 @@ const WppColorPicker$1 = /*@__PURE__*/ proxyCustomElement(class WppColorPicker e
     "isInComponent": ["updateIsInComponent"]
   }; }
   static get style() { return wppColorPickerCss; }
-}, [1, "wpp-color-picker", "wpp-color-picker-v4-7-0", {
+}, [1, "wpp-color-picker", "wpp-color-picker-v4-8-0", {
     "initialColor": [1, "initial-color"],
     "dropdownConfig": [1040],
     "type": [1537],
@@ -527,164 +527,164 @@ function defineCustomElement$1() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-color-picker-v4-7-0", "wpp-action-button-v4-7-0", "wpp-checkbox-v4-7-0", "wpp-divider-v4-7-0", "wpp-hue-slider-v4-7-0", "wpp-icon-chevron-v4-7-0", "wpp-icon-cross-v4-7-0", "wpp-icon-dash-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-info-message-v4-7-0", "wpp-icon-plus-v4-7-0", "wpp-icon-search-v4-7-0", "wpp-icon-success-v4-7-0", "wpp-icon-swatch-v4-7-0", "wpp-icon-tick-v4-7-0", "wpp-icon-transparent-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-inline-message-v4-7-0", "wpp-input-v4-7-0", "wpp-internal-label-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-label-v4-7-0", "wpp-list-item-v4-7-0", "wpp-opacity-slider-v4-7-0", "wpp-popover-v4-7-0", "wpp-saturation-picker-v4-7-0", "wpp-segmented-control-v4-7-0", "wpp-segmented-control-item-v4-7-0", "wpp-select-v4-7-0", "wpp-spinner-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-color-picker-v4-8-0", "wpp-action-button-v4-8-0", "wpp-checkbox-v4-8-0", "wpp-divider-v4-8-0", "wpp-hue-slider-v4-8-0", "wpp-icon-chevron-v4-8-0", "wpp-icon-cross-v4-8-0", "wpp-icon-dash-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-info-message-v4-8-0", "wpp-icon-plus-v4-8-0", "wpp-icon-search-v4-8-0", "wpp-icon-success-v4-8-0", "wpp-icon-swatch-v4-8-0", "wpp-icon-tick-v4-8-0", "wpp-icon-transparent-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-inline-message-v4-8-0", "wpp-input-v4-8-0", "wpp-internal-label-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-label-v4-8-0", "wpp-list-item-v4-8-0", "wpp-opacity-slider-v4-8-0", "wpp-popover-v4-8-0", "wpp-saturation-picker-v4-8-0", "wpp-segmented-control-v4-8-0", "wpp-segmented-control-item-v4-8-0", "wpp-select-v4-8-0", "wpp-spinner-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-color-picker-v4-7-0":
+    case "wpp-color-picker-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppColorPicker$1);
       }
       break;
-    case "wpp-action-button-v4-7-0":
+    case "wpp-action-button-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$w();
       }
       break;
-    case "wpp-checkbox-v4-7-0":
+    case "wpp-checkbox-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$v();
       }
       break;
-    case "wpp-divider-v4-7-0":
+    case "wpp-divider-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$u();
       }
       break;
-    case "wpp-hue-slider-v4-7-0":
+    case "wpp-hue-slider-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$t();
       }
       break;
-    case "wpp-icon-chevron-v4-7-0":
+    case "wpp-icon-chevron-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$s();
       }
       break;
-    case "wpp-icon-cross-v4-7-0":
+    case "wpp-icon-cross-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$r();
       }
       break;
-    case "wpp-icon-dash-v4-7-0":
+    case "wpp-icon-dash-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$q();
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$p();
       }
       break;
-    case "wpp-icon-info-message-v4-7-0":
+    case "wpp-icon-info-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$o();
       }
       break;
-    case "wpp-icon-plus-v4-7-0":
+    case "wpp-icon-plus-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$n();
       }
       break;
-    case "wpp-icon-search-v4-7-0":
+    case "wpp-icon-search-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$m();
       }
       break;
-    case "wpp-icon-success-v4-7-0":
+    case "wpp-icon-success-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$l();
       }
       break;
-    case "wpp-icon-swatch-v4-7-0":
+    case "wpp-icon-swatch-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$k();
       }
       break;
-    case "wpp-icon-tick-v4-7-0":
+    case "wpp-icon-tick-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$j();
       }
       break;
-    case "wpp-icon-transparent-v4-7-0":
+    case "wpp-icon-transparent-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$i();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$h();
       }
       break;
-    case "wpp-inline-message-v4-7-0":
+    case "wpp-inline-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$g();
       }
       break;
-    case "wpp-input-v4-7-0":
+    case "wpp-input-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$f();
       }
       break;
-    case "wpp-internal-label-v4-7-0":
+    case "wpp-internal-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$e();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$d();
       }
       break;
-    case "wpp-label-v4-7-0":
+    case "wpp-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$c();
       }
       break;
-    case "wpp-list-item-v4-7-0":
+    case "wpp-list-item-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$b();
       }
       break;
-    case "wpp-opacity-slider-v4-7-0":
+    case "wpp-opacity-slider-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$a();
       }
       break;
-    case "wpp-popover-v4-7-0":
+    case "wpp-popover-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$9();
       }
       break;
-    case "wpp-saturation-picker-v4-7-0":
+    case "wpp-saturation-picker-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$8();
       }
       break;
-    case "wpp-segmented-control-v4-7-0":
+    case "wpp-segmented-control-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-segmented-control-item-v4-7-0":
+    case "wpp-segmented-control-item-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-select-v4-7-0":
+    case "wpp-select-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-spinner-v4-7-0":
+    case "wpp-spinner-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }

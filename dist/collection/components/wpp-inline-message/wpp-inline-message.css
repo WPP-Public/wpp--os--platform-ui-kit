@@ -17,6 +17,9 @@
   * @prop --wpp-inline-message-information-background-color:
   * @prop --wpp-inline-message-success-background-color:
   * @prop --wpp-inline-message-width-l:
+  * @prop --wpp-inline-message-strong-font-weight: Weight of `**bold**` text in a `withMarkdown` message.
+  * @prop --wpp-inline-message-link-color: Colour of a link in a `withMarkdown` message. Defaults to the message text colour.
+  * @prop --wpp-inline-message-link-hover-underline-thickness: Underline thickness of a hovered link in a `withMarkdown` message.
 */
 :host {
   --im-m-icon-gap: var(--wpp-inline-message-m-icon-gap, 4px);
@@ -40,6 +43,14 @@
   --im-l-action-btn-margin-right: var(--wpp-inline-message-l-action-btn-margin-right, 4px);
   --im-l-body-padding-left: var(--wpp-inline-message-l-body-padding-left, 30px);
   --im-l-header-gap: var(--wpp-inline-message-l-header-gap, 3px);
+  --im-strong-font-weight: var(--wpp-inline-message-strong-font-weight, var(--wpp-typography-s-strong-font-weight));
+  --im-link-color: var(--wpp-inline-message-link-color, currentcolor);
+  --im-link-hover-underline-thickness: var(--wpp-inline-message-link-hover-underline-thickness, 2px);
+}
+
+:host(.wpp-size-s),
+:host(.wpp-compact) {
+  --im-strong-font-weight: var(--wpp-inline-message-strong-font-weight, var(--wpp-typography-xs-strong-font-weight));
 }
 
 .inline-message-wrapper {
@@ -191,6 +202,26 @@
   outline: none;
   box-shadow: 0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color);
 }
+.inline-message-wrapper .message strong {
+  font-weight: var(--im-strong-font-weight);
+}
+.inline-message-wrapper .message em {
+  font-style: italic;
+}
+.inline-message-wrapper .message .link {
+  color: var(--im-link-color);
+  text-decoration: underline;
+  border-radius: var(--wpp-border-radius-xs);
+  box-decoration-break: clone;
+}
+.inline-message-wrapper .message .link:focus-visible {
+  border-radius: "";
+  outline: none;
+  box-shadow: 0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color);
+}
+.inline-message-wrapper .message .link:hover {
+  text-decoration-thickness: var(--im-link-hover-underline-thickness);
+}
 
 :host(.wpp-compact) {
   --im-l-padding: var(--wpp-inline-message-l-padding, 4px 4px 4px 8px);
@@ -217,6 +248,13 @@
   white-space: normal;
   overflow-wrap: anywhere;
   min-width: 0;
+}
+
+:host(.wpp-compact.wpp-has-link) .inline-message-wrapper .message {
+  display: inline;
+  overflow: visible;
+  line-clamp: none;
+  -webkit-line-clamp: none;
 }
 
 :host(.wpp-information.wpp-size-l),

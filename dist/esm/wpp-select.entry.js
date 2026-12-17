@@ -2,7 +2,7 @@ import { h, F as Fragment, H as Host, r as registerInstance, c as createEvent, g
 import { m as menuListConfig } from './menuListConfig-084f335e.js';
 import { F as FOCUS_TYPE } from './common-69c8ea89.js';
 import { Z as Z_INDEX } from './consts-744c144f.js';
-import { x as getHighestContainerInDOM, k as transformToVersionedTag, g as getSlotEmptyStates, H as version, z as mergeLocales, b as isEventTargetContained } from './utils-711e1d1b.js';
+import { x as getHighestContainerInDOM, k as transformToVersionedTag, g as getSlotEmptyStates, H as version, z as mergeLocales, b as isEventTargetContained } from './utils-83b264f3.js';
 import { l as lodash } from './lodash-cc2b04b5.js';
 import { W as WrappedSlot } from './WrappedSlot-ed0f29d7.js';
 import { t as themeSubscriptionController } from './subscribe-to-theme-487838b3.js';
@@ -14,6 +14,7 @@ const DEFAULT_DROPDOWN_CONFIG = {
   maxWidth: 'none',
   hideOnClick: false,
   trigger: 'manual',
+  role: '',
   placement: 'bottom-start',
   offset: [0, 4],
   zIndex: Z_INDEX.CONTEXT_MENU,
@@ -24,6 +25,9 @@ const LOCALES_DEFAULTS = {
   clearAllText: 'Clear',
   selectAllText: 'Select All',
   searchInputPlaceholder: 'Search',
+  selectAriaLabel: 'Select',
+  optionsAriaLabel: 'Options',
+  showFullSelectedText: 'Show full selected text',
   allSelectedText: 'All selected',
   selectLabel: 'selected',
   loadingText: 'Loading...',
@@ -40,7 +44,8 @@ function renderSingleSelect(isBaseComponent = true, customSize, isRenderMessageI
     opened: this.isOpen,
     'with-errors': this.hasErrorsOrWarnings('error'),
     'with-warnings': this.hasErrorsOrWarnings('warning'),
-    'tab-focus': this.focusType === FOCUS_TYPE.TAB,
+    // A slotted anchor button is the tab stop and draws its own ring; the select never sees it blur.
+    'tab-focus': this.focusType === FOCUS_TYPE.TAB && !this.anchorButton,
     'anchor-button': this.anchorButton,
     'label-hovered': isBaseComponent && this.isLabelHovered,
   });
@@ -50,23 +55,26 @@ function renderSingleSelect(isBaseComponent = true, customSize, isRenderMessageI
     }
     return this.renderedText;
   };
-  const getInlineMessage = () => (h(Fragment, null, this.message && isBaseComponent && (h("wpp-inline-message-v4-7-0", { class: !this.messageType ? 'default-message' : '', showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType || 'information', tooltipConfig: this.tooltipConfig }))));
-  const renderAnchor = () => (h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled ? -1 : 0, onClick: () => this.handleClick() }, this.anchorButton ? (h("slot", { name: "anchor-button", onSlotchange: this.updateSlotData })) : (h(Fragment, null,
+  const getInlineMessage = () => (h(Fragment, null, this.message && isBaseComponent && (h("wpp-inline-message-v4-8-0", { id: this.messageId, class: !this.messageType ? 'default-message' : '', showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType || 'information', tooltipConfig: this.tooltipConfig }))));
+  const renderAnchor = () => (h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled || this.anchorButton ? -1 : 0, onClick: () => this.handleClick(), onKeyDown: this.onKeyDown, role: this.ariaProps.role || 'combobox', "aria-label": this.getTriggerLabel(), "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.isOpen ? this.listboxId : undefined, "aria-disabled": this.disabled ? 'true' : 'false', "aria-required": this.required ? 'true' : undefined, "aria-invalid": this.messageType === 'error' ? 'true' : undefined, "aria-describedby": this.getMessageDescribedBy(), "aria-description": this.getTooltipMessageDescription() }, this.anchorButton ? (h("slot", { name: "anchor-button", onSlotchange: this.updateSlotData })) : (h(Fragment, null,
     h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }),
-    h("div", { class: "overflow-container", ref: refEl => (this.overflowContainerRef = refEl) }, this.textOverflows ? (h("wpp-tooltip-v4-7-0", { text: getSelectPlaceholder() },
+    h("div", { class: "overflow-container", ref: refEl => (this.overflowContainerRef = refEl) }, this.textOverflows ? (h("wpp-tooltip-v4-8-0", { text: getSelectPlaceholder() },
       h("p", null, getSelectPlaceholder()))) : (h("p", null, getSelectPlaceholder()))),
-    h("input", { class: "input", ref: refEl => (this.inputRef = refEl), type: "text", id: this.name, name: this.name, onChange: () => this.checkIfTextOverflows(), disabled: this.disabled, value: getSelectPlaceholder(), tabIndex: -1, readonly: true, "aria-label": this.ariaProps.label, title: "", style: { width: this.overflowContainerRef ? `${this.overflowContainerRef.clientWidth}px` : 'auto' }, required: this.required }),
-    h("wpp-icon-chevron-v4-7-0", { class: this.isOpen || this.isDropdownOpen ? 'isOpen' : '', direction: 'down' })))));
+    h("input", { class: "input", ref: refEl => (this.inputRef = refEl), type: "text", id: this.name, name: this.name, onChange: () => this.checkIfTextOverflows(), disabled: this.disabled, value: getSelectPlaceholder(), tabIndex: -1, readonly: true, "aria-hidden": "true", title: "", style: { width: this.overflowContainerRef ? `${this.overflowContainerRef.clientWidth}px` : 'auto' }, required: this.required }),
+    h("wpp-icon-chevron-v4-8-0", { class: this.isOpen || this.isDropdownOpen ? 'isOpen' : '', direction: 'down' })))));
   const RootTag = isBaseComponent ? Host : Fragment;
-  return (h(RootTag, { onKeyUp: this.onKeyUp, onKeyDown: this.onKeyDown, class: "wpp-single-select", "aria-disabled": this.disabled, onFocus: this.onFocus, onBlur: this.onBlur },
-    this.labelConfig?.text && isBaseComponent && (h("wpp-label-v4-7-0", { class: this.labelCssClasses(), optional: !this.required, htmlFor: this.name, disabled: this.disabled, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
-    h("div", { class: "anchor-container" }, isRenderMessageInTooltip ? (h("wpp-tooltip-v4-7-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.tooltipConfig }, renderAnchor())) : (renderAnchor())),
+  return (h(RootTag, { onKeyUp: this.onKeyUp, class: "wpp-single-select", "aria-disabled": this.disabled, onFocus: this.onFocus, onBlur: this.onBlur },
+    this.labelConfig?.text && isBaseComponent && (h("wpp-label-v4-8-0", { class: this.labelCssClasses(), optional: !this.required, htmlFor: this.name, disabled: this.disabled, config: this.labelConfig, tooltipConfig: { tabIndex: 0, ...this.labelTooltipConfig }, onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
+    h("div", { class: "anchor-container" }, isRenderMessageInTooltip ? (h("wpp-tooltip-v4-8-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.getMessageTooltipConfig() }, renderAnchor())) : (renderAnchor())),
     h("div", null, !isRenderMessageInTooltip && getInlineMessage()),
-    h("div", { class: "wpp-select-portal", onKeyDown: this.onKeyDownPortal, ref: el => (this.portalRef = el) },
+    h("div", { class: "wpp-select-portal", onKeyDown: this.onPortalKeyDown, ref: el => (this.portalRef = el) },
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleStartSentinelFocus }),
       this.shouldShowSearch && (h(Fragment, null,
-        h("wpp-input-v4-7-0", { type: "search", class: "select-portal-search-input", value: this.searchText, onWppChange: this.handleSearch, name: this.name && `${this.name}-search-input`, placeholder: this._locales.searchInputPlaceholder }),
-        h("wpp-divider-v4-7-0", { color: "var(--wpp-grey-color-300)" }))),
-      h("div", { class: "list", ref: el => (this.listRef = el) }, this.renderList()))));
+        h("wpp-input-v4-8-0", { type: "search", class: "select-portal-search-input", value: this.searchText, onWppChange: this.handleSearch, name: this.name && `${this.name}-search-input`, placeholder: this._locales.searchInputPlaceholder, ariaProps: { label: this._locales.searchInputPlaceholder } }),
+        h("wpp-divider-v4-8-0", { color: "var(--wpp-grey-color-300)" }))),
+      h("div", { class: "list", ref: el => (this.listRef = el), id: this.listboxId, role: "listbox", "aria-label": this.getListboxLabel(), "aria-busy": this.loading ? 'true' : undefined }, this.renderList()),
+      this.renderEmptyText(),
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleEndSentinelFocus }))));
 }
 
 function renderMultipleSelect() {
@@ -79,7 +87,8 @@ function renderMultipleSelect() {
     opened: this.isOpen,
     'with-errors': this.hasErrorsOrWarnings('error'),
     'with-warnings': this.hasErrorsOrWarnings('warning'),
-    'tab-focus': this.focusType === FOCUS_TYPE.TAB,
+    // A slotted anchor button is the tab stop and draws its own ring; the select never sees it blur.
+    'tab-focus': this.focusType === FOCUS_TYPE.TAB && !this.anchorButton,
     'anchor-button': this.anchorButton,
     'label-hovered': this.isLabelHovered,
   });
@@ -95,45 +104,49 @@ function renderMultipleSelect() {
     }
     return this.renderedText || this.placeholder;
   };
-  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-7-0", { class: !this.messageType ? 'default-message' : '', showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType || 'information', tooltipConfig: this.tooltipConfig }))));
-  const renderAnchor = () => (h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled ? -1 : 0, onClick: () => this.handleClick() }, this.anchorButton ? (h("slot", { name: "anchor-button", onSlotchange: this.updateSlotData })) : (h(Fragment, null,
+  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-8-0", { id: this.messageId, class: !this.messageType ? 'default-message' : '', showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType || 'information', tooltipConfig: this.tooltipConfig }))));
+  const renderAnchor = () => (h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled || this.anchorButton ? -1 : 0, onClick: () => this.handleClick(), onKeyDown: this.onKeyDown, role: this.ariaProps.role || 'combobox', "aria-label": this.getTriggerLabel(), "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.isOpen ? this.listboxId : undefined, "aria-disabled": this.disabled ? 'true' : 'false', "aria-required": this.required ? 'true' : undefined, "aria-invalid": this.messageType === 'error' ? 'true' : undefined, "aria-describedby": this.getMessageDescribedBy(), "aria-description": this.getTooltipMessageDescription() }, this.anchorButton ? (h("slot", { name: "anchor-button", onSlotchange: this.updateSlotData })) : (h(Fragment, null,
     h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }),
     h("div", { class: "overflow-container", ref: refEl => (this.overflowContainerRef = refEl) },
       h("p", null, getRenderedText())),
-    h("input", { class: "input", type: "text", ref: refEl => (this.inputRef = refEl), name: this.name, onChange: () => this.checkIfTextOverflows(), disabled: this.disabled, value: this.renderedText, tabIndex: -1, readonly: true, "aria-label": this.ariaProps.label, title: "", style: { width: this.overflowContainerRef ? `${this.overflowContainerRef.clientWidth}px` : 'auto' }, required: this.required }),
-    h("wpp-icon-chevron-v4-7-0", { class: this.isOpen ? 'isOpen' : '', direction: 'down' })))));
+    h("input", { class: "input", type: "text", ref: refEl => (this.inputRef = refEl), name: this.name, onChange: () => this.checkIfTextOverflows(), disabled: this.disabled, value: this.renderedText, tabIndex: -1, readonly: true, "aria-hidden": "true", title: "", style: { width: this.overflowContainerRef ? `${this.overflowContainerRef.clientWidth}px` : 'auto' }, required: this.required }),
+    h("wpp-icon-chevron-v4-8-0", { class: this.isOpen ? 'isOpen' : '', direction: 'down' })))));
   return (h(Host, { class: "wpp-multiple-select", onKeyUp: this.onKeyUp, "aria-disabled": this.disabled, onFocus: this.onFocus, onBlur: this.onBlur },
-    this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: this.labelCssClasses(), optional: !this.required, htmlFor: this.name, disabled: this.disabled, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, onClick: () => this.handleClick(), onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
-    h("div", { class: "anchor-container" }, this.isRenderMessageInTooltip ? (h("wpp-tooltip-v4-7-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.tooltipConfig }, renderAnchor())) : (renderAnchor())),
+    this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: this.labelCssClasses(), optional: !this.required, htmlFor: this.name, disabled: this.disabled, config: this.labelConfig, tooltipConfig: { tabIndex: 0, ...this.labelTooltipConfig }, onClick: () => this.handleClick(), onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
+    h("div", { class: "anchor-container" }, this.isRenderMessageInTooltip ? (h("wpp-tooltip-v4-8-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.getMessageTooltipConfig() }, renderAnchor())) : (renderAnchor())),
     h("div", null, !this.isRenderMessageInTooltip && getInlineMessage()),
-    h("div", { class: "wpp-select-portal", ref: el => (this.portalRef = el) },
+    h("div", { class: "wpp-select-portal", onKeyDown: this.onPortalKeyDown, ref: el => (this.portalRef = el) },
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleStartSentinelFocus }),
       this.shouldShowSearch && (h(Fragment, null,
-        h("wpp-input-v4-7-0", { type: "search", class: "select-portal-search-input", value: this.searchText, onWppChange: this.handleSearch, name: this.name && `${this.name}-search-input`, placeholder: this._locales.searchInputPlaceholder }),
-        h("wpp-divider-v4-7-0", { color: "var(--wpp-grey-color-300)" }))),
+        h("wpp-input-v4-8-0", { type: "search", class: "select-portal-search-input", value: this.searchText, onWppChange: this.handleSearch, name: this.name && `${this.name}-search-input`, placeholder: this._locales.searchInputPlaceholder, ariaProps: { label: this._locales.searchInputPlaceholder } }),
+        h("wpp-divider-v4-8-0", { color: "var(--wpp-grey-color-300)" }))),
       h("div", { class: "list list-with-scrollable" },
         h("div", { class: "list-scrollable", ref: refEl => (this.listRef = refEl) },
-          shouldRenderTopSelectAll && (h("div", { class: "select-all-section" },
-            !this.maximumSelectedItems && (h(Fragment, null,
-              h("wpp-list-item-v4-7-0", { multiple: true, checked: this.isSelectAllChecked, indeterminate: this.isSelectAllIndeterminate, disabled: this.isSelectAllDisabled, onWppChangeListItem: e => {
-                  e.stopPropagation();
-                  this.handleSelectAllToggle();
-                }, isDarkTheme: this.isDarkTheme, class: "select-all-item" },
-                h("p", { slot: "label" },
-                  this._locales.selectAllText,
-                  " (",
-                  this.selectAllCount,
-                  ")")),
-              h("wpp-divider-v4-7-0", { class: "select-all-divider", color: "var(--wpp-grey-color-300)" }))),
-            this.renderPinnedItems(),
-            hasPinnedItems && (h("wpp-divider-v4-7-0", { class: "pinned-items-divider", color: "var(--wpp-grey-color-300)" })))),
-          this.renderList())),
+          shouldRenderTopSelectAll && !this.maximumSelectedItems && (h("div", { class: "select-all-section" },
+            h("wpp-list-item-v4-8-0", { role: "checkbox", multiple: true, checked: this.isSelectAllChecked, indeterminate: this.isSelectAllIndeterminate, disabled: this.isSelectAllDisabled, onWppChangeListItem: e => {
+                e.stopPropagation();
+                this.handleSelectAllToggle();
+              }, isDarkTheme: this.isDarkTheme, class: "select-all-item" },
+              h("p", { slot: "label" },
+                this._locales.selectAllText,
+                " (",
+                this.selectAllCount,
+                ")")),
+            h("wpp-divider-v4-8-0", { class: "select-all-divider", color: "var(--wpp-grey-color-300)" }))),
+          h("div", { class: "options-list", id: this.listboxId, role: "listbox", "aria-label": this.getListboxLabel(), "aria-busy": this.loading ? 'true' : undefined, "aria-multiselectable": "true" },
+            shouldRenderTopSelectAll && hasPinnedItems && (h("div", { class: "pinned-items-section" },
+              this.renderPinnedItems(),
+              h("wpp-divider-v4-8-0", { class: "pinned-items-divider", color: "var(--wpp-grey-color-300)" }))),
+            this.renderList()),
+          this.renderEmptyText())),
       this.withFolder && this.isOpen && (h("div", { class: "multiple-select-folder" },
-        this.withScroll && h("wpp-divider-v4-7-0", null),
+        this.withScroll && h("wpp-divider-v4-8-0", null),
         this.showSelectAllOption ? (h("div", { class: `multiple-select-folder-buttons select-all-mode${this.withScroll ? ' with-divider' : ''}` },
-          this.canClearVisible && (h("wpp-action-button-v4-7-0", { variant: "secondary", disabled: this.loading, onClick: this.handleClearAll }, this._locales.clearText)),
-          h("wpp-action-button-v4-7-0", { class: "apply-button", variant: "primary", disabled: this.loading, onClick: this.handleApply }, this._locales.applyText))) : (h("div", { class: `multiple-select-folder-buttons${this.withScroll ? ' with-divider' : ''}` },
-          h("wpp-action-button-v4-7-0", { variant: "secondary", disabled: !this.canSelectAll || this.loading, onClick: this.handleSelectAll }, this._locales.selectAllText),
-          this.canClearAll && (h("wpp-action-button-v4-7-0", { variant: "secondary", disabled: this.loading, onClick: this.handleClearAll }, this._locales.clearAllText)))))))));
+          this.canClearVisible && (h("wpp-action-button-v4-8-0", { variant: "secondary", disabled: this.loading, onClick: this.handleClearAll }, this._locales.clearText)),
+          h("wpp-action-button-v4-8-0", { class: "apply-button", variant: "primary", disabled: this.loading, onClick: this.handleApply }, this._locales.applyText))) : (h("div", { class: `multiple-select-folder-buttons${this.withScroll ? ' with-divider' : ''}` },
+          h("wpp-action-button-v4-8-0", { variant: "secondary", disabled: !this.canSelectAll || this.loading, onClick: this.handleSelectAll }, this._locales.selectAllText),
+          this.canClearAll && (h("wpp-action-button-v4-8-0", { variant: "secondary", disabled: this.loading, onClick: this.handleClearAll }, this._locales.clearAllText)))))),
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleEndSentinelFocus }))));
 }
 
 /**
@@ -141,8 +154,8 @@ function renderMultipleSelect() {
  */
 function renderTextSelect() {
   const renderAnchor = () => (h(Fragment, null,
-    h("wpp-typography-v4-7-0", { id: "select-text", type: "s-body" }, this.renderedText || this.placeholder),
-    h("wpp-icon-chevron-v4-7-0", { class: this.isOpen ? 'isOpen' : '', direction: 'down' })));
+    h("wpp-typography-v4-8-0", { id: "select-text", type: "s-body" }, this.renderedText || this.placeholder),
+    h("wpp-icon-chevron-v4-8-0", { class: this.isOpen ? 'isOpen' : '', direction: 'down' })));
   const getAnchorCSSClasses = () => ({
     anchor: true,
     disabled: this.disabled,
@@ -151,26 +164,19 @@ function renderTextSelect() {
     'should-truncate': this.shouldTruncate,
     'tab-focus': this.focusType === FOCUS_TYPE.TAB,
   });
-  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-7-0", { class: "inline-message", showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType, tooltipConfig: this.tooltipConfig }))));
+  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-8-0", { id: this.messageId, class: "inline-message", showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType, tooltipConfig: this.tooltipConfig }))));
   return (h(Host, { class: "wpp-text-select", onKeyUp: this.onKeyUp, "aria-disabled": this.disabled, onFocus: this.onFocus, onBlur: this.onBlur },
-    h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled ? -1 : 0, onClick: () => this.handleClick(), role: this.ariaProps.role || 'button', "aria-label": this.ariaProps.label ||
+    h("div", { class: getAnchorCSSClasses(), ref: el => (this.anchorRef = el), tabIndex: this.disabled ? -1 : 0, onClick: () => this.handleClick(), role: this.ariaProps.role || 'combobox', "aria-label": this.ariaProps.label ||
+        this.labelConfig?.text ||
         (this.truncate && this.shouldTruncate
-          ? `Show full selected text: ${this.renderedText || this.placeholder || 'Select an option'}`
-          : `${this.renderedText || this.placeholder || 'Select an option'}`), onKeyDown: e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          this.handleClick();
-        }
-        // Per the W3C ARIA APG select pattern the arrows also open a closed popup; the
-        // dropdown then moves focus to the first option itself (`focusFirstListItem`).
-        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !this.isOpen) {
-          e.preventDefault();
-          this.handleClick();
-        }
-      } }, this.truncate && this.shouldTruncate ? (h("wpp-tooltip-v4-7-0", { text: this.renderedText || this.placeholder, config: { placement: 'right' }, class: "tooltip" }, renderAnchor())) : (renderAnchor())),
+          ? `${this._locales.showFullSelectedText}: ${this.renderedText || this.getTriggerLabel()}`
+          : this.renderedText || this.getTriggerLabel()), "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.isOpen ? this.listboxId : undefined, "aria-disabled": this.disabled ? 'true' : 'false', "aria-required": this.required ? 'true' : undefined, "aria-invalid": this.messageType === 'error' ? 'true' : undefined, "aria-describedby": this.getMessageDescribedBy(), onKeyDown: this.onKeyDown }, this.truncate && this.shouldTruncate ? (h("wpp-tooltip-v4-8-0", { text: this.renderedText || this.placeholder, config: { placement: 'right' }, class: "tooltip" }, renderAnchor())) : (renderAnchor())),
     getInlineMessage(),
     h("div", { class: "wpp-select-portal", onKeyDown: this.onPortalKeyDown, ref: el => (this.portalRef = el) },
-      h("div", { class: "list" }, this.renderList()))));
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleStartSentinelFocus }),
+      h("div", { class: "list", id: this.listboxId, role: "listbox", "aria-label": this.getListboxLabel(), "aria-busy": this.loading ? 'true' : undefined }, this.renderList()),
+      this.renderEmptyText(),
+      h("div", { tabindex: "0", class: "wpp-popover-focus-sentinel", onFocus: this.handleEndSentinelFocus }))));
 }
 
 function renderCombinedSelect() {
@@ -195,7 +201,7 @@ function renderCombinedSelect() {
   const onBlurInput = () => {
     this.isContainerFocused = false;
   };
-  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-7-0", { message: this.message, type: this.messageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig }))));
+  const getInlineMessage = () => (h(Fragment, null, this.message && (h("wpp-inline-message-v4-8-0", { id: this.messageId, message: this.message, type: this.messageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig }))));
   const combinedInputWrapperCssClasses = () => ({
     'inputs-container': true,
     'with-errors': this.hasErrorsOrWarnings('error'),
@@ -210,17 +216,22 @@ function renderCombinedSelect() {
   });
   const renderAnchor = () => (h("div", { class: combinedInputWrapperCssClasses() },
     renderSingleSelect.call(this, false, this.size, false),
-    h("wpp-input-v4-7-0", { onWppChange: handleInputChange, value: this.inputValue, disabled: this.disabled, type: this.inputType, maskOptions: this.maskOptions, messageType: this.messageType, placeholder: this.placeholder, size: this.size, tabIndex: -1, onFocus: onFocusInput, onBlur: onBlurInput, onClick: (event) => event.stopPropagation() })));
+    h("wpp-input-v4-8-0", { onWppChange: handleInputChange, value: this.inputValue, disabled: this.disabled, type: this.inputType, maskOptions: this.maskOptions, messageType: this.messageType, placeholder: this.placeholder, ariaProps: {
+        label: this.getTriggerLabel(),
+        tabIndex: 0,
+        description: [this.ariaProps.description, this.message].filter(Boolean).join(' ') || undefined,
+      }, size: this.size, onFocus: onFocusInput, onBlur: onBlurInput, onClick: (event) => event.stopPropagation() })));
   return (h(Host, { class: getHostCssClasses(), onKeyUp: this.onKeyUp, "aria-disabled": this.disabled, onFocus: this.onFocus, onBlur: this.onBlur },
-    this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: this.labelCssClasses(), htmlFor: this.name, optional: !this.required, disabled: this.disabled, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
-    h("div", { class: "combined-anchor-container" }, this.isRenderMessageInTooltip ? (h("wpp-tooltip-v4-7-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.tooltipConfig }, renderAnchor())) : (renderAnchor())),
+    this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: this.labelCssClasses(), htmlFor: this.name, optional: !this.required, disabled: this.disabled, config: this.labelConfig, tooltipConfig: { tabIndex: 0, ...this.labelTooltipConfig }, onMouseEnter: () => (this.isLabelHovered = !this.disabled), onMouseLeave: () => (this.isLabelHovered = false) })),
+    h("div", { class: "combined-anchor-container" }, this.isRenderMessageInTooltip ? (h("wpp-tooltip-v4-8-0", { text: this.message, error: this.messageType === 'error', warning: this.messageType === 'warning', config: this.getMessageTooltipConfig() }, renderAnchor())) : (renderAnchor())),
     h("div", null, !this.isRenderMessageInTooltip && getInlineMessage())));
 }
 
-const wppSelectCss = ":host{--select-min-width:var(--wpp-select-min-width, 120px);display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;min-width:var(--select-min-width)}:host .wpp-label{display:-ms-inline-flexbox;display:inline-flex;margin-bottom:8px}:host>.wpp-tooltip{width:100%}:host>.wpp-tooltip::part(anchor){width:100%}:host .anchor-container .wpp-tooltip{width:100%}:host .anchor-container .wpp-tooltip::part(anchor){width:100%}:host .anchor{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;width:100%;border-radius:var(--wpp-border-radius-m);border:1px solid var(--wpp-grey-color-500);position:relative;-webkit-box-sizing:border-box;box-sizing:border-box;outline:none}:host .anchor.tab-focus{border-radius:\"\";outline:none;-webkit-box-shadow:0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color);box-shadow:0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color)}:host .anchor .icon-start{height:20px;margin-right:9px}:host .anchor.size-s{height:32px;padding:4px 10px}:host .anchor.size-s .overflow-container{left:5px}:host .anchor.size-m{height:40px;padding:8px 10px}:host .anchor.size-m p .overflow-container{left:9px}:host .anchor .slot-hidden{display:none}:host .anchor .input{position:absolute;pointer-events:none;outline:none;padding:0;border:none;left:0;bottom:0;opacity:0;color:var(--grey-color-1000);font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input:hover{cursor:pointer}:host .anchor .input::-webkit-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::-moz-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input:-ms-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::-ms-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .wpp-icon-chevron{-webkit-transition:-webkit-transform 0.2s;transition:-webkit-transform 0.2s;transition:transform 0.2s;transition:transform 0.2s, -webkit-transform 0.2s;-webkit-transform:rotateZ(0deg);transform:rotateZ(0deg);margin-left:4px}:host .anchor .wpp-icon-chevron.isOpen{-webkit-transform:rotateZ(180deg);transform:rotateZ(180deg)}:host .anchor .overflow-container{display:-ms-flexbox;display:flex;width:100%;min-width:32px;-ms-flex-align:center;align-items:center;color:var(--grey-color-1000);padding:0 2px}:host .anchor .overflow-container p{width:100%;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .overflow-container .wpp-tooltip{width:100%}:host .anchor .overflow-container .wpp-tooltip::part(anchor){width:100%}:host .anchor.opened{border-color:var(--wpp-grey-color-800)}:host .anchor:hover,:host .anchor.label-hovered{cursor:pointer;background-color:var(--wpp-grey-color-200);border-color:var(--wpp-grey-color-700);--wpp-icon-color:var(--wpp-grey-color-800)}:host .anchor:hover .input,:host .anchor.label-hovered .input{background-color:var(--wpp-grey-color-200)}:host .anchor:hover .overflow-container,:host .anchor.label-hovered .overflow-container{background-color:var(--wpp-grey-color-200)}:host .anchor:active{background-color:var(--wpp-grey-color-300);border-color:var(--wpp-grey-color-800);--wpp-icon-color:var(--wpp-grey-color-900)}:host .anchor:active .input{background-color:var(--wpp-grey-color-300)}:host .anchor:active .overflow-container{background-color:var(--wpp-grey-color-300)}:host .anchor.with-errors{border-color:var(--wpp-danger-color-400)}:host .anchor.with-warnings{border-color:var(--wpp-warning-color-400)}:host .anchor.disabled{background-color:var(--wpp-grey-color-100);border-color:var(--wpp-grey-color-400);--wpp-text-color:var(--wpp-text-color-disabled);--wpp-icon-color:var(--wpp-grey-color-400)}:host .anchor.disabled:hover{cursor:not-allowed}:host .anchor.disabled .input{background-color:var(--wpp-grey-color-100);color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input:hover{cursor:not-allowed}:host .anchor.disabled .input::-webkit-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::-moz-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input:-ms-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::-ms-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .overflow-container{background-color:var(--wpp-grey-color-100)}:host .anchor.disabled .overflow-container p{color:var(--wpp-text-color-disabled)}:host .anchor.anchor-button{height:auto;padding:0;border:none;background:none;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}:host .wpp-select-portal{-webkit-box-shadow:var(--wpp-box-shadow-m);box-shadow:var(--wpp-box-shadow-m);border-radius:var(--wpp-border-radius-s);display:none;-ms-flex-align:start;align-items:flex-start;-ms-flex-direction:column;flex-direction:column;width:100%;overflow:hidden;max-height:372px;background-color:var(--wpp-grey-color-000)}:host .wpp-select-portal .wpp-input{--text-input-height-m:var(--wpp-input-select-search-input-height, 40px);--wpp-border-radius-m:0;--text-input-border-width:0;--text-input-second-border-color-focus:transparent;--text-input-first-border-color-focus:transparent;width:100%}:host .wpp-select-portal .nothing-found{padding:5px 8px}:host .wpp-select-portal .wpp-divider{width:100%}:host .wpp-select-portal .list{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;width:100%;gap:4px;padding:8px;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--wpp-grey-color-400) transparent}:host .wpp-select-portal .list::-webkit-scrollbar{width:4px;height:4px}:host .wpp-select-portal .list::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:4px;-webkit-box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400);box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400)}:host .wpp-select-portal .list .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list .wpp-list-item p{margin:0}:host .wpp-select-portal .list.list-with-scrollable{gap:0;padding:0;overflow:hidden}:host .wpp-select-portal .list-scrollable{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:4px;width:100%;padding:8px;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--wpp-grey-color-400) transparent}:host .wpp-select-portal .list-scrollable::-webkit-scrollbar{width:4px;height:4px}:host .wpp-select-portal .list-scrollable::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:4px;-webkit-box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400);box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400)}:host .wpp-select-portal .list-scrollable .select-all-section{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:4px}:host .wpp-select-portal .list-scrollable .select-all-section .select-all-divider,:host .wpp-select-portal .list-scrollable .select-all-section .pinned-items-divider{margin:4px 0}:host .wpp-select-portal .list-scrollable .select-all-section .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list-scrollable .select-all-section .wpp-list-item p{margin:0}:host .wpp-select-portal .list-scrollable .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list-scrollable .wpp-list-item::part(info-wrapper){-ms-flex-align:center;align-items:center}:host .wpp-select-portal .list-scrollable .wpp-list-item::part(checkbox){-ms-flex-item-align:center;align-self:center}:host .wpp-select-portal .list-scrollable .wpp-list-item p{margin:0}:host .wpp-select-portal .list-scrollable .loading-container{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;height:32px;gap:4px}:host .wpp-select-portal .multiple-select-folder{width:100%}:host .wpp-select-portal .multiple-select-folder-buttons{padding:0 8px 8px;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;-ms-flex-align:center;align-items:center}:host .wpp-select-portal .multiple-select-folder-buttons.with-divider{padding:7px 8px 8px}:host .wpp-select-portal .multiple-select-folder-buttons.select-all-mode{-ms-flex-pack:justify;justify-content:space-between}:host .wpp-select-portal .multiple-select-folder-buttons.select-all-mode .apply-button{margin-left:auto}:host .wpp-select-portal[data-wpp-theme=dark]{background-color:var(--wpp-grey-color-200)}:host .wpp-inline-message{display:-ms-inline-flexbox;display:inline-flex;margin-top:4px}:host .default-message::part(message-icon){display:none}:host(.wpp-text-select){width:auto;--wpp-select-min-width:auto}:host(.wpp-text-select) .anchor{height:auto;border-radius:var(--wpp-border-radius-s);-ms-flex-pack:start;justify-content:flex-start;padding:1px 6px 1px 8px;border:none;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}:host(.wpp-text-select) .truncated-text{max-width:100%;overflow:hidden;-webkit-box-sizing:border-box;box-sizing:border-box}:host(.wpp-text-select) .truncated-text .tooltip{max-width:100%}:host(.wpp-text-select) .truncated-text .tooltip::part(anchor){max-width:100%}:host(.wpp-text-select) .truncated-text .wpp-typography{white-space:nowrap;text-overflow:ellipsis}:host(.wpp-text-select) .should-truncate .wpp-typography{overflow:hidden}:host(.wpp-combined-select){--combined-select-width:var(--wpp-combined-select-width, 274px);--combined-select-element-width:var(--wpp-combined-select-element-width, 112px);--select-min-width:80px;--combined-select-min-width:250px;width:var(--combined-select-width);min-width:var(--combined-select-min-width);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:start;align-items:flex-start}:host(.wpp-combined-select) .wpp-label{margin-bottom:8px}:host(.wpp-combined-select) .combined-anchor-container{width:100%}:host(.wpp-combined-select) .inputs-container{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:start;justify-content:flex-start;width:100%}:host(.wpp-combined-select) .inputs-container .anchor{width:var(--combined-select-element-width);min-width:var(--select-min-width);border:1px solid var(--wpp-grey-color-500);border-radius:var(--wpp-border-radius-m) 0 0 var(--wpp-border-radius-m)}:host(.wpp-combined-select) .inputs-container .anchor.size-s{padding:4px 10px 4px 12px}:host(.wpp-combined-select) .inputs-container .wpp-input{-webkit-box-sizing:border-box;box-sizing:border-box;height:40px;border:1px solid var(--wpp-grey-color-500);border-radius:0 var(--wpp-border-radius-m) var(--wpp-border-radius-m) 0;border-left:none;width:100%}:host(.wpp-combined-select) .inputs-container .wpp-input.wpp-size-s{height:32px}:host(.wpp-combined-select) .inputs-container .wpp-input::part(body),:host(.wpp-combined-select) .inputs-container .wpp-input::part(anchor),:host(.wpp-combined-select) .inputs-container .wpp-input::part(input){height:100%}:host(.wpp-combined-select) .inputs-container .wpp-input::part(input){border:none}:host(.wpp-combined-select) .inputs-container:hover,:host(.wpp-combined-select) .inputs-container.label-hovered{background-color:var(--wpp-grey-color-200)}:host(.wpp-combined-select) .inputs-container:hover .overflow-container,:host(.wpp-combined-select) .inputs-container.label-hovered .overflow-container{background-color:var(--wpp-grey-color-200)}:host(.wpp-combined-select) .inputs-container:hover .anchor,:host(.wpp-combined-select) .inputs-container:hover .wpp-input,:host(.wpp-combined-select) .inputs-container.label-hovered .anchor,:host(.wpp-combined-select) .inputs-container.label-hovered .wpp-input{background-color:var(--wpp-grey-color-200);border:1px solid var(--wpp-grey-color-700)}:host(.wpp-combined-select) .inputs-container:hover .wpp-input,:host(.wpp-combined-select) .inputs-container.label-hovered .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.is-active{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active .anchor,:host(.wpp-combined-select) .inputs-container.is-active .wpp-input{border:1px solid var(--wpp-grey-color-800)}:host(.wpp-combined-select) .inputs-container.is-active .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.is-active .wpp-input::part(input):hover{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active:hover .overflow-container{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active:hover .anchor,:host(.wpp-combined-select) .inputs-container.is-active:hover .wpp-input{background-color:transparent}:host(.wpp-combined-select) .inputs-container.disabled{background-color:var(--wpp-grey-color-100);color:var(--wpp-text-color-disabled)}:host(.wpp-combined-select) .inputs-container.disabled .anchor,:host(.wpp-combined-select) .inputs-container.disabled .wpp-input{border-color:var(--wpp-grey-color-400)}:host(.wpp-combined-select) .inputs-container.disabled:hover .anchor,:host(.wpp-combined-select) .inputs-container.disabled:hover .wpp-input{background-color:var(--wpp-grey-color-100);border:1px solid var(--wpp-grey-color-400)}:host(.wpp-combined-select) .inputs-container.disabled:hover .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.disabled:hover .overflow-container{background-color:var(--wpp-grey-color-100)}:host(.wpp-combined-select) .inputs-container.with-errors .anchor,:host(.wpp-combined-select) .inputs-container.with-errors .wpp-input{border-color:var(--wpp-danger-color-400)}:host(.wpp-combined-select) .inputs-container.with-warnings .anchor,:host(.wpp-combined-select) .inputs-container.with-warnings .wpp-input{border-color:var(--wpp-warning-color-400)}";
+const wppSelectCss = ":host{--select-min-width:var(--wpp-select-min-width, 120px);display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;min-width:var(--select-min-width)}:host .wpp-label{display:-ms-inline-flexbox;display:inline-flex;margin-bottom:8px}:host>.wpp-tooltip{width:100%}:host>.wpp-tooltip::part(anchor){width:100%}:host .anchor-container .wpp-tooltip{width:100%}:host .anchor-container .wpp-tooltip::part(anchor){width:100%}:host .anchor{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:justify;justify-content:space-between;width:100%;border-radius:var(--wpp-border-radius-m);border:1px solid var(--wpp-grey-color-500);position:relative;-webkit-box-sizing:border-box;box-sizing:border-box;outline:none}:host .anchor.tab-focus{border-radius:\"\";outline:none;-webkit-box-shadow:0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color);box-shadow:0 0 0 1px var(--wpp-grey-color-000), 0 0 0 3px var(--wpp-brand-color)}:host .anchor .icon-start{height:20px;margin-right:9px}:host .anchor.size-s{height:32px;padding:4px 10px}:host .anchor.size-s .overflow-container{left:5px}:host .anchor.size-m{height:40px;padding:8px 10px}:host .anchor.size-m p .overflow-container{left:9px}:host .anchor .slot-hidden{display:none}:host .anchor .input{position:absolute;pointer-events:none;outline:none;padding:0;border:none;left:0;bottom:0;opacity:0;color:var(--grey-color-1000);font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input:hover{cursor:pointer}:host .anchor .input::-webkit-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::-moz-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input:-ms-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::-ms-input-placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .input::placeholder{font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .wpp-icon-chevron{-webkit-transition:-webkit-transform 0.2s;transition:-webkit-transform 0.2s;transition:transform 0.2s;transition:transform 0.2s, -webkit-transform 0.2s;-webkit-transform:rotateZ(0deg);transform:rotateZ(0deg);margin-left:4px}:host .anchor .wpp-icon-chevron.isOpen{-webkit-transform:rotateZ(180deg);transform:rotateZ(180deg)}:host .anchor .overflow-container{display:-ms-flexbox;display:flex;width:100%;min-width:32px;-ms-flex-align:center;align-items:center;color:var(--grey-color-1000);padding:0 2px}:host .anchor .overflow-container p{width:100%;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--wpp-typography-s-body-font-size, 14px);line-height:var(--wpp-typography-s-body-line-height, 22px);font-weight:var(--wpp-typography-s-body-font-weight, 400);color:var(--wpp-typography-s-body-color, var(--wpp-text-color));font-family:var(--wpp-typography-s-body-font-family, var(--wpp-font-family, system-ui, sans-serif));letter-spacing:var(--wpp-typography-s-body-letter-spacing, 0)}:host .anchor .overflow-container .wpp-tooltip{width:100%}:host .anchor .overflow-container .wpp-tooltip::part(anchor){width:100%}:host .anchor.opened{border-color:var(--wpp-grey-color-800)}:host .anchor:hover,:host .anchor.label-hovered{cursor:pointer;background-color:var(--wpp-grey-color-200);border-color:var(--wpp-grey-color-700);--wpp-icon-color:var(--wpp-grey-color-800)}:host .anchor:hover .input,:host .anchor.label-hovered .input{background-color:var(--wpp-grey-color-200)}:host .anchor:hover .overflow-container,:host .anchor.label-hovered .overflow-container{background-color:var(--wpp-grey-color-200)}:host .anchor:active{background-color:var(--wpp-grey-color-300);border-color:var(--wpp-grey-color-800);--wpp-icon-color:var(--wpp-grey-color-900)}:host .anchor:active .input{background-color:var(--wpp-grey-color-300)}:host .anchor:active .overflow-container{background-color:var(--wpp-grey-color-300)}:host .anchor.with-errors{border-color:var(--wpp-danger-color-400)}:host .anchor.with-warnings{border-color:var(--wpp-warning-color-400)}:host .anchor.disabled{background-color:var(--wpp-grey-color-100);border-color:var(--wpp-grey-color-400);--wpp-text-color:var(--wpp-text-color-disabled);--wpp-icon-color:var(--wpp-grey-color-400)}:host .anchor.disabled:hover{cursor:not-allowed}:host .anchor.disabled .input{background-color:var(--wpp-grey-color-100);color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input:hover{cursor:not-allowed}:host .anchor.disabled .input::-webkit-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::-moz-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input:-ms-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::-ms-input-placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .input::placeholder{color:var(--wpp-text-color-disabled)}:host .anchor.disabled .overflow-container{background-color:var(--wpp-grey-color-100)}:host .anchor.disabled .overflow-container p{color:var(--wpp-text-color-disabled)}:host .anchor.anchor-button{height:auto;padding:0;border:none;background:none;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}:host .wpp-select-portal{-webkit-box-shadow:var(--wpp-box-shadow-m);box-shadow:var(--wpp-box-shadow-m);border-radius:var(--wpp-border-radius-s);display:none;-ms-flex-align:start;align-items:flex-start;-ms-flex-direction:column;flex-direction:column;width:100%;overflow:hidden;max-height:372px;background-color:var(--wpp-grey-color-000)}:host .wpp-select-portal .wpp-input{--text-input-height-m:var(--wpp-input-select-search-input-height, 40px);--wpp-border-radius-m:0;--text-input-border-width:0;--text-input-second-border-color-focus:transparent;--text-input-first-border-color-focus:transparent;width:100%}:host .wpp-select-portal .nothing-found{padding:5px 8px}:host .wpp-select-portal .wpp-divider{width:100%}:host .wpp-select-portal .list{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;width:100%;gap:4px;padding:8px;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--wpp-grey-color-400) transparent}:host .wpp-select-portal .list::-webkit-scrollbar{width:4px;height:4px}:host .wpp-select-portal .list::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:4px;-webkit-box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400);box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400)}:host .wpp-select-portal .list .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list .wpp-list-item p{margin:0}:host .wpp-select-portal .list.list-with-scrollable{gap:0;padding:0;overflow:hidden}:host .wpp-select-portal .list-scrollable{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:4px;width:100%;padding:8px;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--wpp-grey-color-400) transparent}:host .wpp-select-portal .list-scrollable::-webkit-scrollbar{width:4px;height:4px}:host .wpp-select-portal .list-scrollable::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:4px;-webkit-box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400);box-shadow:inset 0 0 0 2px var(--wpp-grey-color-400)}:host .wpp-select-portal .list-scrollable .options-list,:host .wpp-select-portal .list-scrollable .select-all-section,:host .wpp-select-portal .list-scrollable .pinned-items-section{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;gap:4px}:host .wpp-select-portal .list-scrollable .options-list .select-all-divider,:host .wpp-select-portal .list-scrollable .options-list .pinned-items-divider,:host .wpp-select-portal .list-scrollable .select-all-section .select-all-divider,:host .wpp-select-portal .list-scrollable .select-all-section .pinned-items-divider,:host .wpp-select-portal .list-scrollable .pinned-items-section .select-all-divider,:host .wpp-select-portal .list-scrollable .pinned-items-section .pinned-items-divider{margin:4px 0}:host .wpp-select-portal .list-scrollable .options-list .wpp-list-item,:host .wpp-select-portal .list-scrollable .select-all-section .wpp-list-item,:host .wpp-select-portal .list-scrollable .pinned-items-section .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list-scrollable .options-list .wpp-list-item p,:host .wpp-select-portal .list-scrollable .select-all-section .wpp-list-item p,:host .wpp-select-portal .list-scrollable .pinned-items-section .wpp-list-item p{margin:0}:host .wpp-select-portal .list-scrollable .wpp-list-item{--wpp-list-item-width:100%;width:100%}:host .wpp-select-portal .list-scrollable .wpp-list-item::part(info-wrapper){-ms-flex-align:center;align-items:center}:host .wpp-select-portal .list-scrollable .wpp-list-item::part(checkbox){-ms-flex-item-align:center;align-self:center}:host .wpp-select-portal .list-scrollable .wpp-list-item p{margin:0}:host .wpp-select-portal .list-scrollable .loading-container{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;height:32px;gap:4px}:host .wpp-select-portal .multiple-select-folder{width:100%}:host .wpp-select-portal .multiple-select-folder-buttons{padding:0 8px 8px;-webkit-box-sizing:border-box;box-sizing:border-box;width:100%;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;-ms-flex-align:center;align-items:center}:host .wpp-select-portal .multiple-select-folder-buttons.with-divider{padding:7px 8px 8px}:host .wpp-select-portal .multiple-select-folder-buttons.select-all-mode{-ms-flex-pack:justify;justify-content:space-between}:host .wpp-select-portal .multiple-select-folder-buttons.select-all-mode .apply-button{margin-left:auto}:host .wpp-select-portal[data-wpp-theme=dark]{background-color:var(--wpp-grey-color-200)}:host .wpp-inline-message{display:-ms-inline-flexbox;display:inline-flex;margin-top:4px}:host .default-message::part(message-icon){display:none}:host(.wpp-text-select){width:auto;--wpp-select-min-width:auto}:host(.wpp-text-select) .anchor{height:auto;border-radius:var(--wpp-border-radius-s);-ms-flex-pack:start;justify-content:flex-start;padding:1px 6px 1px 8px;border:none;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}:host(.wpp-text-select) .truncated-text{max-width:100%;overflow:hidden;-webkit-box-sizing:border-box;box-sizing:border-box}:host(.wpp-text-select) .truncated-text .tooltip{max-width:100%}:host(.wpp-text-select) .truncated-text .tooltip::part(anchor){max-width:100%}:host(.wpp-text-select) .truncated-text .wpp-typography{white-space:nowrap;text-overflow:ellipsis}:host(.wpp-text-select) .should-truncate .wpp-typography{overflow:hidden}:host(.wpp-combined-select){--combined-select-width:var(--wpp-combined-select-width, 274px);--combined-select-element-width:var(--wpp-combined-select-element-width, 112px);--select-min-width:80px;--combined-select-min-width:250px;width:var(--combined-select-width);min-width:var(--combined-select-min-width);display:-ms-inline-flexbox;display:inline-flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:start;align-items:flex-start}:host(.wpp-combined-select) .wpp-label{margin-bottom:8px}:host(.wpp-combined-select) .combined-anchor-container{width:100%}:host(.wpp-combined-select) .inputs-container{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:start;justify-content:flex-start;width:100%}:host(.wpp-combined-select) .inputs-container .anchor{width:var(--combined-select-element-width);min-width:var(--select-min-width);border:1px solid var(--wpp-grey-color-500);border-radius:var(--wpp-border-radius-m) 0 0 var(--wpp-border-radius-m)}:host(.wpp-combined-select) .inputs-container .anchor.size-s{padding:4px 10px 4px 12px}:host(.wpp-combined-select) .inputs-container .wpp-input{-webkit-box-sizing:border-box;box-sizing:border-box;height:40px;border:1px solid var(--wpp-grey-color-500);border-radius:0 var(--wpp-border-radius-m) var(--wpp-border-radius-m) 0;border-left:none;width:100%}:host(.wpp-combined-select) .inputs-container .wpp-input.wpp-size-s{height:32px}:host(.wpp-combined-select) .inputs-container .wpp-input::part(body),:host(.wpp-combined-select) .inputs-container .wpp-input::part(anchor),:host(.wpp-combined-select) .inputs-container .wpp-input::part(input){height:100%}:host(.wpp-combined-select) .inputs-container .wpp-input::part(input){border:none;border-radius:0 var(--wpp-border-radius-m) var(--wpp-border-radius-m) 0}:host(.wpp-combined-select) .inputs-container .wpp-input.wpp-size-s::part(input){border-radius:0 var(--wpp-border-radius-s) var(--wpp-border-radius-s) 0}:host(.wpp-combined-select) .inputs-container:hover,:host(.wpp-combined-select) .inputs-container.label-hovered{background-color:var(--wpp-grey-color-200)}:host(.wpp-combined-select) .inputs-container:hover .overflow-container,:host(.wpp-combined-select) .inputs-container.label-hovered .overflow-container{background-color:var(--wpp-grey-color-200)}:host(.wpp-combined-select) .inputs-container:hover .anchor,:host(.wpp-combined-select) .inputs-container:hover .wpp-input,:host(.wpp-combined-select) .inputs-container.label-hovered .anchor,:host(.wpp-combined-select) .inputs-container.label-hovered .wpp-input{background-color:var(--wpp-grey-color-200);border:1px solid var(--wpp-grey-color-700)}:host(.wpp-combined-select) .inputs-container:hover .wpp-input,:host(.wpp-combined-select) .inputs-container.label-hovered .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.is-active{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active .anchor,:host(.wpp-combined-select) .inputs-container.is-active .wpp-input{border:1px solid var(--wpp-grey-color-800)}:host(.wpp-combined-select) .inputs-container.is-active .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.is-active .wpp-input::part(input):hover{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active:hover .overflow-container{background-color:transparent}:host(.wpp-combined-select) .inputs-container.is-active:hover .anchor,:host(.wpp-combined-select) .inputs-container.is-active:hover .wpp-input{background-color:transparent}:host(.wpp-combined-select) .inputs-container.disabled{background-color:var(--wpp-grey-color-100);color:var(--wpp-text-color-disabled)}:host(.wpp-combined-select) .inputs-container.disabled .anchor,:host(.wpp-combined-select) .inputs-container.disabled .wpp-input{border-color:var(--wpp-grey-color-400)}:host(.wpp-combined-select) .inputs-container.disabled:hover .anchor,:host(.wpp-combined-select) .inputs-container.disabled:hover .wpp-input{background-color:var(--wpp-grey-color-100);border:1px solid var(--wpp-grey-color-400)}:host(.wpp-combined-select) .inputs-container.disabled:hover .wpp-input{border-left:none}:host(.wpp-combined-select) .inputs-container.disabled:hover .overflow-container{background-color:var(--wpp-grey-color-100)}:host(.wpp-combined-select) .inputs-container.with-errors .anchor,:host(.wpp-combined-select) .inputs-container.with-errors .wpp-input{border-color:var(--wpp-danger-color-400)}:host(.wpp-combined-select) .inputs-container.with-warnings .anchor,:host(.wpp-combined-select) .inputs-container.with-warnings .wpp-input{border-color:var(--wpp-warning-color-400)}";
 
 const MINIMUM_ITEMS_COUNT_TO_DISPLAY_SEARCH = 10;
 const TRUNCATION_DELAY = 100;
+let selectInstanceId = 0;
 const WppSelect = class {
   constructor(hostRef) {
     registerInstance(this, hostRef);
@@ -236,6 +247,8 @@ const WppSelect = class {
     this.canClearAll = false;
     // ************************************
     this.LIB_COMPONENTS_PREFIX = 'wpp-';
+    this.listboxId = `wpp-select-listbox-${++selectInstanceId}`;
+    this.messageId = `wpp-select-message-${selectInstanceId}`;
     this.getSelectedItems = () => {
       if (this.type === 'multiple') {
         const selectedItems = this.internalList?.filter((item) => this.emittedValue.some((emittedValueItem) => lodash.isEqual(emittedValueItem, item.value)));
@@ -381,27 +394,29 @@ const WppSelect = class {
         return h(Fragment, null);
       }
       if (this.loading) {
-        return (h("div", { class: "loading-container" }, h("wpp-spinner-v4-7-0", null), h("wpp-typography-v4-7-0", { type: "s-body" }, this._locales.loadingText)));
+        return (h("div", { class: "loading-container" }, h("wpp-spinner-v4-8-0", null), h("wpp-typography-v4-8-0", { type: "s-body" }, this._locales.loadingText)));
       }
-      if (this.internalList?.length === 0) {
-        return (h("wpp-typography-v4-7-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
-      }
-      let hiddeItemsCount = 0;
+      // Options take real focus, so a scrollable single-select list needs one tab stop (APG roving
+      // tabindex): the selected option, or the first one when nothing is selected.
+      const isFocusable = (item) => !item.hidden && !item.disabled && !item.nonInteractive;
+      const rovingTabStopItem = this.type === 'single'
+        ? (this.internalList?.find(item => item.checked && isFocusable(item)) ?? this.internalList?.find(isFocusable))
+        : undefined;
       return (h(Fragment, null, this.internalList?.map((item) => {
         const { label, hidden, ...rest } = item;
         const isPinned = this.filteredPinnedItems.some(p => lodash.isEqual(p.value, item.value));
-        if (hidden || isPinned) {
-          if (hidden)
-            hiddeItemsCount++;
-          if (hiddeItemsCount === this.internalList?.length) {
-            return (h("wpp-typography-v4-7-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
-          }
+        if (hidden || isPinned)
           return null;
-        }
-        return (h("wpp-list-item-v4-7-0", { onWppChangeListItem: this.handleClickListItem, key: this.convertValueToKey(item.value), ref: item.checked && this.type === 'single'
+        return (h("wpp-list-item-v4-8-0", { onWppChangeListItem: this.handleClickListItem, key: this.convertValueToKey(item.value), ref: item.checked && this.type === 'single'
             ? el => (this.selectedItemRef = el)
-            : undefined, isDarkTheme: this.isDarkTheme, ...rest, id: item.id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${item.id}` : undefined }, h("p", { slot: "label" }, label), item?.slots && this.renderSlotsInListItem(item.slots, Boolean(label)).map((slotNode) => slotNode)));
+            : undefined, isDarkTheme: this.isDarkTheme, isRovingTabStop: item === rovingTabStopItem, role: "option", "aria-selected": item.checked ? 'true' : 'false', "aria-disabled": item.disabled ? 'true' : 'false', ...rest, id: item.id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${item.id}` : undefined }, h("p", { slot: "label" }, label), item?.slots && this.renderSlotsInListItem(item.slots, Boolean(label)).map((slotNode) => slotNode)));
       })));
+    };
+    // Rendered beside the listbox rather than inside it, as a listbox may only own options
+    this.renderEmptyText = () => {
+      if (!this.isOpen || this.loading || this.internalList?.some(item => !item.hidden))
+        return null;
+      return (h("wpp-typography-v4-8-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
     };
     this.renderPinnedItems = () => {
       const items = this.filteredPinnedItems;
@@ -416,7 +431,7 @@ const WppSelect = class {
           return null;
         const { label, value, checked, disabled, id, slots } = current;
         const itemValueKey = this.convertValueToKey(value);
-        return (h("wpp-list-item-v4-7-0", { onWppChangeListItem: this.handleClickListItem, key: `pinned-${itemValueKey}`, value: value, checked: checked, disabled: disabled, multiple: true, isDarkTheme: this.isDarkTheme, id: id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${id}` : undefined, class: "pinned-item" }, h("p", { slot: "label" }, label), slots && this.renderSlotsInListItem(slots, Boolean(label)).map((slotNode) => slotNode)));
+        return (h("wpp-list-item-v4-8-0", { onWppChangeListItem: this.handleClickListItem, key: `pinned-${itemValueKey}`, value: value, checked: checked, disabled: disabled, nonInteractive: current.nonInteractive, multiple: true, role: "option", "aria-selected": checked ? 'true' : 'false', "aria-disabled": disabled ? 'true' : 'false', isDarkTheme: this.isDarkTheme, id: id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${id}` : undefined, class: "pinned-item" }, h("p", { slot: "label" }, label), slots && this.renderSlotsInListItem(slots, Boolean(label)).map((slotNode) => slotNode)));
       })));
     };
     this.renderSlotsInListItem = (slots, isLabelExists) => slots
@@ -621,20 +636,14 @@ const WppSelect = class {
         },
       });
     };
-    // `setFocus()` on a list item does not check whether that item is disabled, so the first
-    // *focusable* option is resolved here — otherwise focus can land on a row the user cannot
-    // activate or arrow away from.
     this.focusFirstListItem = () => {
-      const [firstFocusable] = this.getPortalItems();
+      const items = this.getPortalItems();
+      const firstFocusable = items.find(item => item.getAttribute('aria-selected') === 'true') ||
+        items.find(item => item.getAttribute('role') === 'option') ||
+        items[0];
       if (!firstFocusable)
         return;
-      const listItem = firstFocusable;
-      if (typeof listItem.setFocus === 'function') {
-        listItem.setFocus();
-      }
-      else {
-        firstFocusable.focus();
-      }
+      firstFocusable.focus();
     };
     this.focusSearchInput = () => {
       if (!this.portalRef)
@@ -666,24 +675,27 @@ const WppSelect = class {
       }
     };
     this.onClickListItemSingle = (listItemValue) => {
-      // Selecting an option hides the popup together with the focused option, which would silently
-      // drop keyboard focus to the page body (WCAG 2.4.3). Captured before hiding. The active
-      // element is resolved through shadow roots: after tippy relocates the portal to its
-      // body-level root the option is the document's active element directly, but before
-      // relocation it sits behind the host's shadow boundary.
-      let activeEl = document.activeElement;
-      while (activeEl?.shadowRoot?.activeElement)
-        activeEl = activeEl.shadowRoot.activeElement;
-      const focusWasInPortal = !!this.portalRef && !!activeEl && this.portalRef.contains(activeEl);
       if (!lodash.isEqual(this.value, listItemValue)) {
         this.emittedValue = listItemValue;
       }
+      this.hideDropdownAndRestoreFocus();
+    };
+    this.hideDropdownAndRestoreFocus = (restoreKeyboardFocus = false, focusVisible = true) => {
+      let activeEl = document.activeElement;
+      let focusWasInPortal = false;
+      // Check each shadow host as well as the deepest node, including footer button inputs.
+      while (activeEl) {
+        if (this.portalRef?.contains(activeEl)) {
+          focusWasInPortal = true;
+          break;
+        }
+        activeEl = activeEl.shadowRoot?.activeElement ?? null;
+      }
       this.tippyInstance?.hide();
-      // Mirrors the Escape behaviour: focus returns to the anchor the popup belongs to. The focus
-      // styling is left as it was — a keyboard user is already in `tab-focus`, and forcing it here
-      // would light the keyboard ring up after a mouse selection too.
       if (focusWasInPortal) {
-        this.anchorRef?.focus();
+        if (restoreKeyboardFocus)
+          this.focusType = FOCUS_TYPE.TAB;
+        this.focusAnchor(focusVisible);
       }
     };
     this.onClickListItemMultiple = (listItemValue) => {
@@ -738,11 +750,14 @@ const WppSelect = class {
         this.handleSelectAll();
       }
     };
-    this.handleApply = () => {
+    this.handleApply = (event) => {
       if (!this.isOpen)
         return;
       this.wppApply.emit();
-      this.tippyInstance?.hide();
+      const restoreKeyboardFocus = event?.detail === 0;
+      if (!restoreKeyboardFocus)
+        this.focusType = FOCUS_TYPE.NONE;
+      this.hideDropdownAndRestoreFocus(restoreKeyboardFocus, restoreKeyboardFocus);
     };
     this.setShouldShowSearch = () => {
       if (!this.host)
@@ -760,7 +775,7 @@ const WppSelect = class {
         return;
       if (shouldFocus) {
         this.focusType = FOCUS_TYPE.TAB;
-        this.anchorRef?.focus();
+        this.focusAnchor();
       }
       if (this.tippyInstance.state.isVisible) {
         this.tippyInstance.hide();
@@ -777,44 +792,92 @@ const WppSelect = class {
       this.hasIconStartSlot = !emptyStates.icon;
       this.anchorButton = !emptyStates.anchorButton;
     };
-    this.onKeyUp = (event) => {
-      if (event.key === 'Tab') {
-        this.focusType = FOCUS_TYPE.TAB;
+    this.focusAnchor = (focusVisible = true) => {
+      const trigger = this.anchorButton ? this.host.querySelector('[slot="anchor-button"]') : undefined;
+      if (!trigger) {
+        this.anchorRef?.focus();
+        return;
       }
+      const triggerWithFocusMethod = trigger;
+      if (triggerWithFocusMethod.setFocus) {
+        void triggerWithFocusMethod.setFocus({ focusVisible });
+        return;
+      }
+      trigger.focus();
+    };
+    this.onKeyUp = (event) => {
+      if (event.key !== 'Tab')
+        return;
+      this.focusType = this.anchorRef && event.composedPath()[0] === this.anchorRef ? FOCUS_TYPE.TAB : FOCUS_TYPE.NONE;
     };
     this.onKeyDown = (event) => {
-      if (event.key === 'Enter') {
+      if (this.disabled)
+        return;
+      if (event.key === 'Escape' && this.tippyInstance?.state.isVisible) {
+        this.onPortalKeyDown(event);
+        return;
+      }
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
-        this.tippyInstance?.show();
+        if (!this.tippyInstance?.state.isVisible) {
+          this.tippyInstance?.show();
+        }
       }
     };
-    this.onKeyDownPortal = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        this.tippyInstance?.hide();
-        this.anchorRef?.focus();
-        this.focusType = FOCUS_TYPE.TAB;
-      }
-    };
-    // The `.wpp-list-item` class is stable even though the tag carries the versioned-build postfix,
-    // so the options are selected directly. Disabled items (tabindex -1) are skipped.
-    this.getPortalItems = () => Array.from(this.portalRef?.querySelectorAll('.wpp-list-item') ?? []).filter(el => el.tabIndex >= 0);
-    // Roving focus for the open dropdown list (W3C ARIA APG select pattern): Up/Down move DOM
+    // The `.wpp-list-item` class is stable even though the tag carries the versioned-build postfix.
+    this.getPortalItems = () => Array.from(this.portalRef?.querySelectorAll('.wpp-list-item[role="option"], .select-all-item') ?? []).filter(el => !el.disabled && !el.nonInteractive && !el.hidden && el.getAttribute('aria-disabled') !== 'true');
+    this.getTriggerLabel = () => this.ariaProps.label || this.labelConfig?.text || this.placeholder || this._locales.selectAriaLabel;
+    this.getListboxLabel = () => this.ariaProps.label || this.labelConfig?.text || this.placeholder || this._locales.optionsAriaLabel;
+    this.getMessageDescribedBy = () => [
+      this.ariaProps.describedby,
+      this.message && (!this.isRenderMessageInTooltip || this.isTextSelect) ? this.messageId : undefined,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
+    // `focusin` because the tooltip wraps the controls that take the focus (the combined select's input, a slotted
+    // anchor button) and `focus` does not bubble up to it.
+    this.getMessageTooltipConfig = () => ({ trigger: 'mouseenter focusin', ...this.tooltipConfig });
+    this.getTooltipMessageDescription = () => this.isRenderMessageInTooltip
+      ? [this.ariaProps.description, this.message].filter(Boolean).join(' ') || undefined
+      : undefined;
+    // Programmatic focus for the open listbox: Up/Down move DOM
     // focus between options, Escape closes the popup and returns the focus ring to the anchor.
     // Bound on the portal, so it keeps working after tippy relocates it into its body-level root.
     this.onPortalKeyDown = (event) => {
       if (event.key === 'Escape') {
-        this.onKeyDownPortal(event);
+        event.preventDefault();
+        event.stopPropagation();
+        this.tippyInstance?.hide();
+        this.focusAnchor();
+        this.focusType = FOCUS_TYPE.TAB;
         return;
       }
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')
+      const path = event.composedPath();
+      const isOptionActivation = event.key === 'Enter' || event.key === ' ';
+      if (this.type !== 'multiple' &&
+        isOptionActivation &&
+        this.tippyInstance?.state.isVisible === false &&
+        this.getPortalItems().some(item => path.includes(item))) {
+        this.focusType = FOCUS_TYPE.TAB;
+        return;
+      }
+      const isArrowKey = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+      const isBoundaryKey = event.key === 'Home' || event.key === 'End';
+      if (!isArrowKey && !isBoundaryKey)
         return;
       const items = this.getPortalItems();
       if (!items.length)
         return;
-      event.preventDefault();
-      const path = event.composedPath();
       const currentIndex = items.findIndex(item => path.includes(item));
+      // Home/End must keep their native text-editing behavior in the search input.
+      if (isBoundaryKey && currentIndex === -1)
+        return;
+      event.preventDefault();
+      if (isBoundaryKey) {
+        const options = items.filter(item => item.getAttribute('role') === 'option');
+        options[event.key === 'Home' ? 0 : options.length - 1]?.focus();
+        return;
+      }
       const step = event.key === 'ArrowDown' ? 1 : -1;
       const nextIndex = currentIndex === -1
         ? step === 1
@@ -822,6 +885,16 @@ const WppSelect = class {
           : items.length - 1
         : Math.min(items.length - 1, Math.max(0, currentIndex + step));
       items[nextIndex]?.focus();
+    };
+    this.handleStartSentinelFocus = () => {
+      this.tippyInstance?.hide();
+      this.focusType = FOCUS_TYPE.TAB;
+      this.focusAnchor();
+    };
+    this.handleEndSentinelFocus = () => {
+      this.focusType = FOCUS_TYPE.TAB;
+      this.focusAnchor();
+      this.tippyInstance?.hide();
     };
     this.onFocus = (event) => {
       this.wppFocus.emit(event);
@@ -880,6 +953,7 @@ const WppSelect = class {
     this.labelConfig = undefined;
     this.labelTooltipConfig = {
       popperOptions: { strategy: 'fixed' },
+      tabIndex: 0,
     };
     this.size = 'm';
     this.enableStaticOptions = false;
@@ -1143,7 +1217,7 @@ const WppSelect = class {
     }
     return renderCombinedSelect.call(this);
   }
-  static get registryIs() { return "wpp-select-v4-7-0"; }
+  static get registryIs() { return "wpp-select-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "displayValue": ["onUpdateDisplayValue"],

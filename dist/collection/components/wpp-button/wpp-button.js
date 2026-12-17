@@ -160,13 +160,14 @@ export class WppButton {
     this.ariaProps = {};
   }
   /**
-   * Method that sets focus on the native button.
+   * Method that sets focus on the native button. The keyboard focus ring shows unless `focusVisible` is
+   * false, which suits focus moved in response to a pointer press.
    */
-  async setFocus() {
+  async setFocus(options = {}) {
     setTimeout(() => {
       if (this.buttonRef) {
         this.buttonRef.focus();
-        this.focusType = FOCUS_TYPE.TAB;
+        this.focusType = options.focusVisible === false ? FOCUS_TYPE.MOUSE : FOCUS_TYPE.TAB;
       }
     }, 0);
   }
@@ -184,10 +185,10 @@ export class WppButton {
     this.validAriaProps = getAriaProps(this.ariaProps);
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), onClick: this.handleClick, onKeyUp: this.onKeyUp, onKeyDown: this.onKeyDown, onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, exportparts: "button, spinner-wrapper, spinner, text, inner, icon-start, icon-end, icon-start-wrapper, icon-end-wrapper" }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), autoFocus: this.autoFocus, disabled: this.disabled || this.loading, formAction: this.formAction, formEncType: this.formEncType, formMethod: this.formMethod, formNoValidate: this.formNoValidate, formTarget: this.formTarget, value: this.value, name: this.name, type: this.type, part: "button", "data-testid": "wppButton", "aria-haspopup": this.isMenuBtn ? 'menu' : undefined, ...this.validAriaProps }, this.loading && (h("div", { class: this.loaderCssClasses(), part: "spinner-wrapper" }, h("wpp-spinner-v4-7-0", { color: this.getSpinnerColor(), part: "spinner" }))), h("div", { class: this.contentCssClasses() }, h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), h("span", { class: "truncate", part: "text" }, h("slot", { onSlotchange: this.updateSlotData, part: "inner" })), this.isMenuButton() ? (h("div", { class: this.iconEndCssClasses(), part: "icon-end" }, h("wpp-icon-chevron-v4-7-0", { direction: "down", color: "var(--wpp-grey-color-000)" }))) : (h(WrappedSlot, { wrapperClass: this.iconEndCssClasses(), name: "icon-end", onSlotchange: this.updateSlotData }))))));
+    return (h(Host, { class: this.hostCssClasses(), onClick: this.handleClick, onKeyUp: this.onKeyUp, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onMouseDown: this.onMouseDown, exportparts: "button, spinner-wrapper, spinner, text, inner, icon-start, icon-end, icon-start-wrapper, icon-end-wrapper" }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), onBlur: this.onBlur, autoFocus: this.autoFocus, disabled: this.disabled || this.loading, formAction: this.formAction, formEncType: this.formEncType, formMethod: this.formMethod, formNoValidate: this.formNoValidate, formTarget: this.formTarget, value: this.value, name: this.name, type: this.type, part: "button", "data-testid": "wppButton", "aria-haspopup": this.isMenuBtn ? 'menu' : undefined, ...this.validAriaProps }, this.loading && (h("div", { class: this.loaderCssClasses(), part: "spinner-wrapper" }, h("wpp-spinner-v4-8-0", { color: this.getSpinnerColor(), part: "spinner" }))), h("div", { class: this.contentCssClasses() }, h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), h("span", { class: "truncate", part: "text" }, h("slot", { onSlotchange: this.updateSlotData, part: "inner" })), this.isMenuButton() ? (h("div", { class: this.iconEndCssClasses(), part: "icon-end" }, h("wpp-icon-chevron-v4-8-0", { direction: "down", color: "var(--wpp-grey-color-000)" }))) : (h(WrappedSlot, { wrapperClass: this.iconEndCssClasses(), name: "icon-end", onSlotchange: this.updateSlotData }))))));
   }
   static get is() { return "wpp-button"; }
-  static get registryIs() { return "wpp-button-v4-7-0"; }
+  static get registryIs() { return "wpp-button-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {
@@ -568,8 +569,11 @@ export class WppButton {
     return {
       "setFocus": {
         "complexType": {
-          "signature": "() => Promise<void>",
-          "parameters": [],
+          "signature": "(options?: { focusVisible?: boolean; }) => Promise<void>",
+          "parameters": [{
+              "tags": [],
+              "text": ""
+            }],
           "references": {
             "Promise": {
               "location": "global",
@@ -579,7 +583,7 @@ export class WppButton {
           "return": "Promise<void>"
         },
         "docs": {
-          "text": "Method that sets focus on the native button.",
+          "text": "Method that sets focus on the native button. The keyboard focus ring shows unless `focusVisible` is\nfalse, which suits focus moved in response to a pointer press.",
           "tags": []
         }
       }

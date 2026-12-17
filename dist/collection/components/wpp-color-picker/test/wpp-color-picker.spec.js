@@ -47,7 +47,7 @@ const renderPickerWith = async (props) => {
   const tippy = mockTippy();
   const page = await newSpecPage({
     components: [WppColorPicker],
-    template: () => h("wpp-color-picker-v4-7-0", { ...props }),
+    template: () => h("wpp-color-picker-v4-8-0", { ...props }),
   });
   const host = page.body.querySelector('wpp-color-picker');
   return { page, tippy, host, popup: host.shadowRoot.querySelector('[role="dialog"]') };

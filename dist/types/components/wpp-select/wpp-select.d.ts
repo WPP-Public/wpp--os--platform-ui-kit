@@ -26,6 +26,8 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   protected inputRef?: HTMLDivElement;
   protected overflowContainerRef?: HTMLDivElement;
   protected selectedItemRef?: HTMLWppListItemElement;
+  protected readonly listboxId: string;
+  protected readonly messageId: string;
   host: HTMLWppSelectElement;
   isOpen: boolean;
   searchText: string;
@@ -127,6 +129,7 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   /**
    * Tooltip config for label, under the hood tooltip using tippy.js,
    * all information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/`
+   * The label info icon is keyboard-focusable by default; set `tabIndex: -1` to remove it from the tab order.
    */
   readonly labelTooltipConfig: DropdownConfig;
   /**
@@ -253,7 +256,7 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   componentDidLoad(): void;
   connectedCallback(): void;
   disconnectedCallback(): void;
-  protected get _locales(): SelectLocaleInterface;
+  protected get _locales(): Required<SelectLocaleInterface>;
   private checkMessageInTooltip;
   private checkTruncationInTextSelect;
   private onUpdateListSingle;
@@ -263,6 +266,7 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   private checkListAgainstValueMultiple;
   private convertValueToKey;
   protected renderList: () => HTMLElement;
+  protected renderEmptyText: () => HTMLElement | null;
   protected get filteredPinnedItems(): ListItemInterface[];
   protected renderPinnedItems: () => VNode;
   private renderSlotsInListItem;
@@ -281,6 +285,7 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   protected handleSearch: (event: WppInputCustomEvent<InputChangeEventDetail>) => void;
   protected handleClickListItem: (event: WppListItemCustomEvent<ListItemChangeEventDetail>) => void;
   private onClickListItemSingle;
+  private hideDropdownAndRestoreFocus;
   private onClickListItemMultiple;
   private updateScrollState;
   protected handleSelectAll: () => void;
@@ -292,15 +297,22 @@ export declare class WppSelect implements BaseComponent, BaseFormControl<SelectV
   protected get selectAllCount(): number;
   protected get isSelectAllDisabled(): boolean;
   protected handleSelectAllToggle: () => void;
-  protected handleApply: () => void;
+  protected handleApply: (event?: MouseEvent) => void;
   protected setShouldShowSearch: () => false | undefined;
   protected handleClick: (shouldFocus?: boolean) => void;
   protected updateSlotData: () => void;
+  protected focusAnchor: (focusVisible?: boolean) => void;
   protected onKeyUp: (event: KeyboardEvent) => void;
   protected onKeyDown: (event: KeyboardEvent) => void;
-  protected onKeyDownPortal: (event: KeyboardEvent) => void;
-  protected getPortalItems: () => HTMLElement[];
+  protected getPortalItems: () => HTMLWppListItemElement[];
+  protected getTriggerLabel: () => string;
+  protected getListboxLabel: () => string;
+  protected getMessageDescribedBy: () => string | undefined;
+  protected getMessageTooltipConfig: () => DropdownConfig;
+  protected getTooltipMessageDescription: () => string | undefined;
   protected onPortalKeyDown: (event: KeyboardEvent) => void;
+  protected handleStartSentinelFocus: () => void;
+  protected handleEndSentinelFocus: () => void;
   protected onFocus: (event: FocusEvent) => void;
   protected onBlur: (event?: FocusEvent) => void;
   protected hasErrorsOrWarnings: (type: 'error' | 'warning') => boolean;

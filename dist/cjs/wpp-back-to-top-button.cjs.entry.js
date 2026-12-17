@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils = require('./utils-8b2c3bc1.js');
+const utils = require('./utils-a3d5f316.js');
 const common = require('./common-ee802540.js');
 const subscribeToTheme = require('./subscribe-to-theme-f2fa6289.js');
 require('./consts-d8f5ef98.js');
@@ -93,9 +93,9 @@ const WppBackToTopButton = class {
     return utils.mergeLocales(LOCALES_DEFAULTS, this.locales);
   }
   render() {
-    return (index.h(index.Host, { class: this.hostCssClasses(), exportparts: "button, icon", onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, index.h("button", { ref: el => (this.buttonRef = el), onBlur: this.onBlur, onFocus: this.onFocus, class: this.buttonCssClasses(), type: "button", part: "button", "data-testid": "wppBackToTopButton", "aria-label": utils.getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, index.h("wpp-icon-arrow-v4-7-0", { direction: "up", class: "icon", part: "icon" }))));
+    return (index.h(index.Host, { class: this.hostCssClasses(), exportparts: "button, icon", onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, index.h("button", { ref: el => (this.buttonRef = el), onBlur: this.onBlur, onFocus: this.onFocus, class: this.buttonCssClasses(), type: "button", part: "button", "data-testid": "wppBackToTopButton", "aria-label": utils.getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, index.h("wpp-icon-arrow-v4-8-0", { direction: "up", class: "icon", part: "icon" }))));
   }
-  static get registryIs() { return "wpp-back-to-top-button-v4-7-0"; }
+  static get registryIs() { return "wpp-back-to-top-button-v4-8-0"; }
   get host() { return index.getElement(this); }
   static get watchers() { return {
     "ariaProps": ["onUpdateAriaProps"]

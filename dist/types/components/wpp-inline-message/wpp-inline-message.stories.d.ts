@@ -6,6 +6,7 @@ export declare const Warning: StoryObj<Components.WppInlineMessage>;
 export declare const Error: StoryObj<Components.WppInlineMessage>;
 export declare const Informational: StoryObj<Components.WppInlineMessage>;
 export declare const Success: StoryObj<Components.WppInlineMessage>;
+export declare const WithMarkdown: StoryObj<Components.WppInlineMessage>;
 export declare const WithInput: {
   (args: Components.WppInput): import("lit-html").TemplateResult<1>;
   args: {

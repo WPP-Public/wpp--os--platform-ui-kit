@@ -3,9 +3,9 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils$1 = require('./utils-6bd71e6d.js');
+const utils$1 = require('./utils-14522e73.js');
 const WrappedSlot = require('./WrappedSlot-1f8b2d26.js');
-const utils = require('./utils-8b2c3bc1.js');
+const utils = require('./utils-a3d5f316.js');
 const subscribeToTheme = require('./subscribe-to-theme-f2fa6289.js');
 require('./consts-d8f5ef98.js');
 require('./theme-observer-4179316e.js');
@@ -56,7 +56,7 @@ const WppStep = class {
     };
     this.renderStep = () => {
       if (!this.isSubStep() && this.completed) {
-        return index.h("wpp-icon-tick-v4-7-0", { color: "var(--wpp-grey-color-000)" });
+        return index.h("wpp-icon-tick-v4-8-0", { color: "var(--wpp-grey-color-000)" });
       }
       if (this.isSubStep()) {
         return null;
@@ -185,13 +185,13 @@ const WppStep = class {
     this.renderStepTypeData = () => {
       let icon;
       if (this.error)
-        icon = index.h("wpp-icon-error-v4-7-0", null);
+        icon = index.h("wpp-icon-error-v4-8-0", null);
       if (this.warning)
-        icon = index.h("wpp-icon-warning-v4-7-0", null);
+        icon = index.h("wpp-icon-warning-v4-8-0", null);
       if (!icon)
         return null;
       if (this.iconDescription) {
-        return (index.h("wpp-tooltip-v4-7-0", { config: { placement: 'bottom' }, text: this.iconDescription }, icon));
+        return (index.h("wpp-tooltip-v4-8-0", { config: { placement: 'bottom' }, text: this.iconDescription }, icon));
       }
       return (index.h("div", { class: "icon", part: "icon" }, icon));
     };
@@ -244,9 +244,9 @@ const WppStep = class {
   }
   render() {
     const hostRole = this.substep ? undefined : 'listitem';
-    return (index.h(index.Host, { class: this.hostCssClasses(), role: hostRole, tabIndex: -1, "aria-disabled": this.isDisabled ? 'true' : 'false', "aria-current": this.displayedStep ? 'step' : 'false', exportparts: "wrapper, step, step-bg, step-index, step-label, optional, icon, last-step, last-step-text, label, label-wrapper, ws-wrapper, ws-inner", onClick: this.handleStepClick, onFocus: this.handleFocus, onKeyDown: this.handleKeyDown }, index.h("div", { class: this.stepWrapperCssClasses(), part: "wrapper" }, this.orientation === 'vertical' && (index.h("div", { class: this.stepBgCssClasses(), part: "step-bg" }, index.h("div", { class: this.stepTextWrapperCssClasses(), part: "step-label" }, !this.labelTooltipText ? (index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, name: "label" })) : (index.h("wpp-tooltip-v4-7-0", { class: "label-tooltip", config: { placement: 'right' }, text: this.labelTooltipText }, index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, wrapperClass: 'label-wrapper', name: "label" }))), this.tooltipText ? (index.h("div", { class: "step-description" }, index.h("wpp-tooltip-v4-7-0", { class: "description-tooltip", config: { placement: 'right' }, text: this.tooltipText }, index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, name: "description" })))) : (index.h("div", { class: "step-description" }, index.h("slot", { onSlotchange: this.handleSlotChange, name: "description" })))), this.renderStepTypeData())), index.h("div", { class: this.stepCssClasses(), part: "step" }, index.h("span", { class: this.stepIndexCssClasses(), part: "step-index" }, this.renderStep()), this.orientation === 'horizontal' && (index.h("div", { class: this.stepTextWrapperCssClasses(), part: "step-label" }, index.h(WrappedSlot.WrappedSlot, { name: "label" }), this.renderStepTypeData()))), !this.lastStep && (index.h("div", { class: this.stepConnectorCssClasses(), part: "last-step" }, index.h("span", { class: this.connectorLineCssClasses(), part: "last-step-text" })))), (this.labelTooltipText || this.tooltipText) && (index.h("wpp-tooltip-v4-7-0", { class: "focus-tooltip", config: this.getFocusTooltipConfig(), text: [this.labelTooltipText, this.tooltipText].filter(Boolean).join('\n'), disabled: this.isDisabled }, index.h("span", null))), index.h(WrappedSlot.WrappedSlot, { wrapperClass: "steps-list-container" })));
+    return (index.h(index.Host, { class: this.hostCssClasses(), role: hostRole, tabIndex: -1, "aria-disabled": this.isDisabled ? 'true' : 'false', "aria-current": this.displayedStep ? 'step' : 'false', exportparts: "wrapper, step, step-bg, step-index, step-label, optional, icon, last-step, last-step-text, label, label-wrapper, ws-wrapper, ws-inner", onClick: this.handleStepClick, onFocus: this.handleFocus, onKeyDown: this.handleKeyDown }, index.h("div", { class: this.stepWrapperCssClasses(), part: "wrapper" }, this.orientation === 'vertical' && (index.h("div", { class: this.stepBgCssClasses(), part: "step-bg" }, index.h("div", { class: this.stepTextWrapperCssClasses(), part: "step-label" }, !this.labelTooltipText ? (index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, name: "label" })) : (index.h("wpp-tooltip-v4-8-0", { class: "label-tooltip", config: { placement: 'right' }, text: this.labelTooltipText }, index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, wrapperClass: 'label-wrapper', name: "label" }))), this.tooltipText ? (index.h("div", { class: "step-description" }, index.h("wpp-tooltip-v4-8-0", { class: "description-tooltip", config: { placement: 'right' }, text: this.tooltipText }, index.h(WrappedSlot.WrappedSlot, { onSlotchange: this.handleSlotChange, name: "description" })))) : (index.h("div", { class: "step-description" }, index.h("slot", { onSlotchange: this.handleSlotChange, name: "description" })))), this.renderStepTypeData())), index.h("div", { class: this.stepCssClasses(), part: "step" }, index.h("span", { class: this.stepIndexCssClasses(), part: "step-index" }, this.renderStep()), this.orientation === 'horizontal' && (index.h("div", { class: this.stepTextWrapperCssClasses(), part: "step-label" }, index.h(WrappedSlot.WrappedSlot, { name: "label" }), this.renderStepTypeData()))), !this.lastStep && (index.h("div", { class: this.stepConnectorCssClasses(), part: "last-step" }, index.h("span", { class: this.connectorLineCssClasses(), part: "last-step-text" })))), (this.labelTooltipText || this.tooltipText) && (index.h("wpp-tooltip-v4-8-0", { class: "focus-tooltip", config: this.getFocusTooltipConfig(), text: [this.labelTooltipText, this.tooltipText].filter(Boolean).join('\n'), disabled: this.isDisabled }, index.h("span", null))), index.h(WrappedSlot.WrappedSlot, { wrapperClass: "steps-list-container" })));
   }
-  static get registryIs() { return "wpp-step-v4-7-0"; }
+  static get registryIs() { return "wpp-step-v4-8-0"; }
   get host() { return index.getElement(this); }
   static get watchers() { return {
     "warning": ["watchErrorIcon"],

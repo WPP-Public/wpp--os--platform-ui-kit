@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils = require('./utils-8b2c3bc1.js');
+const utils = require('./utils-a3d5f316.js');
 require('./consts-d8f5ef98.js');
 
 const PROGRESS_WIDTH = 200;
@@ -85,9 +85,9 @@ const WppLoadMore = class {
     return this.disabled || this.itemsLoaded >= this.totalItems;
   }
   render() {
-    return (index.h(index.Host, { class: this.hostCssClasses(), onKeyDown: this.onKeyDown, exportparts: "container, progress-text, button" }, this.showProgressBar && (index.h("div", { class: this.progressContainerCssClasses(), part: "container" }, index.h("span", { id: "wpp-progress-indicator-label", class: this.progressTextCssClasses(), part: "progress-text", "aria-live": "polite" }, this._locales.itemsProgress(Math.max(0, Math.min(this.itemsLoaded, this.totalItems)), Math.max(0, this.totalItems))), index.h("wpp-progress-indicator-v4-7-0", { class: "progress-indicator", value: this.progressPercentage, width: PROGRESS_WIDTH, ariaProps: { labelledby: 'wpp-progress-indicator-label' } }))), index.h("wpp-button-v4-7-0", { ref: refEl => (this.loadBtnRef = refEl), class: "load-more-button", variant: "secondary", loading: this.loading && !this.isDisabled(), part: "button", disabled: this.isDisabled(), size: "s", onClick: this.handleClick, ariaProps: this.ariaProps }, this._locales.loadMore)));
+    return (index.h(index.Host, { class: this.hostCssClasses(), onKeyDown: this.onKeyDown, exportparts: "container, progress-text, button" }, this.showProgressBar && (index.h("div", { class: this.progressContainerCssClasses(), part: "container" }, index.h("span", { id: "wpp-progress-indicator-label", class: this.progressTextCssClasses(), part: "progress-text", "aria-live": "polite" }, this._locales.itemsProgress(Math.max(0, Math.min(this.itemsLoaded, this.totalItems)), Math.max(0, this.totalItems))), index.h("wpp-progress-indicator-v4-8-0", { class: "progress-indicator", value: this.progressPercentage, width: PROGRESS_WIDTH, ariaProps: { labelledby: 'wpp-progress-indicator-label' } }))), index.h("wpp-button-v4-8-0", { ref: refEl => (this.loadBtnRef = refEl), class: "load-more-button", variant: "secondary", loading: this.loading && !this.isDisabled(), part: "button", disabled: this.isDisabled(), size: "s", onClick: this.handleClick, ariaProps: this.ariaProps }, this._locales.loadMore)));
   }
-  static get registryIs() { return "wpp-load-more-v4-7-0"; }
+  static get registryIs() { return "wpp-load-more-v4-8-0"; }
   static get watchers() { return {
     "itemsLoaded": ["updateProgress"],
     "totalItems": ["updateProgress"],

@@ -456,12 +456,14 @@ describe('wpp-action-button', () => {
           </wpp-action-button>
         `,
       });
-      // Create blur event in order to simulate blurring the button
-      const blurEvent = new FocusEvent('blur', { bubbles: true });
-      // Dispatch blur event so onBlur function is triggered.
-      page.root?.dispatchEvent(blurEvent);
+      const button = page.root.shadowRoot.querySelector('button');
+      page.rootInstance.focusType = FOCUS_TYPE.TAB;
+      await page.waitForChanges();
+      expect(button.classList.contains('tab-focus')).toBe(true);
+      button.dispatchEvent(new FocusEvent('blur'));
       await page.waitForChanges();
       expect(page.rootInstance.focusType).toBe(FOCUS_TYPE.NONE);
+      expect(button.classList.contains('tab-focus')).toBe(false);
     });
     it('Testing onMouseDown event', async () => {
       const page = await newSpecPage({

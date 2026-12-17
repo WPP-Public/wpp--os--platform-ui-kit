@@ -90,15 +90,15 @@ const WppBackToTopButton$1 = /*@__PURE__*/ proxyCustomElement(class WppBackToTop
     return mergeLocales(LOCALES_DEFAULTS, this.locales);
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), exportparts: "button, icon", onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), onBlur: this.onBlur, onFocus: this.onFocus, class: this.buttonCssClasses(), type: "button", part: "button", "data-testid": "wppBackToTopButton", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, h("wpp-icon-arrow-v4-7-0", { direction: "up", class: "icon", part: "icon" }))));
+    return (h(Host, { class: this.hostCssClasses(), exportparts: "button, icon", onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), onBlur: this.onBlur, onFocus: this.onFocus, class: this.buttonCssClasses(), type: "button", part: "button", "data-testid": "wppBackToTopButton", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, h("wpp-icon-arrow-v4-8-0", { direction: "up", class: "icon", part: "icon" }))));
   }
-  static get registryIs() { return "wpp-back-to-top-button-v4-7-0"; }
+  static get registryIs() { return "wpp-back-to-top-button-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "ariaProps": ["onUpdateAriaProps"]
   }; }
   static get style() { return wppBackToTopButtonCss; }
-}, [1, "wpp-back-to-top-button", "wpp-back-to-top-button-v4-7-0", {
+}, [1, "wpp-back-to-top-button", "wpp-back-to-top-button-v4-8-0", {
     "ariaProps": [16],
     "locales": [16],
     "focusType": [32],
@@ -110,14 +110,14 @@ function defineCustomElement$1() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-back-to-top-button-v4-7-0", "wpp-icon-arrow-v4-7-0"];
+  const components = ["wpp-back-to-top-button-v4-8-0", "wpp-icon-arrow-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-back-to-top-button-v4-7-0":
+    case "wpp-back-to-top-button-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppBackToTopButton$1);
       }
       break;
-    case "wpp-icon-arrow-v4-7-0":
+    case "wpp-icon-arrow-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }

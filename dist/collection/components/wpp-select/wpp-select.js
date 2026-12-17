@@ -12,6 +12,7 @@ import { renderCombinedSelect } from './components/wpp-combined-select/wpp-combi
 import { themeSubscriptionController } from '../../utils/subscribe-to-theme';
 const MINIMUM_ITEMS_COUNT_TO_DISPLAY_SEARCH = 10;
 const TRUNCATION_DELAY = 100;
+let selectInstanceId = 0;
 /**
  * @slot icon-start - can contain an icon that will be placed before the main content, e.g. a search icon.
  */
@@ -25,6 +26,8 @@ export class WppSelect {
     this.canClearAll = false;
     // ************************************
     this.LIB_COMPONENTS_PREFIX = 'wpp-';
+    this.listboxId = `wpp-select-listbox-${++selectInstanceId}`;
+    this.messageId = `wpp-select-message-${selectInstanceId}`;
     this.getSelectedItems = () => {
       if (this.type === 'multiple') {
         const selectedItems = this.internalList?.filter((item) => this.emittedValue.some((emittedValueItem) => isEqual(emittedValueItem, item.value)));
@@ -170,27 +173,29 @@ export class WppSelect {
         return h(Fragment, null);
       }
       if (this.loading) {
-        return (h("div", { class: "loading-container" }, h("wpp-spinner-v4-7-0", null), h("wpp-typography-v4-7-0", { type: "s-body" }, this._locales.loadingText)));
+        return (h("div", { class: "loading-container" }, h("wpp-spinner-v4-8-0", null), h("wpp-typography-v4-8-0", { type: "s-body" }, this._locales.loadingText)));
       }
-      if (this.internalList?.length === 0) {
-        return (h("wpp-typography-v4-7-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
-      }
-      let hiddeItemsCount = 0;
+      // Options take real focus, so a scrollable single-select list needs one tab stop (APG roving
+      // tabindex): the selected option, or the first one when nothing is selected.
+      const isFocusable = (item) => !item.hidden && !item.disabled && !item.nonInteractive;
+      const rovingTabStopItem = this.type === 'single'
+        ? (this.internalList?.find(item => item.checked && isFocusable(item)) ?? this.internalList?.find(isFocusable))
+        : undefined;
       return (h(Fragment, null, this.internalList?.map((item) => {
         const { label, hidden, ...rest } = item;
         const isPinned = this.filteredPinnedItems.some(p => isEqual(p.value, item.value));
-        if (hidden || isPinned) {
-          if (hidden)
-            hiddeItemsCount++;
-          if (hiddeItemsCount === this.internalList?.length) {
-            return (h("wpp-typography-v4-7-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
-          }
+        if (hidden || isPinned)
           return null;
-        }
-        return (h("wpp-list-item-v4-7-0", { onWppChangeListItem: this.handleClickListItem, key: this.convertValueToKey(item.value), ref: item.checked && this.type === 'single'
+        return (h("wpp-list-item-v4-8-0", { onWppChangeListItem: this.handleClickListItem, key: this.convertValueToKey(item.value), ref: item.checked && this.type === 'single'
             ? el => (this.selectedItemRef = el)
-            : undefined, isDarkTheme: this.isDarkTheme, ...rest, id: item.id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${item.id}` : undefined }, h("p", { slot: "label" }, label), item?.slots && this.renderSlotsInListItem(item.slots, Boolean(label)).map((slotNode) => slotNode)));
+            : undefined, isDarkTheme: this.isDarkTheme, isRovingTabStop: item === rovingTabStopItem, role: "option", "aria-selected": item.checked ? 'true' : 'false', "aria-disabled": item.disabled ? 'true' : 'false', ...rest, id: item.id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${item.id}` : undefined }, h("p", { slot: "label" }, label), item?.slots && this.renderSlotsInListItem(item.slots, Boolean(label)).map((slotNode) => slotNode)));
       })));
+    };
+    // Rendered beside the listbox rather than inside it, as a listbox may only own options
+    this.renderEmptyText = () => {
+      if (!this.isOpen || this.loading || this.internalList?.some(item => !item.hidden))
+        return null;
+      return (h("wpp-typography-v4-8-0", { class: "nothing-found", type: "s-body", color: "var(--wpp-grey-color-700)" }, this._locales.emptyText));
     };
     this.renderPinnedItems = () => {
       const items = this.filteredPinnedItems;
@@ -205,7 +210,7 @@ export class WppSelect {
           return null;
         const { label, value, checked, disabled, id, slots } = current;
         const itemValueKey = this.convertValueToKey(value);
-        return (h("wpp-list-item-v4-7-0", { onWppChangeListItem: this.handleClickListItem, key: `pinned-${itemValueKey}`, value: value, checked: checked, disabled: disabled, multiple: true, isDarkTheme: this.isDarkTheme, id: id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${id}` : undefined, class: "pinned-item" }, h("p", { slot: "label" }, label), slots && this.renderSlotsInListItem(slots, Boolean(label)).map((slotNode) => slotNode)));
+        return (h("wpp-list-item-v4-8-0", { onWppChangeListItem: this.handleClickListItem, key: `pinned-${itemValueKey}`, value: value, checked: checked, disabled: disabled, nonInteractive: current.nonInteractive, multiple: true, role: "option", "aria-selected": checked ? 'true' : 'false', "aria-disabled": disabled ? 'true' : 'false', isDarkTheme: this.isDarkTheme, id: id !== undefined ? `${this.LIB_COMPONENTS_PREFIX}list-item-${id}` : undefined, class: "pinned-item" }, h("p", { slot: "label" }, label), slots && this.renderSlotsInListItem(slots, Boolean(label)).map((slotNode) => slotNode)));
       })));
     };
     this.renderSlotsInListItem = (slots, isLabelExists) => slots
@@ -410,20 +415,14 @@ export class WppSelect {
         },
       });
     };
-    // `setFocus()` on a list item does not check whether that item is disabled, so the first
-    // *focusable* option is resolved here — otherwise focus can land on a row the user cannot
-    // activate or arrow away from.
     this.focusFirstListItem = () => {
-      const [firstFocusable] = this.getPortalItems();
+      const items = this.getPortalItems();
+      const firstFocusable = items.find(item => item.getAttribute('aria-selected') === 'true') ||
+        items.find(item => item.getAttribute('role') === 'option') ||
+        items[0];
       if (!firstFocusable)
         return;
-      const listItem = firstFocusable;
-      if (typeof listItem.setFocus === 'function') {
-        listItem.setFocus();
-      }
-      else {
-        firstFocusable.focus();
-      }
+      firstFocusable.focus();
     };
     this.focusSearchInput = () => {
       if (!this.portalRef)
@@ -455,24 +454,27 @@ export class WppSelect {
       }
     };
     this.onClickListItemSingle = (listItemValue) => {
-      // Selecting an option hides the popup together with the focused option, which would silently
-      // drop keyboard focus to the page body (WCAG 2.4.3). Captured before hiding. The active
-      // element is resolved through shadow roots: after tippy relocates the portal to its
-      // body-level root the option is the document's active element directly, but before
-      // relocation it sits behind the host's shadow boundary.
-      let activeEl = document.activeElement;
-      while (activeEl?.shadowRoot?.activeElement)
-        activeEl = activeEl.shadowRoot.activeElement;
-      const focusWasInPortal = !!this.portalRef && !!activeEl && this.portalRef.contains(activeEl);
       if (!isEqual(this.value, listItemValue)) {
         this.emittedValue = listItemValue;
       }
+      this.hideDropdownAndRestoreFocus();
+    };
+    this.hideDropdownAndRestoreFocus = (restoreKeyboardFocus = false, focusVisible = true) => {
+      let activeEl = document.activeElement;
+      let focusWasInPortal = false;
+      // Check each shadow host as well as the deepest node, including footer button inputs.
+      while (activeEl) {
+        if (this.portalRef?.contains(activeEl)) {
+          focusWasInPortal = true;
+          break;
+        }
+        activeEl = activeEl.shadowRoot?.activeElement ?? null;
+      }
       this.tippyInstance?.hide();
-      // Mirrors the Escape behaviour: focus returns to the anchor the popup belongs to. The focus
-      // styling is left as it was — a keyboard user is already in `tab-focus`, and forcing it here
-      // would light the keyboard ring up after a mouse selection too.
       if (focusWasInPortal) {
-        this.anchorRef?.focus();
+        if (restoreKeyboardFocus)
+          this.focusType = FOCUS_TYPE.TAB;
+        this.focusAnchor(focusVisible);
       }
     };
     this.onClickListItemMultiple = (listItemValue) => {
@@ -527,11 +529,14 @@ export class WppSelect {
         this.handleSelectAll();
       }
     };
-    this.handleApply = () => {
+    this.handleApply = (event) => {
       if (!this.isOpen)
         return;
       this.wppApply.emit();
-      this.tippyInstance?.hide();
+      const restoreKeyboardFocus = event?.detail === 0;
+      if (!restoreKeyboardFocus)
+        this.focusType = FOCUS_TYPE.NONE;
+      this.hideDropdownAndRestoreFocus(restoreKeyboardFocus, restoreKeyboardFocus);
     };
     this.setShouldShowSearch = () => {
       if (!this.host)
@@ -549,7 +554,7 @@ export class WppSelect {
         return;
       if (shouldFocus) {
         this.focusType = FOCUS_TYPE.TAB;
-        this.anchorRef?.focus();
+        this.focusAnchor();
       }
       if (this.tippyInstance.state.isVisible) {
         this.tippyInstance.hide();
@@ -566,44 +571,92 @@ export class WppSelect {
       this.hasIconStartSlot = !emptyStates.icon;
       this.anchorButton = !emptyStates.anchorButton;
     };
-    this.onKeyUp = (event) => {
-      if (event.key === 'Tab') {
-        this.focusType = FOCUS_TYPE.TAB;
+    this.focusAnchor = (focusVisible = true) => {
+      const trigger = this.anchorButton ? this.host.querySelector('[slot="anchor-button"]') : undefined;
+      if (!trigger) {
+        this.anchorRef?.focus();
+        return;
       }
+      const triggerWithFocusMethod = trigger;
+      if (triggerWithFocusMethod.setFocus) {
+        void triggerWithFocusMethod.setFocus({ focusVisible });
+        return;
+      }
+      trigger.focus();
+    };
+    this.onKeyUp = (event) => {
+      if (event.key !== 'Tab')
+        return;
+      this.focusType = this.anchorRef && event.composedPath()[0] === this.anchorRef ? FOCUS_TYPE.TAB : FOCUS_TYPE.NONE;
     };
     this.onKeyDown = (event) => {
-      if (event.key === 'Enter') {
+      if (this.disabled)
+        return;
+      if (event.key === 'Escape' && this.tippyInstance?.state.isVisible) {
+        this.onPortalKeyDown(event);
+        return;
+      }
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
-        this.tippyInstance?.show();
+        if (!this.tippyInstance?.state.isVisible) {
+          this.tippyInstance?.show();
+        }
       }
     };
-    this.onKeyDownPortal = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        this.tippyInstance?.hide();
-        this.anchorRef?.focus();
-        this.focusType = FOCUS_TYPE.TAB;
-      }
-    };
-    // The `.wpp-list-item` class is stable even though the tag carries the versioned-build postfix,
-    // so the options are selected directly. Disabled items (tabindex -1) are skipped.
-    this.getPortalItems = () => Array.from(this.portalRef?.querySelectorAll('.wpp-list-item') ?? []).filter(el => el.tabIndex >= 0);
-    // Roving focus for the open dropdown list (W3C ARIA APG select pattern): Up/Down move DOM
+    // The `.wpp-list-item` class is stable even though the tag carries the versioned-build postfix.
+    this.getPortalItems = () => Array.from(this.portalRef?.querySelectorAll('.wpp-list-item[role="option"], .select-all-item') ?? []).filter(el => !el.disabled && !el.nonInteractive && !el.hidden && el.getAttribute('aria-disabled') !== 'true');
+    this.getTriggerLabel = () => this.ariaProps.label || this.labelConfig?.text || this.placeholder || this._locales.selectAriaLabel;
+    this.getListboxLabel = () => this.ariaProps.label || this.labelConfig?.text || this.placeholder || this._locales.optionsAriaLabel;
+    this.getMessageDescribedBy = () => [
+      this.ariaProps.describedby,
+      this.message && (!this.isRenderMessageInTooltip || this.isTextSelect) ? this.messageId : undefined,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
+    // `focusin` because the tooltip wraps the controls that take the focus (the combined select's input, a slotted
+    // anchor button) and `focus` does not bubble up to it.
+    this.getMessageTooltipConfig = () => ({ trigger: 'mouseenter focusin', ...this.tooltipConfig });
+    this.getTooltipMessageDescription = () => this.isRenderMessageInTooltip
+      ? [this.ariaProps.description, this.message].filter(Boolean).join(' ') || undefined
+      : undefined;
+    // Programmatic focus for the open listbox: Up/Down move DOM
     // focus between options, Escape closes the popup and returns the focus ring to the anchor.
     // Bound on the portal, so it keeps working after tippy relocates it into its body-level root.
     this.onPortalKeyDown = (event) => {
       if (event.key === 'Escape') {
-        this.onKeyDownPortal(event);
+        event.preventDefault();
+        event.stopPropagation();
+        this.tippyInstance?.hide();
+        this.focusAnchor();
+        this.focusType = FOCUS_TYPE.TAB;
         return;
       }
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')
+      const path = event.composedPath();
+      const isOptionActivation = event.key === 'Enter' || event.key === ' ';
+      if (this.type !== 'multiple' &&
+        isOptionActivation &&
+        this.tippyInstance?.state.isVisible === false &&
+        this.getPortalItems().some(item => path.includes(item))) {
+        this.focusType = FOCUS_TYPE.TAB;
+        return;
+      }
+      const isArrowKey = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+      const isBoundaryKey = event.key === 'Home' || event.key === 'End';
+      if (!isArrowKey && !isBoundaryKey)
         return;
       const items = this.getPortalItems();
       if (!items.length)
         return;
-      event.preventDefault();
-      const path = event.composedPath();
       const currentIndex = items.findIndex(item => path.includes(item));
+      // Home/End must keep their native text-editing behavior in the search input.
+      if (isBoundaryKey && currentIndex === -1)
+        return;
+      event.preventDefault();
+      if (isBoundaryKey) {
+        const options = items.filter(item => item.getAttribute('role') === 'option');
+        options[event.key === 'Home' ? 0 : options.length - 1]?.focus();
+        return;
+      }
       const step = event.key === 'ArrowDown' ? 1 : -1;
       const nextIndex = currentIndex === -1
         ? step === 1
@@ -611,6 +664,16 @@ export class WppSelect {
           : items.length - 1
         : Math.min(items.length - 1, Math.max(0, currentIndex + step));
       items[nextIndex]?.focus();
+    };
+    this.handleStartSentinelFocus = () => {
+      this.tippyInstance?.hide();
+      this.focusType = FOCUS_TYPE.TAB;
+      this.focusAnchor();
+    };
+    this.handleEndSentinelFocus = () => {
+      this.focusType = FOCUS_TYPE.TAB;
+      this.focusAnchor();
+      this.tippyInstance?.hide();
     };
     this.onFocus = (event) => {
       this.wppFocus.emit(event);
@@ -669,6 +732,7 @@ export class WppSelect {
     this.labelConfig = undefined;
     this.labelTooltipConfig = {
       popperOptions: { strategy: 'fixed' },
+      tabIndex: 0,
     };
     this.size = 'm';
     this.enableStaticOptions = false;
@@ -933,7 +997,7 @@ export class WppSelect {
     return renderCombinedSelect.call(this);
   }
   static get is() { return "wpp-select"; }
-  static get registryIs() { return "wpp-select-v4-7-0"; }
+  static get registryIs() { return "wpp-select-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {
@@ -1292,9 +1356,9 @@ export class WppSelect {
         "optional": false,
         "docs": {
           "tags": [],
-          "text": "Tooltip config for label, under the hood tooltip using tippy.js,\nall information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/`"
+          "text": "Tooltip config for label, under the hood tooltip using tippy.js,\nall information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/`\nThe label info icon is keyboard-focusable by default; set `tabIndex: -1` to remove it from the tab order."
         },
-        "defaultValue": "{\n    popperOptions: { strategy: 'fixed' },\n  }"
+        "defaultValue": "{\n    popperOptions: { strategy: 'fixed' },\n    tabIndex: 0,\n  }"
       },
       "size": {
         "type": "string",
@@ -1515,7 +1579,7 @@ export class WppSelect {
         "mutable": false,
         "complexType": {
           "original": "Partial<SelectLocaleInterface>",
-          "resolved": "{ emptyText?: string | undefined; clearAllText?: string | undefined; selectAllText?: string | undefined; searchInputPlaceholder?: string | undefined; allSelectedText?: string | undefined; selectLabel?: string | undefined; loadingText?: string | undefined; clearText?: string | undefined; applyText?: string | undefined; }",
+          "resolved": "{ emptyText?: string | undefined; clearAllText?: string | undefined; selectAllText?: string | undefined; searchInputPlaceholder?: string | undefined; selectAriaLabel?: string | undefined; optionsAriaLabel?: string | undefined; showFullSelectedText?: string | undefined; allSelectedText?: string | undefined; selectLabel?: string | undefined; loadingText?: string | undefined; clearText?: string | undefined; applyText?: string | undefined; }",
           "references": {
             "Partial": {
               "location": "global",

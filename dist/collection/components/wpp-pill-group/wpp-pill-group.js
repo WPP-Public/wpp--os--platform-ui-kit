@@ -429,14 +429,14 @@ export class WppPillGroup {
     const pillGroupRoleDescription = this.type === 'draggable' ? (this.ariaProps?.roleDescription ?? this._locales.sortableList) : undefined;
     // `aria-required` is only supported on roles such as `radiogroup`; on the host (no role) it would not be announced.
     const pillGroupRequired = this.type === 'single' ? (this.required ? 'true' : 'false') : undefined;
-    return (h(Host, { onFocusin: this.handleFocusin, onFocusout: this.handleFocusout, class: this.hostCssClasses(), exportparts: "label, content, inner" }, this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: "label", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, labelId: labelId, part: "label" })), h("div", { role: this.getGroupRole(), "aria-label": pillGroupLabel, "aria-labelledby": pillGroupLabelledBy, "aria-roledescription": pillGroupRoleDescription, "aria-required": pillGroupRequired, onKeyDown: this.handleKeyDown, ref: (el) => (this.pillsWrapperRef = el),
+    return (h(Host, { onFocusin: this.handleFocusin, onFocusout: this.handleFocusout, class: this.hostCssClasses(), exportparts: "label, content, inner" }, this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: "label", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, labelId: labelId, part: "label" })), h("div", { role: this.getGroupRole(), "aria-label": pillGroupLabel, "aria-labelledby": pillGroupLabelledBy, "aria-roledescription": pillGroupRoleDescription, "aria-required": pillGroupRequired, onKeyDown: this.handleKeyDown, ref: (el) => (this.pillsWrapperRef = el),
       // Focusable by script only: takes focus when no pill is left to take it after a keyboard removal.
       tabIndex: this.type === 'display' || this.type === 'draggable' ? -1 : undefined, class: "pills-wrapper", part: "content", ...(this.type === 'draggable'
         ? { onDragStart: this.handleDragStart, onDragOver: this.handleDragOver, onDragEnd: this.handleDragEnd }
         : {}) }, h("slot", { part: "inner", onSlotchange: this.handleSlotChange })), this.type === 'draggable' && (h("div", { class: "sr-only", "aria-live": "polite", "aria-atomic": "true" }, this.liveAnnouncement))));
   }
   static get is() { return "wpp-pill-group"; }
-  static get registryIs() { return "wpp-pill-group-v4-7-0"; }
+  static get registryIs() { return "wpp-pill-group-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

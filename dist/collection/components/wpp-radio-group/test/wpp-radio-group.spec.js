@@ -33,7 +33,7 @@ describe('wpp-radio-group', () => {
   it('renders component with items and attributes', async () => {
     const page = await newSpecPage({
       components: [WppRadioGroup, WppRadio, WppLabel, WppInternalLabel],
-      template: () => (h("wpp-radio-group-v4-7-0", null, h("wpp-radio-v4-7-0", { name: "contact", value: "email", labelConfig: { text: 'Email' } }), h("wpp-radio-v4-7-0", { name: "contact", value: "mail", labelConfig: { text: 'Mail' } }), h("wpp-radio-v4-7-0", { name: "contact", value: "phone", labelConfig: { text: 'Phone' } }))),
+      template: () => (h("wpp-radio-group-v4-8-0", null, h("wpp-radio-v4-8-0", { name: "contact", value: "email", labelConfig: { text: 'Email' } }), h("wpp-radio-v4-8-0", { name: "contact", value: "mail", labelConfig: { text: 'Mail' } }), h("wpp-radio-v4-8-0", { name: "contact", value: "phone", labelConfig: { text: 'Phone' } }))),
     });
     expect(page.root).toMatchSnapshot();
   });
@@ -197,7 +197,7 @@ describe('wpp-radio-group', () => {
     it('should not make every radio in the group required', async () => {
       const page = await newSpecPage({
         components: [WppRadioGroup, WppRadio],
-        template: () => (h("wpp-radio-group-v4-7-0", { labelConfig: { text: 'Size' } }, h("wpp-radio-v4-7-0", { class: "wpp-radio", name: "size", value: "s", labelConfig: { text: 'Small' } }), h("wpp-radio-v4-7-0", { class: "wpp-radio", name: "size", value: "m", labelConfig: { text: 'Medium' } }))),
+        template: () => (h("wpp-radio-group-v4-8-0", { labelConfig: { text: 'Size' } }, h("wpp-radio-v4-8-0", { class: "wpp-radio", name: "size", value: "s", labelConfig: { text: 'Small' } }), h("wpp-radio-v4-8-0", { class: "wpp-radio", name: "size", value: "m", labelConfig: { text: 'Medium' } }))),
       });
       await page.waitForChanges();
       const inputs = Array.from(page.body.querySelectorAll('wpp-radio')).map(radio => radio.shadowRoot?.querySelector('input'));
@@ -211,7 +211,7 @@ describe('wpp-radio-group', () => {
       const render = async (required) => {
         const page = await newSpecPage({
           components: [WppRadioGroup],
-          template: () => h("wpp-radio-group-v4-7-0", { required: required, labelConfig: { text: 'Size' } }),
+          template: () => h("wpp-radio-group-v4-8-0", { required: required, labelConfig: { text: 'Size' } }),
         });
         return page.root?.shadowRoot?.querySelector('[role="radiogroup"]');
       };
@@ -221,7 +221,7 @@ describe('wpp-radio-group', () => {
     it('should name the group from ariaProps.label when custom ariaProps replace the default ids', async () => {
       const page = await newSpecPage({
         components: [WppRadioGroup],
-        template: () => h("wpp-radio-group-v4-7-0", { ariaProps: { label: 'Extras' } }),
+        template: () => h("wpp-radio-group-v4-8-0", { ariaProps: { label: 'Extras' } }),
       });
       const group = page.root?.shadowRoot?.querySelector('[role="radiogroup"]');
       expect(group?.getAttribute('aria-label')).toBe('Extras');
@@ -229,7 +229,7 @@ describe('wpp-radio-group', () => {
     it('should keep the label and message linked when custom ariaProps omit the ids', async () => {
       const page = await newSpecPage({
         components: [WppRadioGroup],
-        template: () => (h("wpp-radio-group-v4-7-0", { labelConfig: { text: 'Size' }, message: "Pick one", ariaProps: { label: 'Size' } })),
+        template: () => (h("wpp-radio-group-v4-8-0", { labelConfig: { text: 'Size' }, message: "Pick one", ariaProps: { label: 'Size' } })),
       });
       const group = page.root?.shadowRoot?.querySelector('[role="radiogroup"]');
       const label = page.root?.shadowRoot?.querySelector('wpp-label');

@@ -1,6 +1,6 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-a0877c3d.js';
 import { F as FOCUS_TYPE } from './common-69c8ea89.js';
-import { E as getAriaProps, z as mergeLocales, F as getLabelledbyText } from './utils-711e1d1b.js';
+import { E as getAriaProps, z as mergeLocales, F as getLabelledbyText } from './utils-83b264f3.js';
 import './consts-744c144f.js';
 
 const LOCALES_DEFAULTS = {
@@ -89,9 +89,9 @@ const WppMoreButton = class {
     return mergeLocales(LOCALES_DEFAULTS, this.locales);
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), disabled: this.disabled || this.loading, name: this.name, type: "button", "data-testid": "wpp-more-button", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, this.loading && !this.disabled ? (h("wpp-spinner-v4-7-0", { size: "s" })) : (h("wpp-icon-more-v4-7-0", { direction: 'horizontal' })))));
+    return (h(Host, { class: this.hostCssClasses(), onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), disabled: this.disabled || this.loading, name: this.name, type: "button", "data-testid": "wpp-more-button", "aria-label": getLabelledbyText(this.host, this.ariaProps?.labelledby) || this.ariaProps?.label || this._locales.label, ...this.validAriaProps }, this.loading && !this.disabled ? (h("wpp-spinner-v4-8-0", { size: "s" })) : (h("wpp-icon-more-v4-8-0", { direction: 'horizontal' })))));
   }
-  static get registryIs() { return "wpp-more-button-v4-7-0"; }
+  static get registryIs() { return "wpp-more-button-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "ariaProps": ["onUpdateAriaProps"]

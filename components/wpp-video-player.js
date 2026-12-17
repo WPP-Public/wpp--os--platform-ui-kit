@@ -147,7 +147,7 @@ function renderSeekBarComponent() {
 }
 
 function renderVideoCurrentTimeComponent(time, label) {
-  return (h("wpp-typography-v4-7-0", { class: "video-time", type: "xs-body", part: "time" },
+  return (h("wpp-typography-v4-8-0", { class: "video-time", type: "xs-body", part: "time" },
     h("span", { role: "timer", "aria-label": label }, time)));
 }
 
@@ -732,7 +732,7 @@ const WppVideoPlayer$1 = /*@__PURE__*/ proxyCustomElement(class WppVideoPlayer e
      * - autoplay=false && state = idle
      * - autoplay=true
      */
-    this.renderMainPlayButton = () => (h("wpp-action-button-v4-7-0", { ref: ref => (this.initPlayButtonRef = ref), class: this.playButtonCssClasses(), onClick: this.togglePlay, variant: "inverted", ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState !== 'playing' ? (h("wpp-icon-play-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-pause-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))));
+    this.renderMainPlayButton = () => (h("wpp-action-button-v4-8-0", { ref: ref => (this.initPlayButtonRef = ref), class: this.playButtonCssClasses(), onClick: this.togglePlay, variant: "inverted", ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState !== 'playing' ? (h("wpp-icon-play-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-pause-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))));
     this.renderVideoTag = () => (h("video", { ref: ref => (this.videoPlayerRef = ref), id: "video-element", class: "video-player", part: "video-player", controls: false, poster: this.thumbnail, autoplay: this.controlPanelConfigDefault.autoplay, muted: this.volume === 0, loop: this.controlPanelConfigDefault.loop, preload: this.preload, onEnded: this.handleVideoEnded, onLoadedMetaData: this.handleMetadataLoaded, ...(this.controlPanelConfigDefault.autoplay
         ? {
           onClick: this.togglePlay,
@@ -969,19 +969,19 @@ const WppVideoPlayer$1 = /*@__PURE__*/ proxyCustomElement(class WppVideoPlayer e
           role: 'group',
           'aria-label': this._locales.controlsAriaLabel,
         }
-        : {}) }, this.videoPlayerState !== 'idle' && (h(Fragment, null, this.caption && this.renderCaptions(), h("div", { class: "controls-bar", ref: ref => (this.controlsBarRef = ref), ...(this.isInvisible ? { inert: true, 'aria-hidden': 'true' } : {}) }, h("wpp-action-button-v4-7-0", { ref: ref => (this.playPauseButtonRef = ref), class: "play-pause-button", variant: "inverted", onClick: this.togglePlay, ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState === 'playing' ? (h("wpp-icon-pause-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-play-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))), this.renderVideoTime(this.currentVideoTime, this._locales.currentTimeAriaLabel), this.renderSeekBar(), this.renderVideoTime(this.overallVideoTime, this._locales.durationAriaLabel), this.caption && (h("wpp-action-button-v4-7-0", { ref: ref => (this.captionButtonRef = ref), onClick: this.toggleCaptions, variant: "inverted", ariaProps: {
+        : {}) }, this.videoPlayerState !== 'idle' && (h(Fragment, null, this.caption && this.renderCaptions(), h("div", { class: "controls-bar", ref: ref => (this.controlsBarRef = ref), ...(this.isInvisible ? { inert: true, 'aria-hidden': 'true' } : {}) }, h("wpp-action-button-v4-8-0", { ref: ref => (this.playPauseButtonRef = ref), class: "play-pause-button", variant: "inverted", onClick: this.togglePlay, ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState === 'playing' ? (h("wpp-icon-pause-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-play-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))), this.renderVideoTime(this.currentVideoTime, this._locales.currentTimeAriaLabel), this.renderSeekBar(), this.renderVideoTime(this.overallVideoTime, this._locales.durationAriaLabel), this.caption && (h("wpp-action-button-v4-8-0", { ref: ref => (this.captionButtonRef = ref), onClick: this.toggleCaptions, variant: "inverted", ariaProps: {
         label: this.locales.captionButtonAriaLabel ??
           (this.isCaptionEnabled
             ? this._locales.hideCaptionsButtonAriaLabel
             : this._locales.showCaptionsButtonAriaLabel),
-      } }, this.isCaptionEnabled ? (h("wpp-icon-caption-on-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-caption-off-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })))), this.controlPanelConfigDefault.showVolumeButton && this.renderVolumeBar(), this.controlPanelConfigDefault.showFullscreenButton && (h("wpp-action-button-v4-7-0", { ref: ref => (this.fullScreenButtonRef = ref), onClick: this.toggleFullscreen, variant: "inverted", ariaProps: {
+      } }, this.isCaptionEnabled ? (h("wpp-icon-caption-on-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-caption-off-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })))), this.controlPanelConfigDefault.showVolumeButton && this.renderVolumeBar(), this.controlPanelConfigDefault.showFullscreenButton && (h("wpp-action-button-v4-8-0", { ref: ref => (this.fullScreenButtonRef = ref), onClick: this.toggleFullscreen, variant: "inverted", ariaProps: {
         label: this.locales.fullscreenButtonAriaLabel ??
           (this.isFullscreen
             ? this._locales.exitFullscreenButtonAriaLabel
             : this._locales.enterFullscreenButtonAriaLabel),
-      } }, this.isFullscreen ? (h("wpp-icon-fullscreen-minimise-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-fullscreen-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))))), this.renderAccessibilityInstructions())), this.renderStatusRegion()))));
+      } }, this.isFullscreen ? (h("wpp-icon-fullscreen-minimise-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (h("wpp-icon-fullscreen-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))))), this.renderAccessibilityInstructions())), this.renderStatusRegion()))));
   }
-  static get registryIs() { return "wpp-video-player-v4-7-0"; }
+  static get registryIs() { return "wpp-video-player-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "videoPlayerState": ["onVideoPlayerState"],
@@ -990,7 +990,7 @@ const WppVideoPlayer$1 = /*@__PURE__*/ proxyCustomElement(class WppVideoPlayer e
     "selectedLanguage": ["onSelectedLanguageChange"]
   }; }
   static get style() { return wppVideoPlayerCss; }
-}, [1, "wpp-video-player", "wpp-video-player-v4-7-0", {
+}, [1, "wpp-video-player", "wpp-video-player-v4-8-0", {
     "src": [1],
     "thumbnail": [1],
     "caption": [16],
@@ -1022,84 +1022,84 @@ function defineCustomElement$1() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-video-player-v4-7-0", "wpp-action-button-v4-7-0", "wpp-icon-caption-off-v4-7-0", "wpp-icon-caption-on-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-fullscreen-v4-7-0", "wpp-icon-fullscreen-minimise-v4-7-0", "wpp-icon-pause-filled-v4-7-0", "wpp-icon-play-filled-v4-7-0", "wpp-icon-speaker-v4-7-0", "wpp-icon-speaker-mute-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-spinner-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-video-player-v4-8-0", "wpp-action-button-v4-8-0", "wpp-icon-caption-off-v4-8-0", "wpp-icon-caption-on-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-fullscreen-v4-8-0", "wpp-icon-fullscreen-minimise-v4-8-0", "wpp-icon-pause-filled-v4-8-0", "wpp-icon-play-filled-v4-8-0", "wpp-icon-speaker-v4-8-0", "wpp-icon-speaker-mute-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-spinner-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-video-player-v4-7-0":
+    case "wpp-video-player-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppVideoPlayer$1);
       }
       break;
-    case "wpp-action-button-v4-7-0":
+    case "wpp-action-button-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$g();
       }
       break;
-    case "wpp-icon-caption-off-v4-7-0":
+    case "wpp-icon-caption-off-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$f();
       }
       break;
-    case "wpp-icon-caption-on-v4-7-0":
+    case "wpp-icon-caption-on-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$e();
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$d();
       }
       break;
-    case "wpp-icon-fullscreen-v4-7-0":
+    case "wpp-icon-fullscreen-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$c();
       }
       break;
-    case "wpp-icon-fullscreen-minimise-v4-7-0":
+    case "wpp-icon-fullscreen-minimise-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$b();
       }
       break;
-    case "wpp-icon-pause-filled-v4-7-0":
+    case "wpp-icon-pause-filled-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$a();
       }
       break;
-    case "wpp-icon-play-filled-v4-7-0":
+    case "wpp-icon-play-filled-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$9();
       }
       break;
-    case "wpp-icon-speaker-v4-7-0":
+    case "wpp-icon-speaker-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$8();
       }
       break;
-    case "wpp-icon-speaker-mute-v4-7-0":
+    case "wpp-icon-speaker-mute-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-spinner-v4-7-0":
+    case "wpp-spinner-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }

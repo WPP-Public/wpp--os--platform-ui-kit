@@ -13,7 +13,7 @@ describe('wpp-saturation-picker', () => {
   const setup = async () => {
     const page = await newSpecPage({
       components: [SaturationPicker],
-      template: () => (h("wpp-saturation-picker-v4-7-0", { hue: 0, saturation: 50, value: 80, label: "Saturation and brightness", valueText: "Saturation 50%, brightness 80%" })),
+      template: () => (h("wpp-saturation-picker-v4-8-0", { hue: 0, saturation: 50, value: 80, label: "Saturation and brightness", valueText: "Saturation 50%, brightness 80%" })),
     });
     const slider = page.root?.shadowRoot?.querySelector('[role="slider"]');
     const emitted = [];

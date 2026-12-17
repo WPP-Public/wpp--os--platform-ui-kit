@@ -33,6 +33,9 @@ export interface SelectLocaleInterface {
   clearAllText?: string;
   selectAllText?: string;
   searchInputPlaceholder?: string;
+  selectAriaLabel?: string;
+  optionsAriaLabel?: string;
+  showFullSelectedText?: string;
   allSelectedText?: string;
   selectLabel?: string;
   loadingText?: string;

@@ -3,8 +3,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils = require('./utils-8b2c3bc1.js');
-const wppVolumeBar = require('./wpp-volume-bar-244a46da.js');
+const utils = require('./utils-a3d5f316.js');
+const wppVolumeBar = require('./wpp-volume-bar-d6c8e076.js');
 const subscribeToTheme = require('./subscribe-to-theme-f2fa6289.js');
 const dialogFocus = require('./dialog-focus-43202cdc.js');
 require('./consts-d8f5ef98.js');
@@ -138,7 +138,7 @@ function renderSeekBarComponent() {
 }
 
 function renderVideoCurrentTimeComponent(time, label) {
-  return (index.h("wpp-typography-v4-7-0", { class: "video-time", type: "xs-body", part: "time" },
+  return (index.h("wpp-typography-v4-8-0", { class: "video-time", type: "xs-body", part: "time" },
     index.h("span", { role: "timer", "aria-label": label }, time)));
 }
 
@@ -721,7 +721,7 @@ const WppVideoPlayer = class {
      * - autoplay=false && state = idle
      * - autoplay=true
      */
-    this.renderMainPlayButton = () => (index.h("wpp-action-button-v4-7-0", { ref: ref => (this.initPlayButtonRef = ref), class: this.playButtonCssClasses(), onClick: this.togglePlay, variant: "inverted", ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState !== 'playing' ? (index.h("wpp-icon-play-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-pause-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))));
+    this.renderMainPlayButton = () => (index.h("wpp-action-button-v4-8-0", { ref: ref => (this.initPlayButtonRef = ref), class: this.playButtonCssClasses(), onClick: this.togglePlay, variant: "inverted", ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState !== 'playing' ? (index.h("wpp-icon-play-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-pause-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))));
     this.renderVideoTag = () => (index.h("video", { ref: ref => (this.videoPlayerRef = ref), id: "video-element", class: "video-player", part: "video-player", controls: false, poster: this.thumbnail, autoplay: this.controlPanelConfigDefault.autoplay, muted: this.volume === 0, loop: this.controlPanelConfigDefault.loop, preload: this.preload, onEnded: this.handleVideoEnded, onLoadedMetaData: this.handleMetadataLoaded, ...(this.controlPanelConfigDefault.autoplay
         ? {
           onClick: this.togglePlay,
@@ -958,19 +958,19 @@ const WppVideoPlayer = class {
           role: 'group',
           'aria-label': this._locales.controlsAriaLabel,
         }
-        : {}) }, this.videoPlayerState !== 'idle' && (index.h(index.Fragment, null, this.caption && this.renderCaptions(), index.h("div", { class: "controls-bar", ref: ref => (this.controlsBarRef = ref), ...(this.isInvisible ? { inert: true, 'aria-hidden': 'true' } : {}) }, index.h("wpp-action-button-v4-7-0", { ref: ref => (this.playPauseButtonRef = ref), class: "play-pause-button", variant: "inverted", onClick: this.togglePlay, ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState === 'playing' ? (index.h("wpp-icon-pause-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-play-filled-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))), this.renderVideoTime(this.currentVideoTime, this._locales.currentTimeAriaLabel), this.renderSeekBar(), this.renderVideoTime(this.overallVideoTime, this._locales.durationAriaLabel), this.caption && (index.h("wpp-action-button-v4-7-0", { ref: ref => (this.captionButtonRef = ref), onClick: this.toggleCaptions, variant: "inverted", ariaProps: {
+        : {}) }, this.videoPlayerState !== 'idle' && (index.h(index.Fragment, null, this.caption && this.renderCaptions(), index.h("div", { class: "controls-bar", ref: ref => (this.controlsBarRef = ref), ...(this.isInvisible ? { inert: true, 'aria-hidden': 'true' } : {}) }, index.h("wpp-action-button-v4-8-0", { ref: ref => (this.playPauseButtonRef = ref), class: "play-pause-button", variant: "inverted", onClick: this.togglePlay, ariaProps: { label: this.playPauseLabel } }, this.videoPlayerState === 'playing' ? (index.h("wpp-icon-pause-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-play-filled-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))), this.renderVideoTime(this.currentVideoTime, this._locales.currentTimeAriaLabel), this.renderSeekBar(), this.renderVideoTime(this.overallVideoTime, this._locales.durationAriaLabel), this.caption && (index.h("wpp-action-button-v4-8-0", { ref: ref => (this.captionButtonRef = ref), onClick: this.toggleCaptions, variant: "inverted", ariaProps: {
         label: this.locales.captionButtonAriaLabel ??
           (this.isCaptionEnabled
             ? this._locales.hideCaptionsButtonAriaLabel
             : this._locales.showCaptionsButtonAriaLabel),
-      } }, this.isCaptionEnabled ? (index.h("wpp-icon-caption-on-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-caption-off-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })))), this.controlPanelConfigDefault.showVolumeButton && this.renderVolumeBar(), this.controlPanelConfigDefault.showFullscreenButton && (index.h("wpp-action-button-v4-7-0", { ref: ref => (this.fullScreenButtonRef = ref), onClick: this.toggleFullscreen, variant: "inverted", ariaProps: {
+      } }, this.isCaptionEnabled ? (index.h("wpp-icon-caption-on-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-caption-off-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })))), this.controlPanelConfigDefault.showVolumeButton && this.renderVolumeBar(), this.controlPanelConfigDefault.showFullscreenButton && (index.h("wpp-action-button-v4-8-0", { ref: ref => (this.fullScreenButtonRef = ref), onClick: this.toggleFullscreen, variant: "inverted", ariaProps: {
         label: this.locales.fullscreenButtonAriaLabel ??
           (this.isFullscreen
             ? this._locales.exitFullscreenButtonAriaLabel
             : this._locales.enterFullscreenButtonAriaLabel),
-      } }, this.isFullscreen ? (index.h("wpp-icon-fullscreen-minimise-v4-7-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-fullscreen-v4-7-0", { slot: "icon-start", "aria-hidden": "true" }))))), this.renderAccessibilityInstructions())), this.renderStatusRegion()))));
+      } }, this.isFullscreen ? (index.h("wpp-icon-fullscreen-minimise-v4-8-0", { slot: "icon-start", "aria-hidden": "true" })) : (index.h("wpp-icon-fullscreen-v4-8-0", { slot: "icon-start", "aria-hidden": "true" }))))), this.renderAccessibilityInstructions())), this.renderStatusRegion()))));
   }
-  static get registryIs() { return "wpp-video-player-v4-7-0"; }
+  static get registryIs() { return "wpp-video-player-v4-8-0"; }
   get host() { return index.getElement(this); }
   static get watchers() { return {
     "videoPlayerState": ["onVideoPlayerState"],

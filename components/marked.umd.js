@@ -1,4 +1,4 @@
-import { c as createCommonjsModule, a as commonjsGlobal } from './_commonjsHelpers.js';
+import { c as createCommonjsModule, a as commonjsGlobal, g as getDefaultExportFromCjs } from './_commonjsHelpers.js';
 
 var marked_umd = createCommonjsModule(function (module, exports) {
 /**
@@ -2214,4 +2214,10 @@ var lexer = _Lexer.lex;
 if(__exports != exports)module.exports = exports;return module.exports}));
 });
 
-export { marked_umd as m };
+const marked_umd$1 = /*@__PURE__*/getDefaultExportFromCjs(marked_umd);
+
+const marked_umd$2 = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.assign(/*#__PURE__*/Object.create(null), marked_umd, {
+  'default': marked_umd$1
+}));
+
+export { marked_umd as a, marked_umd$2 as m };

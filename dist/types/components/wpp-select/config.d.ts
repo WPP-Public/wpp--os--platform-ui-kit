@@ -5,6 +5,9 @@ export declare const LOCALES_DEFAULTS: {
   clearAllText: string;
   selectAllText: string;
   searchInputPlaceholder: string;
+  selectAriaLabel: string;
+  optionsAriaLabel: string;
+  showFullSelectedText: string;
   allSelectedText: string;
   selectLabel: string;
   loadingText: string;

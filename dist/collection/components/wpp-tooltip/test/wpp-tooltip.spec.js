@@ -155,7 +155,7 @@ describe('wpp-tooltip', () => {
       .mockImplementation(() => ({ destroy: jest.fn(), setProps: jest.fn(), state: { isDestroyed: false } }));
     const page = await newSpecPage({
       components: [WppTooltip],
-      template: () => (h("wpp-tooltip-v4-7-0", { config: { allowHTML: true } }, h("button", null, "Plan"), h("div", { slot: "tooltip-content" }, h("strong", null, "Bold"), " and ", h("em", null, "more")))),
+      template: () => (h("wpp-tooltip-v4-8-0", { config: { allowHTML: true } }, h("button", null, "Plan"), h("div", { slot: "tooltip-content" }, h("strong", null, "Bold"), " and ", h("em", null, "more")))),
     });
     // The instance is created on the next task, after the custom content has moved into the tooltip
     await new Promise(resolve => setTimeout(resolve, 0));
@@ -350,6 +350,25 @@ describe('wpp-tooltip full coverage', () => {
       page.root?.setAttribute('text', 'After');
       await page.waitForChanges();
       expect(page.body.querySelector('button')?.getAttribute('aria-description')).toBe('After');
+    });
+    it('keeps a description the trigger already has and replaces only its own text', async () => {
+      const page = await renderTooltip('text="Before"', '<button aria-description="Error message">Plan</button>');
+      const trigger = page.body.querySelector('button');
+      expect(trigger?.getAttribute('aria-description')).toBe('Error message Before');
+      page.root?.setAttribute('text', 'After');
+      await page.waitForChanges();
+      expect(trigger?.getAttribute('aria-description')).toBe('Error message After');
+    });
+    it('keeps the description of a plain trigger when the tooltip has no text', async () => {
+      const page = await renderTooltip('', '<button aria-description="Text message">Plan</button>');
+      expect(page.body.querySelector('button')?.getAttribute('aria-description')).toBe('Text message');
+    });
+    it('keeps the description a wpp trigger already has in its ariaProps', async () => {
+      const page = await renderTooltip('text="Deletes the file"', '<wpp-button-v4-7-0></wpp-button-v4-7-0>');
+      const trigger = page.body.querySelector('wpp-button-v4-7-0');
+      trigger.ariaProps = { label: 'Delete', description: 'Cannot be undone' };
+      page.rootInstance.updateAnchorDescription();
+      expect(trigger.ariaProps).toEqual({ label: 'Delete', description: 'Cannot be undone Deletes the file' });
     });
     it('removes the description when the tooltip is disabled', async () => {
       const page = await renderTooltip('text="Hint"', '<button>Plan</button>');

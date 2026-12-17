@@ -18,4 +18,8 @@ describe('wpp-select combined sizing', () => {
     expect(combinedInput('&::part(body), &::part(anchor), &::part(input)').height).toBe('100%');
     expect(combinedInput('&::part(input)').border).toBe('none');
   });
+  it('should square the inner input corners where it joins the select anchor', () => {
+    expect(combinedInput('&::part(input)')['border-radius']).toBe('0 var(--wpp-border-radius-m) var(--wpp-border-radius-m) 0');
+    expect(combinedInput('&.wpp-size-s::part(input)')['border-radius']).toBe('0 var(--wpp-border-radius-s) var(--wpp-border-radius-s) 0');
+  });
 });

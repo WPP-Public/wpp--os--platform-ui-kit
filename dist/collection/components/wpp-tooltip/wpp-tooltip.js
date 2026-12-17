@@ -13,6 +13,8 @@ import { themeObserver } from '../../utils/theme-observer';
  */
 export class WppTooltip {
   constructor() {
+    // What this tooltip added to its trigger's description, so it replaces only that and keeps one set by anyone else.
+    this.ownDescription = '';
     this.themeSubscription = themeSubscriptionController(() => (this.config.allowHTML ? this.customContentEl : this.contentEl), () => this.updateTippyProps({ arrow: this.arrowSVG() }));
     this.handleSlotChange = () => {
       this.anchorRef = this.slotRef?.assignedElements()[0];
@@ -204,15 +206,24 @@ export class WppTooltip {
     }
   }
   /**
-   * The trigger carries the tooltip's words as its description from the start, so a screen reader reads them as focus
-   * lands rather than after the show delay. It is a string rather than an `aria-describedby` to the popup: the popup
-   * only exists while it is shown, and an id never resolves from the control inside a `wpp-*` trigger's shadow root.
+   * The trigger carries the tooltip's words as its description from the start, after any description it already has, so
+   * a screen reader reads them as focus lands rather than after the show delay. It is a string rather than an
+   * `aria-describedby` to the popup: the popup only exists while it is shown, and an id never resolves from the control
+   * inside a `wpp-*` trigger's shadow root.
    */
   describeAnchor() {
     const anchor = this.anchorRef;
     if (!anchor)
       return;
-    const description = this.tippyInstance && !this.disabled ? this.getDescription() : '';
+    const text = this.tippyInstance && !this.disabled ? this.getDescription() : '';
+    const current = (isWppElement(anchor) ? anchor.ariaProps?.description : anchor.getAttribute('aria-description')) ?? '';
+    const others = this.ownDescription && current.endsWith(this.ownDescription)
+      ? current.slice(0, -this.ownDescription.length).trim()
+      : current;
+    // Not added again when the trigger already says it (a select describes itself with its tooltip message)
+    const own = others.includes(text) ? '' : text;
+    const description = [others, own].filter(Boolean).join(' ');
+    this.ownDescription = own;
     if (isWppElement(anchor)) {
       const { description: _previous, ...ariaProps } = anchor.ariaProps ?? {};
       anchor.ariaProps = description ? { ...ariaProps, description } : ariaProps;
@@ -237,10 +248,10 @@ export class WppTooltip {
     const hasAriaLabel = Boolean(this.ariaProps?.label);
     const anchorRole = this.ariaProps?.role ?? (hasAriaLabel ? 'img' : undefined);
     const config = this.config;
-    return (h(Host, { class: this.hostCssClasses(), role: "presentation" }, h("div", { "aria-label": this.ariaProps?.label, role: anchorRole, part: "anchor", class: "anchor", ...(this.anchorTabIndex ? { tabIndex: this.anchorTabIndex } : {}) }, h("slot", { part: "inner", ref: (slotRef) => (this.slotRef = slotRef), onSlotchange: this.handleSlotChange })), h("div", { class: this.contentWrapperCssClasses() }, !config.allowHTML ? (h("wpp-internal-tooltip-v4-7-0", { cssStyle: this.style, ref: contentEl => (this.contentEl = contentEl), header: this.header, text: this.text, value: this.value, error: this.error, wordBreak: this.wordBreak, warning: this.warning, theme: this.theme, externalClass: this.externalClass, ariaProp: this.ariaProps })) : (h("div", { ref: customContentEl => (this.customContentEl = customContentEl), class: `tooltip-custom-content ${this.theme}`, id: this.ariaProps?.describedby })))));
+    return (h(Host, { class: this.hostCssClasses(), role: "presentation" }, h("div", { "aria-label": this.ariaProps?.label, role: anchorRole, part: "anchor", class: "anchor", ...(this.anchorTabIndex ? { tabIndex: this.anchorTabIndex } : {}) }, h("slot", { part: "inner", ref: (slotRef) => (this.slotRef = slotRef), onSlotchange: this.handleSlotChange })), h("div", { class: this.contentWrapperCssClasses() }, !config.allowHTML ? (h("wpp-internal-tooltip-v4-8-0", { cssStyle: this.style, ref: contentEl => (this.contentEl = contentEl), header: this.header, text: this.text, value: this.value, error: this.error, wordBreak: this.wordBreak, warning: this.warning, theme: this.theme, externalClass: this.externalClass, ariaProp: this.ariaProps })) : (h("div", { ref: customContentEl => (this.customContentEl = customContentEl), class: `tooltip-custom-content ${this.theme}`, id: this.ariaProps?.describedby })))));
   }
   static get is() { return "wpp-tooltip"; }
-  static get registryIs() { return "wpp-tooltip-v4-7-0"; }
+  static get registryIs() { return "wpp-tooltip-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

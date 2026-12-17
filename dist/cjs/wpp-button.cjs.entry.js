@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils = require('./utils-8b2c3bc1.js');
+const utils = require('./utils-a3d5f316.js');
 const common = require('./common-ee802540.js');
 const WrappedSlot = require('./WrappedSlot-1f8b2d26.js');
 const subscribeToTheme = require('./subscribe-to-theme-f2fa6289.js');
@@ -161,13 +161,14 @@ const WppButton = class {
     this.ariaProps = {};
   }
   /**
-   * Method that sets focus on the native button.
+   * Method that sets focus on the native button. The keyboard focus ring shows unless `focusVisible` is
+   * false, which suits focus moved in response to a pointer press.
    */
-  async setFocus() {
+  async setFocus(options = {}) {
     setTimeout(() => {
       if (this.buttonRef) {
         this.buttonRef.focus();
-        this.focusType = common.FOCUS_TYPE.TAB;
+        this.focusType = options.focusVisible === false ? common.FOCUS_TYPE.MOUSE : common.FOCUS_TYPE.TAB;
       }
     }, 0);
   }
@@ -185,9 +186,9 @@ const WppButton = class {
     this.validAriaProps = utils.getAriaProps(this.ariaProps);
   }
   render() {
-    return (index.h(index.Host, { class: this.hostCssClasses(), onClick: this.handleClick, onKeyUp: this.onKeyUp, onKeyDown: this.onKeyDown, onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, exportparts: "button, spinner-wrapper, spinner, text, inner, icon-start, icon-end, icon-start-wrapper, icon-end-wrapper" }, index.h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), autoFocus: this.autoFocus, disabled: this.disabled || this.loading, formAction: this.formAction, formEncType: this.formEncType, formMethod: this.formMethod, formNoValidate: this.formNoValidate, formTarget: this.formTarget, value: this.value, name: this.name, type: this.type, part: "button", "data-testid": "wppButton", "aria-haspopup": this.isMenuBtn ? 'menu' : undefined, ...this.validAriaProps }, this.loading && (index.h("div", { class: this.loaderCssClasses(), part: "spinner-wrapper" }, index.h("wpp-spinner-v4-7-0", { color: this.getSpinnerColor(), part: "spinner" }))), index.h("div", { class: this.contentCssClasses() }, index.h(WrappedSlot.WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), index.h("span", { class: "truncate", part: "text" }, index.h("slot", { onSlotchange: this.updateSlotData, part: "inner" })), this.isMenuButton() ? (index.h("div", { class: this.iconEndCssClasses(), part: "icon-end" }, index.h("wpp-icon-chevron-v4-7-0", { direction: "down", color: "var(--wpp-grey-color-000)" }))) : (index.h(WrappedSlot.WrappedSlot, { wrapperClass: this.iconEndCssClasses(), name: "icon-end", onSlotchange: this.updateSlotData }))))));
+    return (index.h(index.Host, { class: this.hostCssClasses(), onClick: this.handleClick, onKeyUp: this.onKeyUp, onKeyDown: this.onKeyDown, onFocus: this.onFocus, onMouseDown: this.onMouseDown, exportparts: "button, spinner-wrapper, spinner, text, inner, icon-start, icon-end, icon-start-wrapper, icon-end-wrapper" }, index.h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), onBlur: this.onBlur, autoFocus: this.autoFocus, disabled: this.disabled || this.loading, formAction: this.formAction, formEncType: this.formEncType, formMethod: this.formMethod, formNoValidate: this.formNoValidate, formTarget: this.formTarget, value: this.value, name: this.name, type: this.type, part: "button", "data-testid": "wppButton", "aria-haspopup": this.isMenuBtn ? 'menu' : undefined, ...this.validAriaProps }, this.loading && (index.h("div", { class: this.loaderCssClasses(), part: "spinner-wrapper" }, index.h("wpp-spinner-v4-8-0", { color: this.getSpinnerColor(), part: "spinner" }))), index.h("div", { class: this.contentCssClasses() }, index.h(WrappedSlot.WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), index.h("span", { class: "truncate", part: "text" }, index.h("slot", { onSlotchange: this.updateSlotData, part: "inner" })), this.isMenuButton() ? (index.h("div", { class: this.iconEndCssClasses(), part: "icon-end" }, index.h("wpp-icon-chevron-v4-8-0", { direction: "down", color: "var(--wpp-grey-color-000)" }))) : (index.h(WrappedSlot.WrappedSlot, { wrapperClass: this.iconEndCssClasses(), name: "icon-end", onSlotchange: this.updateSlotData }))))));
   }
-  static get registryIs() { return "wpp-button-v4-7-0"; }
+  static get registryIs() { return "wpp-button-v4-8-0"; }
   get host() { return index.getElement(this); }
   static get watchers() { return {
     "ariaProps": ["onUpdateAriaProps"]

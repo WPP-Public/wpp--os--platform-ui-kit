@@ -76,7 +76,7 @@ describe('wpp-button', () => {
     it('should allow aria-haspopup to be overridden on a menu button', async () => {
       const page = await newSpecPage({
         components: [WppButton],
-        template: () => (h("wpp-button-v4-7-0", { isMenuBtn: true, ariaProps: { haspopup: 'dialog' } }, "Button")),
+        template: () => (h("wpp-button-v4-8-0", { isMenuBtn: true, ariaProps: { haspopup: 'dialog' } }, "Button")),
       });
       expect(page.root?.shadowRoot?.querySelector('button')?.getAttribute('aria-haspopup')).toBe('dialog');
     });
@@ -200,7 +200,7 @@ describe('wpp-button', () => {
         const form = document.createElement('form');
         const page = await newSpecPage({
           components: [WppButton],
-          template: () => h("wpp-button-v4-7-0", { form: form, type: "submit" }),
+          template: () => h("wpp-button-v4-8-0", { form: form, type: "submit" }),
         });
         const mockEvent = new Event('click');
         form.requestSubmit = jest.fn();
@@ -213,7 +213,7 @@ describe('wpp-button', () => {
         const form = document.createElement('form');
         const page = await newSpecPage({
           components: [WppButton],
-          template: () => h("wpp-button-v4-7-0", { form: form, type: "reset" }),
+          template: () => h("wpp-button-v4-8-0", { form: form, type: "reset" }),
         });
         const mockEvent = new Event('click');
         form.reset = jest.fn();
@@ -224,7 +224,7 @@ describe('wpp-button', () => {
       it('should submit when form params as a string (form ID)', async () => {
         const page = await newSpecPage({
           components: [WppButton],
-          template: () => (h("form", { id: "test-form" }, h("wpp-button-v4-7-0", { form: "test-form", type: "submit" }))),
+          template: () => (h("form", { id: "test-form" }, h("wpp-button-v4-8-0", { form: "test-form", type: "submit" }))),
         });
         const form = page.root?.closest('form');
         const mockEvent = new Event('click');
@@ -240,7 +240,7 @@ describe('wpp-button', () => {
       it('should submit when form params is not defined', async () => {
         const page = await newSpecPage({
           components: [WppButton],
-          template: () => (h("form", null, h("wpp-button-v4-7-0", { type: "submit" }))),
+          template: () => (h("form", null, h("wpp-button-v4-8-0", { type: "submit" }))),
         });
         const form = page.root?.closest('form');
         const mockEvent = new Event('click');
@@ -259,9 +259,14 @@ describe('wpp-button', () => {
           components: [WppButton],
           html: `<wpp-button></wpp-button>`,
         });
-        page?.root?.blur();
+        const button = page.root.shadowRoot.querySelector('button');
+        page.rootInstance.focusType = FOCUS_TYPE.TAB;
+        await page.waitForChanges();
+        expect(button.classList.contains('tab-focus')).toBe(true);
+        button.dispatchEvent(new FocusEvent('blur'));
         await page.waitForChanges();
         expect(page.rootInstance.focusType).toBe(FOCUS_TYPE.NONE);
+        expect(button.classList.contains('tab-focus')).toBe(false);
       });
     });
     describe('onMouseDown', () => {
@@ -398,9 +403,19 @@ describe('wpp-button', () => {
     it('should expose a real toggle state passed through ariaProps', async () => {
       const page = await newSpecPage({
         components: [WppButton],
-        template: () => h("wpp-button-v4-7-0", { ariaProps: { pressed: true } }, "Bold"),
+        template: () => h("wpp-button-v4-8-0", { ariaProps: { pressed: true } }, "Bold"),
       });
       expect(getButton(page).getAttribute('aria-pressed')).toBe('true');
+    });
+    it('should not show the focus ring when focus is restored after a pointer action', async () => {
+      const page = await newSpecPage({
+        components: [WppButton],
+        html: `<wpp-button>Save</wpp-button>`,
+      });
+      await page.rootInstance.setFocus({ focusVisible: false });
+      await new Promise(resolve => setTimeout(resolve, 0));
+      await page.waitForChanges();
+      expect(getButton(page).classList.contains('tab-focus')).toBe(false);
     });
     it('should paint the focus ring when focus is moved here by script after a key press', async () => {
       const page = await newSpecPage({

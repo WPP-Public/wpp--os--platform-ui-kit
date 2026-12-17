@@ -17,7 +17,7 @@ export default {
     control: { type: 'boolean' },
   },
 };
-export const NoLabel = (args) => html ` <wpp-radio-v4-7-0
+export const NoLabel = (args) => html ` <wpp-radio-v4-8-0
     @wppChange="${(event) => console.log('wppChange => ', event.detail.value)}"
     .name="${args.name}"
     .value="${args.value}"
@@ -33,7 +33,7 @@ NoLabel.args = {
   // Without a visible label the radio still needs an accessible name.
   ariaProps: { label: 'Email' },
 };
-export const WithLabel = (args) => html ` <wpp-radio-v4-7-0
+export const WithLabel = (args) => html ` <wpp-radio-v4-8-0
     @wppChange="${(event) => console.log('wppChange => ', event.detail.value)}"
     .name="${args.name}"
     .value="${args.value}"

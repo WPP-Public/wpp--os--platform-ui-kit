@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-a0877c3d.js';
 import { I as InlineEditModeEnum } from './types-55e66228.js';
 import { s as sticky } from './tippy.esm-c5fe8087.js';
-import { d as debounce, b as isEventTargetContained, k as transformToVersionedTag, z as mergeLocales } from './utils-711e1d1b.js';
+import { d as debounce, b as isEventTargetContained, k as transformToVersionedTag, z as mergeLocales } from './utils-83b264f3.js';
 import './consts-744c144f.js';
 
 const LOCALES_DEFAULTS = {
@@ -254,11 +254,11 @@ const WppInlineEdit = class {
     };
     this.renderViewContent = () => {
       const shouldShowTooltip = this.isViewTextTruncated && this.value;
-      return shouldShowTooltip ? (h("wpp-tooltip-v4-7-0", { class: "view-tooltip", text: this.value }, this.renderViewText())) : (this.renderViewText());
+      return shouldShowTooltip ? (h("wpp-tooltip-v4-8-0", { class: "view-tooltip", text: this.value }, this.renderViewText())) : (this.renderViewText());
     };
     // Read and edit mode render different, keyed elements: the read trigger is a button, while in edit mode the
     // field sits in a group, so a button never contains the textbox and the old button's attributes never linger.
-    this.renderTriggerElement = () => this.mode === InlineEditModeEnum.EDIT ? (h("div", { key: "edit", role: "group", class: "trigger" }, h("div", { class: "wrapper", part: "wrapper" }, h("div", { class: "form-element", onKeyDown: this.onKeyDownFormEl }, h("slot", { name: "form-element" }))))) : (h("div", { key: "read", ref: el => (this.readTriggerRef = el), tabIndex: 0, role: "button", class: "trigger", "aria-label": this.value || this.placeholder, onKeyDown: this.onKeyDownReadTrigger }, h("div", { class: "content", ref: el => (this.contentRef = el), onClick: () => this.emitModeChange(InlineEditModeEnum.EDIT), part: "content" }, h("div", { class: "content-bg", part: "content-bg" }), this.renderViewContent(), h("wpp-icon-edit-v4-7-0", { "aria-hidden": "true" }))));
+    this.renderTriggerElement = () => this.mode === InlineEditModeEnum.EDIT ? (h("div", { key: "edit", role: "group", class: "trigger" }, h("div", { class: "wrapper", part: "wrapper" }, h("div", { class: "form-element", onKeyDown: this.onKeyDownFormEl }, h("slot", { name: "form-element" }))))) : (h("div", { key: "read", ref: el => (this.readTriggerRef = el), tabIndex: 0, role: "button", class: "trigger", "aria-label": this.value || this.placeholder, onKeyDown: this.onKeyDownReadTrigger }, h("div", { class: "content", ref: el => (this.contentRef = el), onClick: () => this.emitModeChange(InlineEditModeEnum.EDIT), part: "content" }, h("div", { class: "content-bg", part: "content-bg" }), this.renderViewContent(), h("wpp-icon-edit-v4-8-0", { "aria-hidden": "true" }))));
     this.initialValue = undefined;
     this.inputValue = undefined;
     this.formType = 'input';
@@ -335,7 +335,7 @@ const WppInlineEdit = class {
   }
   render() {
     const inlineWidth = this.mode === InlineEditModeEnum.EDIT && this.inputWidth !== 'auto' && this.inputWidth !== undefined;
-    return (h(Host, { class: this.inlineEditCssClasses(), exportparts: "label, wrapper, input, textarea, buttons, view-text, content, content-bg" }, h("wpp-popover-v4-7-0", { ref: ref => (this.popoverRef = ref), externalClass: "inline-edit-popover", exportparts: "content", class: this.inlineEditPopoverCssClasses(), style: { width: inlineWidth ? this.inputWidth : '' }, config: {
+    return (h(Host, { class: this.inlineEditCssClasses(), exportparts: "label, wrapper, input, textarea, buttons, view-text, content, content-bg" }, h("wpp-popover-v4-8-0", { ref: ref => (this.popoverRef = ref), externalClass: "inline-edit-popover", exportparts: "content", class: this.inlineEditPopoverCssClasses(), style: { width: inlineWidth ? this.inputWidth : '' }, config: {
         placement: this.formType === 'input' ? 'right-start' : 'bottom-start',
         offset: [0, 4],
         hideOnClick: false,
@@ -379,7 +379,7 @@ const WppInlineEdit = class {
           }
         },
         onClickOutside: (_, e) => this.handleClose(e, 'outsideClick'),
-      } }, h("div", { slot: "trigger-element", role: "group", ref: elRef => (this.triggerContainerRef = elRef), class: "trigger-element" }, this.errorMessage && this.mode === InlineEditModeEnum.EDIT ? (h("wpp-tooltip-v4-7-0", { class: 'wpp-anchor-toolip', error: true, text: this.errorMessage, config: {
+      } }, h("div", { slot: "trigger-element", role: "group", ref: elRef => (this.triggerContainerRef = elRef), class: "trigger-element" }, this.errorMessage && this.mode === InlineEditModeEnum.EDIT ? (h("wpp-tooltip-v4-8-0", { class: 'wpp-anchor-toolip', error: true, text: this.errorMessage, config: {
         showOnCreate: true,
         onCreate: instance => {
           this.tooltipInstance = instance;
@@ -389,9 +389,9 @@ const WppInlineEdit = class {
             instance.popperInstance?.update();
           }, 20);
         },
-      } }, this.renderTriggerElement())) : (this.renderTriggerElement())), h("div", { class: "wpp-buttons-container", part: "buttons", onKeyDown: this.onKeyDownButtons }, h("wpp-action-button-v4-7-0", { ref: el => (this.confirmButtonRef = el), disabled: this.isPendingRequest || this.value === this.lastValueWithError, variant: "inverted", ariaProps: { label: this._locales.confirmButtonLabel }, onClick: this.handleAccept }, h("wpp-icon-done-v4-7-0", { slot: "icon-start" })), h("wpp-action-button-v4-7-0", { ref: el => (this.cancelButtonRef = el), disabled: this.isPendingRequest, variant: "inverted", ariaProps: { label: this._locales.cancelButtonLabel }, onClick: e => this.handleClose(e, 'cancel') }, h("wpp-icon-cross-v4-7-0", { slot: "icon-start" })))), h("span", { class: "sr-only", "aria-live": "polite" }, this.mode === InlineEditModeEnum.EDIT ? this.errorMessage : '')));
+      } }, this.renderTriggerElement())) : (this.renderTriggerElement())), h("div", { class: "wpp-buttons-container", part: "buttons", onKeyDown: this.onKeyDownButtons }, h("wpp-action-button-v4-8-0", { ref: el => (this.confirmButtonRef = el), disabled: this.isPendingRequest || this.value === this.lastValueWithError, variant: "inverted", ariaProps: { label: this._locales.confirmButtonLabel }, onClick: this.handleAccept }, h("wpp-icon-done-v4-8-0", { slot: "icon-start" })), h("wpp-action-button-v4-8-0", { ref: el => (this.cancelButtonRef = el), disabled: this.isPendingRequest, variant: "inverted", ariaProps: { label: this._locales.cancelButtonLabel }, onClick: e => this.handleClose(e, 'cancel') }, h("wpp-icon-cross-v4-8-0", { slot: "icon-start" })))), h("span", { class: "sr-only", "aria-live": "polite" }, this.mode === InlineEditModeEnum.EDIT ? this.errorMessage : '')));
   }
-  static get registryIs() { return "wpp-inline-edit-v4-7-0"; }
+  static get registryIs() { return "wpp-inline-edit-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "mode": ["editModeChangeHandler"],

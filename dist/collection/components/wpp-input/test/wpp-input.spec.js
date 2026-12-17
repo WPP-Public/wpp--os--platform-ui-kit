@@ -77,7 +77,7 @@ describe('wpp-input', () => {
       const componentWillLoadSpy = jest.spyOn(WppInput.prototype, 'componentWillLoad');
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", null),
+        template: () => h("wpp-input-v4-8-0", null),
       });
       const componentInstance = page.rootInstance;
       await page.waitForChanges();
@@ -94,7 +94,7 @@ describe('wpp-input', () => {
     it('Testing componentDidLoad', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", null),
+        template: () => h("wpp-input-v4-8-0", null),
       });
       const inputEl = page.rootInstance;
       const createMaskForInputSpy = jest.spyOn(inputEl, 'createMaskForInput');
@@ -112,7 +112,7 @@ describe('wpp-input', () => {
     it('Testing initial value updating the value property with no mask', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { value: "initial" }),
+        template: () => h("wpp-input-v4-8-0", { value: "initial" }),
       });
       const componentInstance = page.rootInstance;
       await page.waitForChanges();
@@ -124,7 +124,7 @@ describe('wpp-input', () => {
     it('Testing initial value and updating the value property with mask', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => (h("wpp-input-v4-7-0", { value: "0722334455", maskOptions: {
+        template: () => (h("wpp-input-v4-8-0", { value: "0722334455", maskOptions: {
             telPatternOptions: {
               countryCode: 'RO',
             },
@@ -141,7 +141,7 @@ describe('wpp-input', () => {
     it('Testing updating locales', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", null),
+        template: () => h("wpp-input-v4-8-0", null),
       });
       const componentInstance = page.rootInstance;
       await page.waitForChanges();
@@ -165,7 +165,7 @@ describe('wpp-input', () => {
     it('Testing updating maskOptions', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", null),
+        template: () => h("wpp-input-v4-8-0", null),
       });
       const componentInstance = page.rootInstance;
       const createMaskForInputSpy = jest.spyOn(componentInstance, 'createMaskForInput');
@@ -184,7 +184,7 @@ describe('wpp-input', () => {
     // A popover detaches its content on close and reattaches it on open, as the color picker's opacity field is.
     const page = await newSpecPage({
       components: [WppInput],
-      template: () => (h("wpp-input-v4-7-0", { name: "opacity", value: "50%", maskOptions: { decimalPatternOptions: { min: 0, max: 100, maximumFractionDigits: 0, postfix: '%' } } })),
+      template: () => (h("wpp-input-v4-8-0", { name: "opacity", value: "50%", maskOptions: { decimalPatternOptions: { min: 0, max: 100, maximumFractionDigits: 0, postfix: '%' } } })),
     });
     const host = page.root;
     const parent = host.parentElement;
@@ -224,7 +224,7 @@ describe('wpp-input', () => {
     };
     const page = await newSpecPage({
       components: [WppInput, WppLabel, WppInternalLabel],
-      template: () => h("wpp-input-v4-7-0", { labelConfig: labelConfig, name: "text-input" }),
+      template: () => h("wpp-input-v4-8-0", { labelConfig: labelConfig, name: "text-input" }),
     });
     await new Promise(resolve => setTimeout(resolve, 100));
     await page.waitForChanges();
@@ -248,14 +248,14 @@ describe('wpp-input', () => {
     it('should describe the input with its help message', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { name: "first-name", message: "As shown on your passport" }),
+        template: () => h("wpp-input-v4-8-0", { name: "first-name", message: "As shown on your passport" }),
       });
       expect(describedByTexts(page)).toEqual(['As shown on your passport']);
     });
     it('should describe an invalid input with its error message', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { name: "email", message: "Enter a valid email", messageType: "error" }),
+        template: () => h("wpp-input-v4-8-0", { name: "email", message: "Enter a valid email", messageType: "error" }),
       });
       expect(getInput(page).getAttribute('aria-invalid')).toBe('true');
       expect(describedByTexts(page)).toEqual(['Enter a valid email']);
@@ -263,7 +263,7 @@ describe('wpp-input', () => {
     it('should describe the input with the length validation message as it appears', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { name: "code", minLength: 5 }),
+        template: () => h("wpp-input-v4-8-0", { name: "code", minLength: 5 }),
       });
       expect(getInput(page).hasAttribute('aria-describedby')).toBe(false);
       getInput(page).value = 'ab';
@@ -274,14 +274,14 @@ describe('wpp-input', () => {
     it('should not reference a description when there is no message', async () => {
       const page = await newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { name: "plain" }),
+        template: () => h("wpp-input-v4-8-0", { name: "plain" }),
       });
       expect(getInput(page).hasAttribute('aria-describedby')).toBe(false);
     });
     it('should keep a loading search input editable and expose its spinner as loading', async () => {
       const page = await newSpecPage({
         components: [WppInput, WppSpinner],
-        template: () => h("wpp-input-v4-7-0", { name: "search", type: "search", loading: true }),
+        template: () => h("wpp-input-v4-8-0", { name: "search", type: "search", loading: true }),
       });
       const spinner = page.root?.shadowRoot?.querySelector('wpp-spinner');
       expect(getInput(page).getAttribute('aria-disabled')).toBe('false');
@@ -292,7 +292,7 @@ describe('wpp-input', () => {
     it('should take the clear button and loading names from locales', async () => {
       const page = await newSpecPage({
         components: [WppInput, WppSpinner],
-        template: () => (h("wpp-input-v4-7-0", { name: "search", type: "search", loading: true, value: "query", locales: { clearInput: 'Effacer', loading: 'Chargement' } })),
+        template: () => (h("wpp-input-v4-8-0", { name: "search", type: "search", loading: true, value: "query", locales: { clearInput: 'Effacer', loading: 'Chargement' } })),
       });
       getInput(page).dispatchEvent(new FocusEvent('focus'));
       page.root?.dispatchEvent(new FocusEvent('focus'));
@@ -306,7 +306,7 @@ describe('wpp-input', () => {
       const tabKeyUp = () => new KeyboardEvent('keyup', { key: 'Tab', bubbles: true, composed: true });
       const renderWithInfoIcon = () => newSpecPage({
         components: [WppInput],
-        template: () => h("wpp-input-v4-7-0", { name: "email", labelConfig: { text: 'Email', description: 'Used for sign in' } }),
+        template: () => h("wpp-input-v4-8-0", { name: "email", labelConfig: { text: 'Email', description: 'Used for sign in' } }),
       });
       it('should not ring the input when Tab lands on the label info icon', async () => {
         const page = await renderWithInfoIcon();
