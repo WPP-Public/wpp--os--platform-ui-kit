@@ -1142,20 +1142,26 @@
   border-radius: 4px;
   box-shadow: inset 0 0 0 2px var(--wpp-grey-color-400);
 }
-.wpp-select-portal .list-scrollable .select-all-section {
+.wpp-select-portal .list-scrollable .options-list,
+.wpp-select-portal .list-scrollable .select-all-section,
+.wpp-select-portal .list-scrollable .pinned-items-section {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 .wpp-select-portal .list-scrollable .select-all-section .select-all-divider,
-.wpp-select-portal .list-scrollable .select-all-section .pinned-items-divider {
+.wpp-select-portal .list-scrollable .select-all-section .pinned-items-divider,
+.wpp-select-portal .list-scrollable .pinned-items-section .select-all-divider,
+.wpp-select-portal .list-scrollable .pinned-items-section .pinned-items-divider {
   margin: 4px 0;
 }
-.wpp-select-portal .list-scrollable .select-all-section .wpp-list-item {
+.wpp-select-portal .list-scrollable .select-all-section .wpp-list-item,
+.wpp-select-portal .list-scrollable .pinned-items-section .wpp-list-item {
   --wpp-list-item-width: 100%;
   width: 100%;
 }
-.wpp-select-portal .list-scrollable .select-all-section .wpp-list-item p {
+.wpp-select-portal .list-scrollable .select-all-section .wpp-list-item p,
+.wpp-select-portal .list-scrollable .pinned-items-section .wpp-list-item p {
   margin: 0;
 }
 .wpp-select-portal .list-scrollable .wpp-list-item {

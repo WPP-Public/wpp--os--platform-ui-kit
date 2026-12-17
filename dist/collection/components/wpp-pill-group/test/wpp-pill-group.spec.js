@@ -14,12 +14,12 @@ const PILL_GROUP_TYPES = [
 const DISPLAY_DRAGGABLE_TYPES = [{ type: 'display' }, { type: 'draggable' }];
 const buildPageBasedOnType = (type, value, isDisabled, ariaProps, labelConfig) => newSpecPage({
   components: [WppPillGroup, WppPill],
-  template: () => (h("wpp-pill-group-v4-7-0", { type: type, value: value, ariaProps: ariaProps, labelConfig: labelConfig }, h("wpp-pill-v4-7-0", { name: "contact", disabled: isDisabled, value: "email", label: "Email" }), h("wpp-pill-v4-7-0", { name: "contact", value: "mail", label: "Mail" }), h("wpp-pill-v4-7-0", { name: "contact", value: "phone", label: "Phone" }))),
+  template: () => (h("wpp-pill-group-v4-8-0", { type: type, value: value, ariaProps: ariaProps, labelConfig: labelConfig }, h("wpp-pill-v4-8-0", { name: "contact", disabled: isDisabled, value: "email", label: "Email" }), h("wpp-pill-v4-8-0", { name: "contact", value: "mail", label: "Mail" }), h("wpp-pill-v4-8-0", { name: "contact", value: "phone", label: "Phone" }))),
 });
 // Removable pills; `disabledValues` lists the pills that are disabled.
 const buildRemovablePillsPage = (type = 'display', disabledValues = []) => newSpecPage({
   components: [WppPillGroup, WppPill],
-  template: () => (h("wpp-pill-group-v4-7-0", { type: type }, ['email', 'mail', 'phone', 'fax'].map(value => (h("wpp-pill-v4-7-0", { value: value, label: value, removable: true, disabled: disabledValues.includes(value) }))))),
+  template: () => (h("wpp-pill-group-v4-8-0", { type: type }, ['email', 'mail', 'phone', 'fax'].map(value => (h("wpp-pill-v4-8-0", { value: value, label: value, removable: true, disabled: disabledValues.includes(value) }))))),
 });
 const getCloseEvent = (pill, detail) => {
   const event = new CustomEvent('wppClose', { detail });
@@ -476,7 +476,7 @@ describe('wpp-pill-group', () => {
         // `wpp-label` is registered here so the element carrying the id is actually rendered.
         const page = await newSpecPage({
           components: [WppPillGroup, WppPill, WppLabel, WppInternalLabel],
-          template: () => (h("wpp-pill-group-v4-7-0", { type: "single", labelConfig: { text: 'Contact' } }, h("wpp-pill-v4-7-0", { value: "email", label: "Email" }))),
+          template: () => (h("wpp-pill-group-v4-8-0", { type: "single", labelConfig: { text: 'Contact' } }, h("wpp-pill-v4-8-0", { value: "email", label: "Email" }))),
         });
         const labelledBy = getGroup(page)?.getAttribute('aria-labelledby');
         expect(labelledBy).toBe('pill-group-label');
@@ -677,7 +677,7 @@ describe('wpp-pill-group', () => {
       it.each([{ value: 0 }, { value: '' }])('Testing that a grabbed pill with the falsy value `$value` can be moved with the arrow keys', async ({ value }) => {
         const page = await newSpecPage({
           components: [WppPillGroup, WppPill],
-          template: () => (h("wpp-pill-group-v4-7-0", { type: "draggable" }, h("wpp-pill-v4-7-0", { value: value, label: "First" }), h("wpp-pill-v4-7-0", { value: "second", label: "Second" }))),
+          template: () => (h("wpp-pill-group-v4-8-0", { type: "draggable" }, h("wpp-pill-v4-8-0", { value: value, label: "First" }), h("wpp-pill-v4-8-0", { value: "second", label: "Second" }))),
         });
         const pill = page.root.querySelectorAll('wpp-pill')[0];
         const getEventOnPill = (key) => {

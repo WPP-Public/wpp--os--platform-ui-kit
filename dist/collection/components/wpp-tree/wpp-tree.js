@@ -421,12 +421,12 @@ export class WppTree {
     this.renderIconsList = (item, icons, place = 'end') => (
     // A stable key keeps the same menu across renders; a fresh one replaced it, and its focused
     // trigger, on every render, so focus fell to the document as soon as action mode re-rendered.
-    h("div", { slot: `icon-${place}`, key: `${item.id}-${place}` }, h("wpp-menu-context-v4-7-0", { dropdownConfig: {
+    h("div", { slot: `icon-${place}`, key: `${item.id}-${place}` }, h("wpp-menu-context-v4-8-0", { dropdownConfig: {
         trigger: 'click',
         interactiveDebounce: 15,
         interactiveBorder: 25,
         offset: [0, 0],
-      } }, h("wpp-icon-more-v4-7-0", { "aria-label": this.itemActionsLabelFor(item), "aria-disabled": item.disabled ? 'true' : undefined,
+      } }, h("wpp-icon-more-v4-8-0", { "aria-label": this.itemActionsLabelFor(item), "aria-disabled": item.disabled ? 'true' : undefined,
       // Action mode (F2) focuses the trigger itself, so it must be focusable; -1 keeps it out of
       // the Tab order, which only ever stops on the tree once.
       tabIndex: -1, class: {
@@ -435,8 +435,8 @@ export class WppTree {
       }, style: { padding: '4px', color: 'var(--wpp-grey-color-800)' }, direction: "horizontal", slot: "trigger-element" }), h("div", null, icons.map(({ icon, name }) => (
     // wppChangeListItem rather than click: it is what both a click and keyboard activation emit
     // (wpp-menu-context activates a menu item by dispatching it, not by clicking)
-    h("wpp-list-item-v4-7-0", { key: name, value: name, onWppChangeListItem: this.handleActionClick({ item, name, place }) }, h(transformToVersionedTag(icon), { slot: 'left' }), h("span", { slot: "label" }, name))))))));
-    this.renderTreeItem = (item, level, setSize, posInSet, layoutIndex, isFocused, extraProps, isParent) => (h("wpp-tree-item-v4-7-0", { id: `tree-item-${item.id}`, key: `tree-item-${item.id}`,
+    h("wpp-list-item-v4-8-0", { key: name, value: name, onWppChangeListItem: this.handleActionClick({ item, name, place }) }, h(transformToVersionedTag(icon), { slot: 'left' }), h("span", { slot: "label" }, name))))))));
+    this.renderTreeItem = (item, level, setSize, posInSet, layoutIndex, isFocused, extraProps, isParent) => (h("wpp-tree-item-v4-8-0", { id: `tree-item-${item.id}`, key: `tree-item-${item.id}`,
       // `layoutIndex` is the row's offset in the flattened list and drives position only.
       // `posInSet` describes the item's place among its siblings; the two are not the same
       // number once the tree is virtualised.
@@ -588,7 +588,7 @@ export class WppTree {
   }
   renderSkeletonRows(count = 1, paddingLeft) {
     const { height = 32 } = this.lazyConfig?.skeleton || {};
-    return Array.from({ length: count }, (_, idx) => (h("div", { class: "skeleton-item", key: `skeleton-${idx}`, ...(paddingLeft && { style: { paddingLeft } }) }, h("wpp-skeleton-v4-7-0", { variant: "rectangle", width: "100%", height: height }))));
+    return Array.from({ length: count }, (_, idx) => (h("div", { class: "skeleton-item", key: `skeleton-${idx}`, ...(paddingLeft && { style: { paddingLeft } }) }, h("wpp-skeleton-v4-8-0", { variant: "rectangle", width: "100%", height: height }))));
   }
   onInputChange(searchText) {
     if (!searchText.trim()) {
@@ -1295,7 +1295,7 @@ export class WppTree {
     return (h(Host, { class: this.hostCssClasses(), exportparts: "tree-container, tree-empty-text", onScroll: this.handleScroll }, !this.loading && (h("div", { ref: el => (this.scrollContainer = el), class: "container-wrapper", onScroll: this.handleScroll }, hasVisibleContent && (h("div", { class: "container", style: this.withVirtualisation ? { height: `${this.totalHeight}px` } : undefined, part: "tree-container", role: "tree", "aria-label": this.label || this._locales.treeLabel, "aria-multiselectable": this.multiple ? 'true' : undefined, "aria-activedescendant": this.getActiveDescendantId(), tabindex: "0", onFocus: this.handleContainerFocus, onBlur: this.handleContainerBlur }, this.handleTreeRender(hasVisibleContent))), h("p", { class: "empty-tree-text", part: "tree-empty-text", role: "status" }, !hasVisibleContent && this._locales.nothingFound))), this.loading && (h("div", { class: "skeleton-wrapper", role: "status", "aria-label": this._locales.loadingTree }, this.renderSkeletonRows(this.skeletonNumberItems)))));
   }
   static get is() { return "wpp-tree"; }
-  static get registryIs() { return "wpp-tree-v4-7-0"; }
+  static get registryIs() { return "wpp-tree-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

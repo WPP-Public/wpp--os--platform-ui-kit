@@ -21,7 +21,7 @@ describe('wpp-tree: action mode on an open item', () => {
   const render = async (data) => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: data }),
+      template: () => h("wpp-tree-v4-8-0", { data: data }),
     });
     await page.waitForChanges();
     const press = async (key) => {

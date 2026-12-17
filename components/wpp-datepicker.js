@@ -7220,7 +7220,7 @@ const WppDatepicker$1 = /*@__PURE__*/ proxyCustomElement(class WppDatepicker ext
       'wpp-reverse-layout': this.reverseLayout,
       'wpp-double-calendar': this.isDoubleCalendar(),
     });
-    this.renderPresets = () => (h("div", { class: "wpp-presets-container" }, h("div", { class: "wpp-presets-list" }, this.presets.map((preset, index) => (h("wpp-list-item-v4-7-0", { onMouseEnter: () => this.handlePreviewPreset(preset.value), onMouseLeave: this.handleMouseLeavePreset, onFocus: () => this.handlePreviewPreset(preset.value), onWppChangeListItem: () => this.handleClickPreset(preset), class: "wpp-presets-item", tabIndex: index === this.presetRovingIndex ? 0 : -1 }, h("wpp-typography-v4-7-0", { type: "s-body", slot: "label" }, preset.label))))), !this.isDoubleCalendar() && h("div", { class: "wpp-presets-footer" })));
+    this.renderPresets = () => (h("div", { class: "wpp-presets-container" }, h("div", { class: "wpp-presets-list" }, this.presets.map((preset, index) => (h("wpp-list-item-v4-8-0", { onMouseEnter: () => this.handlePreviewPreset(preset.value), onMouseLeave: this.handleMouseLeavePreset, onFocus: () => this.handlePreviewPreset(preset.value), onWppChangeListItem: () => this.handleClickPreset(preset), class: "wpp-presets-item", tabIndex: index === this.presetRovingIndex ? 0 : -1 }, h("wpp-typography-v4-8-0", { type: "s-body", slot: "label" }, preset.label))))), !this.isDoubleCalendar() && h("div", { class: "wpp-presets-footer" })));
     /**
      * Double mode owns its actions row so it can span the full popup width beneath both
      * calendars, instead of air-datepicker's per-instance buttons under the left one. Reuses
@@ -7456,7 +7456,7 @@ const WppDatepicker$1 = /*@__PURE__*/ proxyCustomElement(class WppDatepicker ext
     return this._locales.firstDay ?? 1; // Default to Monday (ISO 8601) if no valid value is found
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), exportparts: "label, datepicker-container, icon-calendar, datepicker-input, icon-cross, message, trigger-wrapper" }, this.labelConfig?.text && !this.hasTriggerSlot && (h("wpp-label-v4-7-0", { class: "label", disabled: this.disabled, htmlFor: "datepicker", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, part: "label" })), h("div", { class: this.containerClasses(), id: "container", part: "datepicker-container" }, this.hasTriggerSlot
+    return (h(Host, { class: this.hostCssClasses(), exportparts: "label, datepicker-container, icon-calendar, datepicker-input, icon-cross, message, trigger-wrapper" }, this.labelConfig?.text && !this.hasTriggerSlot && (h("wpp-label-v4-8-0", { class: "label", disabled: this.disabled, htmlFor: "datepicker", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, part: "label" })), h("div", { class: this.containerClasses(), id: "container", part: "datepicker-container" }, this.hasTriggerSlot
       ? [
         h("input", { type: "hidden", ref: el => (this.hiddenInputRef = el), "aria-hidden": "true" }),
         h("div", { class: "trigger-wrapper", ref: el => (this.triggerWrapperRef = el), onClick: (e) => this.handleTriggerClick(e), role: "presentation", part: "trigger-wrapper" }, h("slot", { name: "trigger", onSlotchange: () => this.updateSlotData() })),
@@ -7468,7 +7468,7 @@ const WppDatepicker$1 = /*@__PURE__*/ proxyCustomElement(class WppDatepicker ext
               : `${this._locales.dateFormat}`), ref: inputRef => (this.inputRef = inputRef), autocomplete: "off", part: "datepicker-input", title: "", "aria-label": this.labelConfig?.text || this._locales.calendarLabel, "aria-invalid": (this.message || this.internalMessage) && (this.messageType || this.internalMessageType) === 'error'
             ? 'true'
             : undefined, "aria-describedby": this.message || this.internalMessage ? 'datepicker-message' : undefined }),
-        h("wpp-icon-calendar-v4-7-0", { onClick: this.handleClickCalendarIcon, onKeyDown: activateOnEnterOrSpace(this.handleClickCalendarIcon), class: this.iconCalendarCssClasses(), part: "icon-calendar", color: "inherit", role: "button",
+        h("wpp-icon-calendar-v4-8-0", { onClick: this.handleClickCalendarIcon, onKeyDown: activateOnEnterOrSpace(this.handleClickCalendarIcon), class: this.iconCalendarCssClasses(), part: "icon-calendar", color: "inherit", role: "button",
           // Pointer-only trigger: QA asked for it out of the tab order. The keyboard route
           // into the calendar is ArrowDown/ArrowUp on the field, which also lands focus in
           // the date grid, so the dialog stays reachable without this being a tab stop.
@@ -7480,9 +7480,9 @@ const WppDatepicker$1 = /*@__PURE__*/ proxyCustomElement(class WppDatepicker ext
         h("div", { class: "wpp-datepicker-divider" }),
         this.renderActions(),
       ]
-      : this.hasPresets() && this.renderPresets()), (!!this.lastValidDate || this.inputRef?.value) && !this.hasTriggerSlot && !this.disabled && (h("wpp-icon-cross-v4-7-0", { class: this.iconCrossCssClasses(), "aria-label": this._locales.eraseDateLabel, role: "button", tabIndex: 0, onClick: this.handleClickIconCross, onKeyDown: activateOnEnterOrSpace(this.handleClickIconCross), onMouseDown: (e) => e.preventDefault(), part: "icon-cross" })), (this.message || this.internalMessage) && (h("div", { id: "datepicker-message", class: "inline-message-live-region", role: (this.message ? this.messageType : this.internalMessageType) === 'error' ? 'alert' : 'status' }, h("span", { class: "sr-only" }, this.message || this.internalMessage), h("wpp-inline-message-v4-7-0", { "aria-hidden": "true", class: "inline-message", message: this.message || this.internalMessage, type: this.message ? this.messageType : this.internalMessageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message" }))))));
+      : this.hasPresets() && this.renderPresets()), (!!this.lastValidDate || this.inputRef?.value) && !this.hasTriggerSlot && !this.disabled && (h("wpp-icon-cross-v4-8-0", { class: this.iconCrossCssClasses(), "aria-label": this._locales.eraseDateLabel, role: "button", tabIndex: 0, onClick: this.handleClickIconCross, onKeyDown: activateOnEnterOrSpace(this.handleClickIconCross), onMouseDown: (e) => e.preventDefault(), part: "icon-cross" })), (this.message || this.internalMessage) && (h("div", { id: "datepicker-message", class: "inline-message-live-region", role: (this.message ? this.messageType : this.internalMessageType) === 'error' ? 'alert' : 'status' }, h("span", { class: "sr-only" }, this.message || this.internalMessage), h("wpp-inline-message-v4-8-0", { "aria-hidden": "true", class: "inline-message", message: this.message || this.internalMessage, type: this.message ? this.messageType : this.internalMessageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message" }))))));
   }
-  static get registryIs() { return "wpp-datepicker-v4-7-0"; }
+  static get registryIs() { return "wpp-datepicker-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "lastValidDate": ["updateDatepickerClearButton"],
@@ -7498,7 +7498,7 @@ const WppDatepicker$1 = /*@__PURE__*/ proxyCustomElement(class WppDatepicker ext
     "locales": ["onUpdateLocales"]
   }; }
   static get style() { return wppDatepickerCss; }
-}, [1, "wpp-datepicker", "wpp-datepicker-v4-7-0", {
+}, [1, "wpp-datepicker", "wpp-datepicker-v4-8-0", {
     "range": [4],
     "toggleSelected": [4, "toggle-selected"],
     "value": [1025],
@@ -7548,104 +7548,104 @@ function defineCustomElement$1() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-datepicker-v4-7-0", "wpp-action-button-v4-7-0", "wpp-checkbox-v4-7-0", "wpp-icon-calendar-v4-7-0", "wpp-icon-chevron-v4-7-0", "wpp-icon-cross-v4-7-0", "wpp-icon-dash-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-info-message-v4-7-0", "wpp-icon-success-v4-7-0", "wpp-icon-tick-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-inline-message-v4-7-0", "wpp-internal-label-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-label-v4-7-0", "wpp-list-item-v4-7-0", "wpp-spinner-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-datepicker-v4-8-0", "wpp-action-button-v4-8-0", "wpp-checkbox-v4-8-0", "wpp-icon-calendar-v4-8-0", "wpp-icon-chevron-v4-8-0", "wpp-icon-cross-v4-8-0", "wpp-icon-dash-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-info-message-v4-8-0", "wpp-icon-success-v4-8-0", "wpp-icon-tick-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-inline-message-v4-8-0", "wpp-internal-label-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-label-v4-8-0", "wpp-list-item-v4-8-0", "wpp-spinner-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-datepicker-v4-7-0":
+    case "wpp-datepicker-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppDatepicker$1);
       }
       break;
-    case "wpp-action-button-v4-7-0":
+    case "wpp-action-button-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$k();
       }
       break;
-    case "wpp-checkbox-v4-7-0":
+    case "wpp-checkbox-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$j();
       }
       break;
-    case "wpp-icon-calendar-v4-7-0":
+    case "wpp-icon-calendar-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$i();
       }
       break;
-    case "wpp-icon-chevron-v4-7-0":
+    case "wpp-icon-chevron-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$h();
       }
       break;
-    case "wpp-icon-cross-v4-7-0":
+    case "wpp-icon-cross-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$g();
       }
       break;
-    case "wpp-icon-dash-v4-7-0":
+    case "wpp-icon-dash-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$f();
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$e();
       }
       break;
-    case "wpp-icon-info-message-v4-7-0":
+    case "wpp-icon-info-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$d();
       }
       break;
-    case "wpp-icon-success-v4-7-0":
+    case "wpp-icon-success-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$c();
       }
       break;
-    case "wpp-icon-tick-v4-7-0":
+    case "wpp-icon-tick-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$b();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$a();
       }
       break;
-    case "wpp-inline-message-v4-7-0":
+    case "wpp-inline-message-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$9();
       }
       break;
-    case "wpp-internal-label-v4-7-0":
+    case "wpp-internal-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$8();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-label-v4-7-0":
+    case "wpp-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-list-item-v4-7-0":
+    case "wpp-list-item-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-spinner-v4-7-0":
+    case "wpp-spinner-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }

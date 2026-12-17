@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-a0877c3d.js';
-import { k as transformToVersionedTag } from './utils-711e1d1b.js';
+import { k as transformToVersionedTag } from './utils-83b264f3.js';
 import './consts-744c144f.js';
 
 const wppIconCss = ":host{display:-ms-inline-flexbox;display:inline-flex;color:var(--wpp-prop-icon-color)}";
@@ -135,7 +135,7 @@ const WppIconTableSortWrapper = class {
   render() {
     return h(Host, null, this.getIconComponent());
   }
-  static get registryIs() { return "wpp-icon-table-sort-wrapper-v4-7-0"; }
+  static get registryIs() { return "wpp-icon-table-sort-wrapper-v4-8-0"; }
   get host() { return getElement(this); }
 };
 WppIconTableSortWrapper.style = wppIconCss;

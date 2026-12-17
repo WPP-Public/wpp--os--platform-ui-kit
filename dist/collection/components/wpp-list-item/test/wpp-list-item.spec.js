@@ -1,5 +1,6 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { WppListItem } from '../wpp-list-item';
+import { WppCheckbox } from '../../wpp-checkbox/wpp-checkbox';
 import * as themeUtils from '../../../utils/subscribe-to-theme';
 const dispatchRightSlotClick = (listItem, rightSlotContent) => {
   const rightSlot = listItem.shadowRoot?.querySelector('slot[name="right"]');
@@ -11,6 +12,39 @@ const dispatchRightSlotClick = (listItem, rightSlotContent) => {
   rightSlot.dispatchEvent(clickEvent);
 };
 describe('wpp-list-item', () => {
+  describe('Testing accessibility', () => {
+    it.each(['option', 'checkbox', 'presentation'])('uses a decorative checkbox only when the %s host owns selection semantics', async (role) => {
+      const page = await newSpecPage({
+        components: [WppListItem, WppCheckbox],
+        html: `<wpp-list-item role="${role}" multiple checked><p slot="label">Selected</p></wpp-list-item>`,
+      });
+      await new Promise(resolve => setTimeout(resolve, 100));
+      await page.waitForChanges();
+      const checkbox = page.root.shadowRoot.querySelector('wpp-checkbox');
+      if (role === 'presentation') {
+        expect(checkbox.shadowRoot.querySelector('input')).not.toBeNull();
+        expect(checkbox.getAttribute('aria-hidden')).toBeNull();
+      }
+      else {
+        expect(checkbox.shadowRoot.querySelector('input')).toBeNull();
+        expect(checkbox.getAttribute('aria-hidden')).toBe('true');
+      }
+      expect(page.root.tabIndex).toBe(role === 'option' ? -1 : 0);
+      expect(page.root.getAttribute('aria-selected')).toBe(role === 'option' ? 'true' : null);
+      expect(page.root.getAttribute('aria-checked')).toBe(role === 'checkbox' ? 'true' : null);
+    });
+    it('exposes mixed and disabled states on a checkbox-role host', async () => {
+      const page = await newSpecPage({
+        components: [WppListItem, WppCheckbox],
+        html: '<wpp-list-item role="checkbox" multiple indeterminate disabled><p slot="label">All</p></wpp-list-item>',
+      });
+      await new Promise(resolve => setTimeout(resolve, 100));
+      await page.waitForChanges();
+      expect(page.root.getAttribute('aria-checked')).toBe('mixed');
+      expect(page.root.getAttribute('aria-disabled')).toBe('true');
+      expect(page.root.tabIndex).toBe(-1);
+    });
+  });
   it('renders component', async () => {
     const page = await newSpecPage({
       components: [WppListItem],

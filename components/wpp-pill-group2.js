@@ -446,19 +446,19 @@ const WppPillGroup = /*@__PURE__*/ proxyCustomElement(class WppPillGroup extends
     const pillGroupRoleDescription = this.type === 'draggable' ? (this.ariaProps?.roleDescription ?? this._locales.sortableList) : undefined;
     // `aria-required` is only supported on roles such as `radiogroup`; on the host (no role) it would not be announced.
     const pillGroupRequired = this.type === 'single' ? (this.required ? 'true' : 'false') : undefined;
-    return (h(Host, { onFocusin: this.handleFocusin, onFocusout: this.handleFocusout, class: this.hostCssClasses(), exportparts: "label, content, inner" }, this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: "label", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, labelId: labelId, part: "label" })), h("div", { role: this.getGroupRole(), "aria-label": pillGroupLabel, "aria-labelledby": pillGroupLabelledBy, "aria-roledescription": pillGroupRoleDescription, "aria-required": pillGroupRequired, onKeyDown: this.handleKeyDown, ref: (el) => (this.pillsWrapperRef = el),
+    return (h(Host, { onFocusin: this.handleFocusin, onFocusout: this.handleFocusout, class: this.hostCssClasses(), exportparts: "label, content, inner" }, this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: "label", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, labelId: labelId, part: "label" })), h("div", { role: this.getGroupRole(), "aria-label": pillGroupLabel, "aria-labelledby": pillGroupLabelledBy, "aria-roledescription": pillGroupRoleDescription, "aria-required": pillGroupRequired, onKeyDown: this.handleKeyDown, ref: (el) => (this.pillsWrapperRef = el),
       // Focusable by script only: takes focus when no pill is left to take it after a keyboard removal.
       tabIndex: this.type === 'display' || this.type === 'draggable' ? -1 : undefined, class: "pills-wrapper", part: "content", ...(this.type === 'draggable'
         ? { onDragStart: this.handleDragStart, onDragOver: this.handleDragOver, onDragEnd: this.handleDragEnd }
         : {}) }, h("slot", { part: "inner", onSlotchange: this.handleSlotChange })), this.type === 'draggable' && (h("div", { class: "sr-only", "aria-live": "polite", "aria-atomic": "true" }, this.liveAnnouncement))));
   }
-  static get registryIs() { return "wpp-pill-group-v4-7-0"; }
+  static get registryIs() { return "wpp-pill-group-v4-8-0"; }
   get host() { return this; }
   static get watchers() { return {
     "value": ["onValueChange"]
   }; }
   static get style() { return wppPillGroupCss; }
-}, [1, "wpp-pill-group", "wpp-pill-group-v4-7-0", {
+}, [1, "wpp-pill-group", "wpp-pill-group-v4-8-0", {
     "name": [1],
     "size": [1],
     "value": [1032],
@@ -474,44 +474,44 @@ function defineCustomElement() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-pill-group-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-internal-label-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-label-v4-7-0", "wpp-tooltip-v4-7-0", "wpp-typography-v4-7-0"];
+  const components = ["wpp-pill-group-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-internal-label-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-label-v4-8-0", "wpp-tooltip-v4-8-0", "wpp-typography-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-pill-group-v4-7-0":
+    case "wpp-pill-group-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppPillGroup);
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-internal-label-v4-7-0":
+    case "wpp-internal-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-label-v4-7-0":
+    case "wpp-label-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }
       break;
-    case "wpp-typography-v4-7-0":
+    case "wpp-typography-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$1();
       }

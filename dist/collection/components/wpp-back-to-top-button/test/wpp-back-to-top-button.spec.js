@@ -235,28 +235,28 @@ describe('wpp-back-to-top-button', () => {
     it('should name the icon-only button from the default locale', async () => {
       const page = await newSpecPage({
         components: [WppBackToTopButton],
-        template: () => h("wpp-back-to-top-button-v4-7-0", null),
+        template: () => h("wpp-back-to-top-button-v4-8-0", null),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('Back to top');
     });
     it('should keep the default name when ariaProps carries other aria- props', async () => {
       const page = await newSpecPage({
         components: [WppBackToTopButton],
-        template: () => h("wpp-back-to-top-button-v4-7-0", { ariaProps: { controls: 'main-content' } }),
+        template: () => h("wpp-back-to-top-button-v4-8-0", { ariaProps: { controls: 'main-content' } }),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('Back to top');
     });
     it('should name the button from locales when ariaProps has no label', async () => {
       const page = await newSpecPage({
         components: [WppBackToTopButton],
-        template: () => h("wpp-back-to-top-button-v4-7-0", { locales: { label: 'Localised' } }),
+        template: () => h("wpp-back-to-top-button-v4-8-0", { locales: { label: 'Localised' } }),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('Localised');
     });
     it('should prefer ariaProps.label over locales', async () => {
       const page = await newSpecPage({
         components: [WppBackToTopButton],
-        template: () => (h("wpp-back-to-top-button-v4-7-0", { ariaProps: { label: 'From ariaProps' }, locales: { label: 'Localised' } })),
+        template: () => (h("wpp-back-to-top-button-v4-8-0", { ariaProps: { label: 'From ariaProps' }, locales: { label: 'Localised' } })),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('From ariaProps');
     });

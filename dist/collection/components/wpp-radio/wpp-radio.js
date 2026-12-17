@@ -118,14 +118,14 @@ export class WppRadio {
   }
   render() {
     if (this.decorative) {
-      return (h(Host, { class: this.hostCssClasses(), "aria-hidden": "true", role: "presentation", tabindex: "-1", exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-7-0", { class: this.labelCssClasses(), part: "label" }, h("div", { class: "circle", part: "circle" }))));
+      return (h(Host, { class: this.hostCssClasses(), "aria-hidden": "true", role: "presentation", tabindex: "-1", exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-8-0", { class: this.labelCssClasses(), part: "label" }, h("div", { class: "circle", part: "circle" }))));
     }
     // Each radio's input sits in its own shadow root, so a required radio in a group is a one-option required group
     // of its own: every unchecked one reports itself invalid even once a sibling is checked.
     const isRequired = this.required && !this.isGroupItem;
     // The label names the input through its id, so a radio without a name still needs one
     const inputId = this.name || 'wpp-radio';
-    return (h(Host, { class: this.hostCssClasses(), onKeyUp: this.onKeyUp, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown, exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-7-0", { class: this.labelCssClasses(), typography: "s-body", htmlFor: inputId, disabled: this.disabled, optional: !this.required && !this.isGroupItem, config: this.labelConfig, onClick: this.onClick, tooltipConfig: {
+    return (h(Host, { class: this.hostCssClasses(), onKeyUp: this.onKeyUp, onFocus: this.onFocus, onBlur: this.onBlur, onKeyDown: this.onKeyDown, exportparts: "label, content, inner", name: this.name }, h("wpp-label-v4-8-0", { class: this.labelCssClasses(), typography: "s-body", htmlFor: inputId, disabled: this.disabled, optional: !this.required && !this.isGroupItem, config: this.labelConfig, onClick: this.onClick, tooltipConfig: {
         ...{
           onCreate: (instance) => {
             this.tippyInstance = instance;
@@ -136,7 +136,7 @@ export class WppRadio {
       }, part: "label" }, h("input", { class: this.inputCssClasses(), type: "radio", name: this.name, id: inputId, value: this.value, disabled: this.disabled, checked: this.checked, required: isRequired, autoFocus: this.autoFocus, ref: inputRef => (this.inputRef = inputRef), "aria-label": this.ariaProps.label, "aria-required": isRequired.toString(), tabindex: this.disabled ? '-1' : this.index, part: "input" }), h("div", { class: "circle", part: "circle" }))));
   }
   static get is() { return "wpp-radio"; }
-  static get registryIs() { return "wpp-radio-v4-7-0"; }
+  static get registryIs() { return "wpp-radio-v4-8-0"; }
   static get encapsulation() { return "shadow"; }
   static get originalStyleUrls() {
     return {

@@ -73,9 +73,9 @@ const WppCheckboxGroup = class {
     // unnamed and the message unreferenced.
     const labelId = this.ariaProps.labelledby ?? 'label-id';
     const messageId = this.ariaProps.describedby ?? 'description-id';
-    return (h(Host, { class: this.hostCssClasses(), onFocus: this.onFocus, onBlur: this.onBlur, exportparts: "inner" }, h("div", { class: "group-container", role: "group", "aria-labelledby": this.labelConfig?.text ? labelId : undefined, "aria-label": this.ariaProps.label, "aria-describedby": this.message ? messageId : undefined }, this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: "label", tag: "legend", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, id: labelId })), h("div", { class: this.contentCssClasses(), style: this.gap ? { gap: `${this.gap}px` } : {} }, h("slot", { onSlotchange: this.getCheckboxElements, part: "inner" })), !!this.message && (h("wpp-inline-message-v4-7-0", { class: "inline-message", showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType, id: messageId })))));
+    return (h(Host, { class: this.hostCssClasses(), onFocus: this.onFocus, onBlur: this.onBlur, exportparts: "inner" }, h("div", { class: "group-container", role: "group", "aria-labelledby": this.labelConfig?.text ? labelId : undefined, "aria-label": this.ariaProps.label, "aria-describedby": this.message ? messageId : undefined }, this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: "label", tag: "legend", optional: !this.required, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, id: labelId })), h("div", { class: this.contentCssClasses(), style: this.gap ? { gap: `${this.gap}px` } : {} }, h("slot", { onSlotchange: this.getCheckboxElements, part: "inner" })), !!this.message && (h("wpp-inline-message-v4-8-0", { class: "inline-message", showTooltipFrom: this.maxMessageLength, message: this.message, type: this.messageType, id: messageId })))));
   }
-  static get registryIs() { return "wpp-checkbox-group-v4-7-0"; }
+  static get registryIs() { return "wpp-checkbox-group-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "value": ["updateValue"]

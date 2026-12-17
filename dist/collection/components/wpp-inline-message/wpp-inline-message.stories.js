@@ -31,7 +31,7 @@ export default {
   },
 };
 export const Warning = {
-  render: args => html ` <wpp-inline-message-v4-7-0
+  render: args => html ` <wpp-inline-message-v4-8-0
       .titleText="${args.titleText}"
       .actionBtnText="${args.actionBtnText}"
       .size="${args.size}"
@@ -54,7 +54,7 @@ Warning.parameters = {
   },
 };
 export const Error = {
-  render: args => html ` <wpp-inline-message-v4-7-0
+  render: args => html ` <wpp-inline-message-v4-8-0
       .titleText="${args.titleText}"
       .actionBtnText="${args.actionBtnText}"
       .size="${args.size}"
@@ -77,7 +77,7 @@ Error.parameters = {
   },
 };
 export const Informational = {
-  render: args => html ` <wpp-inline-message-v4-7-0
+  render: args => html ` <wpp-inline-message-v4-8-0
       .titleText="${args.titleText}"
       .actionBtnText="${args.actionBtnText}"
       .size="${args.size}"
@@ -100,7 +100,7 @@ Informational.parameters = {
   },
 };
 export const Success = {
-  render: args => html ` <wpp-inline-message-v4-7-0
+  render: args => html ` <wpp-inline-message-v4-8-0
       .titleText="${args.titleText}"
       .actionBtnText="${args.actionBtnText}"
       .size="${args.size}"
@@ -122,9 +122,32 @@ Success.parameters = {
     exclude: ['maxMessageLength'],
   },
 };
+export const WithMarkdown = {
+  render: args => html ` <wpp-inline-message-v4-8-0
+      .size="${args.size}"
+      .message="${args.message}"
+      .type="${args.type}"
+      .withMarkdown="${args.withMarkdown}"
+      .nativeLink="${args.nativeLink}"
+      .showTooltipFrom="${args.showTooltipFrom}"
+    />`,
+  args: {
+    size: 'm',
+    message: "You have **1 licence remaining.** You *can't* add more than the limit. [Manage licences](#licences)",
+    type: 'information',
+    withMarkdown: true,
+    nativeLink: true,
+    showTooltipFrom: 'auto',
+  },
+};
+WithMarkdown.parameters = {
+  controls: {
+    exclude: ['maxMessageLength'],
+  },
+};
 export const WithInput = (args) => html `
   <div style="max-width: 500px; width: 100%;">
-    <wpp-input-v4-7-0
+    <wpp-input-v4-8-0
       .size="${args.size}"
       .labelConfig="${args.labelConfig}"
       .message="${args.message}"

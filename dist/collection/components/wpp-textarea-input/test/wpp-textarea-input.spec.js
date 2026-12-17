@@ -23,7 +23,7 @@ describe('wpp-textarea-input', () => {
     };
     const page = await newSpecPage({
       components: [WppTextareaInput, WppInlineMessage, WppLabel, WppInternalLabel],
-      template: () => h("wpp-textarea-input-v4-7-0", { "message-type": "warning", message: "warning message", labelConfig: labelConfig }),
+      template: () => h("wpp-textarea-input-v4-8-0", { "message-type": "warning", message: "warning message", labelConfig: labelConfig }),
     });
     expect(page.root).toMatchSnapshot();
   });
@@ -58,7 +58,7 @@ describe('wpp-textarea-input', () => {
     it('should keep the message and counter in the description when ariaProps adds its own describedby', async () => {
       const page = await newSpecPage({
         components: [WppTextareaInput, WppInlineMessage],
-        template: () => (h("wpp-textarea-input-v4-7-0", { name: "bio", message: "Too long", messageType: "error", charactersLimit: 20, ariaProps: { describedby: 'extra-hint' } })),
+        template: () => (h("wpp-textarea-input-v4-8-0", { name: "bio", message: "Too long", messageType: "error", charactersLimit: 20, ariaProps: { describedby: 'extra-hint' } })),
       });
       const textarea = getTextarea(page);
       const ids = (textarea.getAttribute('aria-describedby') ?? '').split(' ');
@@ -69,7 +69,7 @@ describe('wpp-textarea-input', () => {
     it('should keep the visible label in the name when ariaProps adds its own labelledby', async () => {
       const page = await newSpecPage({
         components: [WppTextareaInput, WppLabel, WppInternalLabel],
-        template: () => (h("wpp-textarea-input-v4-7-0", { name: "bio", labelConfig: { text: 'Bio' }, ariaProps: { labelledby: 'section-title' } })),
+        template: () => (h("wpp-textarea-input-v4-8-0", { name: "bio", labelConfig: { text: 'Bio' }, ariaProps: { labelledby: 'section-title' } })),
       });
       const ids = (getTextarea(page).getAttribute('aria-labelledby') ?? '').split(' ');
       const label = page.root?.shadowRoot?.querySelector('wpp-label');
@@ -78,7 +78,7 @@ describe('wpp-textarea-input', () => {
     it('should still apply the other aria- props from ariaProps', async () => {
       const page = await newSpecPage({
         components: [WppTextareaInput],
-        template: () => h("wpp-textarea-input-v4-7-0", { name: "comment", ariaProps: { label: 'Comment' } }),
+        template: () => h("wpp-textarea-input-v4-8-0", { name: "comment", ariaProps: { label: 'Comment' } }),
       });
       expect(getTextarea(page).getAttribute('aria-label')).toBe('Comment');
     });

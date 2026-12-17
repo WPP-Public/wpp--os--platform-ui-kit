@@ -41,7 +41,7 @@ describe('wpp-counter', () => {
       };
       const page = await newSpecPage({
         components: [WppCounter, WppLabel, WppInternalLabel],
-        template: () => h("wpp-counter-v4-7-0", { labelConfig: labelConfig }),
+        template: () => h("wpp-counter-v4-8-0", { labelConfig: labelConfig }),
       });
       expect(page.root).toMatchSnapshot();
     });
@@ -219,7 +219,7 @@ describe('wpp-counter', () => {
       };
       const page = await newSpecPage({
         components: [WppCounter],
-        template: () => h("wpp-counter-v4-7-0", { value: 1000, format: format }),
+        template: () => h("wpp-counter-v4-8-0", { value: 1000, format: format }),
       });
       const input = page.root?.shadowRoot?.querySelector('input');
       expect(input?.value).toBe('1 000');
@@ -343,7 +343,7 @@ describe('wpp-counter', () => {
     it('should take the button and field names from locales', async () => {
       const page = await newSpecPage({
         components: [WppCounter],
-        template: () => (h("wpp-counter-v4-7-0", { name: "qty", locales: { decreaseValue: 'Moins', increaseValue: 'Plus', counterValue: 'Quantité' } })),
+        template: () => (h("wpp-counter-v4-8-0", { name: "qty", locales: { decreaseValue: 'Moins', increaseValue: 'Plus', counterValue: 'Quantité' } })),
       });
       expect(part(page, 'decrease-button').getAttribute('aria-label')).toBe('Moins');
       expect(part(page, 'increase-button').getAttribute('aria-label')).toBe('Plus');

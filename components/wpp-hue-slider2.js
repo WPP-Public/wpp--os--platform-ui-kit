@@ -82,10 +82,10 @@ const HueSlider = /*@__PURE__*/ proxyCustomElement(class HueSlider extends HTMLE
         left: getSliderMarkerLeft(this.hue / 360),
       } }))));
   }
-  static get registryIs() { return "wpp-hue-slider-v4-7-0"; }
+  static get registryIs() { return "wpp-hue-slider-v4-8-0"; }
   get host() { return this; }
   static get style() { return wppHueSliderCss; }
-}, [1, "wpp-hue-slider", "wpp-hue-slider-v4-7-0", {
+}, [1, "wpp-hue-slider", "wpp-hue-slider-v4-8-0", {
     "hue": [2],
     "label": [1]
   }]);
@@ -93,9 +93,9 @@ function defineCustomElement() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-hue-slider-v4-7-0"];
+  const components = ["wpp-hue-slider-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-hue-slider-v4-7-0":
+    case "wpp-hue-slider-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, HueSlider);
       }

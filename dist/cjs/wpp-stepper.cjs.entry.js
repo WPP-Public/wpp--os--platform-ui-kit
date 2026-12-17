@@ -3,8 +3,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7d205426.js');
-const utils = require('./utils-8b2c3bc1.js');
-const utils$1 = require('./utils-6bd71e6d.js');
+const utils = require('./utils-a3d5f316.js');
+const utils$1 = require('./utils-14522e73.js');
 require('./consts-d8f5ef98.js');
 
 const LOCALES_DEFAULTS = {
@@ -518,7 +518,7 @@ const WppStepper = class {
     const isHorizontalOrientation = this.orientation === 'horizontal';
     return (index.h(index.Host, { class: this.hostCssClasses(), role: "list", exportparts: "wrapper, inner, indicator" }, index.h("div", { class: this.stepperWrapperCssClasses(), part: "wrapper", role: "presentation" }, index.h("slot", { part: "inner" })), isHorizontalOrientation && this.stepAmount ? (index.h("div", { class: { 'step-indicator': true, hide: this.stepIndicator <= 0 }, part: "indicator" }, "+", this.stepIndicator || 1)) : null));
   }
-  static get registryIs() { return "wpp-stepper-v4-7-0"; }
+  static get registryIs() { return "wpp-stepper-v4-8-0"; }
   get host() { return index.getElement(this); }
   static get watchers() { return {
     "activeStep": ["watchActiveStep"],

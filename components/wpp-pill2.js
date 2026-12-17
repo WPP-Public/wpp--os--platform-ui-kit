@@ -213,7 +213,7 @@ const WppPill = /*@__PURE__*/ proxyCustomElement(class WppPill extends HTMLEleme
       const wasMaxLengthTruncated = !!this.maxLength && this.maxLength > 0 && displayed !== originalLabel;
       const shouldShowTooltip = this.showTooltipOnTruncate && (this.isOverflowTruncated || wasMaxLengthTruncated);
       const labelNode = (h("div", { class: "label", part: "label", ref: this.setLabelRef }, displayed));
-      return shouldShowTooltip ? (h("wpp-tooltip-v4-7-0", { text: originalLabel, disabled: this.disabled,
+      return shouldShowTooltip ? (h("wpp-tooltip-v4-8-0", { text: originalLabel, disabled: this.disabled,
         // The tooltip anchor is not focusable, so its `focus` trigger never fires and a truncated label stays
         // unreadable for keyboard users (SC 1.4.13). The host is what takes focus, so it drives the tooltip.
         config: { triggerTarget: this.host } }, labelNode)) : (labelNode);
@@ -392,12 +392,12 @@ const WppPill = /*@__PURE__*/ proxyCustomElement(class WppPill extends HTMLEleme
     return (h(Host, { class: this.hostCssClasses(), onClick: this.onClick, onFocus: this.onFocus, onBlur: this.onBlur, onMouseDown: this.onMouseDown, onKeyDown: this.handleKeyDown, onKeyUp: (event) => this.onKeyUp(event, 'wrapper'), ...this.getListenersForDraggable(),
       // The role of the pill is set by the wpp-pill-group through the ariaProps.role prop.
       // If the pill is not inside a wpp-pill-group, it will have role="presentation" by default.
-      role: this.getPillRole(), "aria-label": this.ariaProps.label, "aria-labelledby": this.ariaProps.labelledby, "aria-describedby": this.ariaProps.describedby, "aria-disabled": this.disabled ? 'true' : undefined, "aria-checked": this.getAriaChecked(), "aria-roledescription": this.getAriaRoleDescription(), draggable: this.type === 'draggable' ? `${!this.disabled}` : undefined, tabIndex: this.ariaProps.tabIndex !== undefined ? this.ariaProps.tabIndex : this.checkTabIndex(), exportparts: "input, pill-wrapper, drag-wrapper, drag-icon, label, inner, active-icon, remove-icon, icon-start, icon-start-wrapper" }, h("input", { class: "pill-input", type: "checkbox", name: this.name, disabled: this.disabled, "aria-label": this.ariaProps.label, "aria-hidden": "true", part: "input", tabIndex: -1 }), h("div", { class: this.cssClasses(), part: "pill-wrapper" }, this.type === 'draggable' ? (h("div", { class: this.slotCssClasses(), part: "drag-wrapper" }, h("wpp-icon-drag-v4-7-0", { ref: elRef => (this.iconDragRef = elRef), class: { [`${this.focusType['icon-draggable']}`]: true }, role: "button", "aria-label": this._locales.dragPillLabel, "aria-disabled": this.disabled ? 'true' : undefined, part: "drag-icon", tabIndex: this.disabled ? -1 : 0, onKeyUp: (event) => this.onKeyUp(event, 'icon-draggable') }))) : (h(WrappedSlot, { name: "icon-start", wrapperClass: this.slotCssClasses(), onSlotchange: this.updateSlotData })), this.renderLabel(), this.checked && this.type === 'multiple' && h("wpp-icon-tick-v4-7-0", { class: "active-icon", part: "active-icon" }), this.removable && (this.type === 'display' || this.type === 'draggable') && (h("wpp-icon-cross-v4-7-0", { ref: elRef => (this.iconCrossRef = elRef), class: { [`${this.focusType['icon-close']}`]: true }, part: "remove-icon", role: "button", onClick: this.onClose, "aria-label": this._locales.removePillLabel.replace('{label}', this.label ?? '').trim(), "aria-disabled": this.disabled ? 'true' : undefined, tabIndex: this.disabled ? -1 : 0, onKeyDown: this.onCloseKeyDown, onKeyUp: (event) => this.onKeyUp(event, 'icon-close') })))));
+      role: this.getPillRole(), "aria-label": this.ariaProps.label, "aria-labelledby": this.ariaProps.labelledby, "aria-describedby": this.ariaProps.describedby, "aria-disabled": this.disabled ? 'true' : undefined, "aria-checked": this.getAriaChecked(), "aria-roledescription": this.getAriaRoleDescription(), draggable: this.type === 'draggable' ? `${!this.disabled}` : undefined, tabIndex: this.ariaProps.tabIndex !== undefined ? this.ariaProps.tabIndex : this.checkTabIndex(), exportparts: "input, pill-wrapper, drag-wrapper, drag-icon, label, inner, active-icon, remove-icon, icon-start, icon-start-wrapper" }, h("input", { class: "pill-input", type: "checkbox", name: this.name, disabled: this.disabled, "aria-label": this.ariaProps.label, "aria-hidden": "true", part: "input", tabIndex: -1 }), h("div", { class: this.cssClasses(), part: "pill-wrapper" }, this.type === 'draggable' ? (h("div", { class: this.slotCssClasses(), part: "drag-wrapper" }, h("wpp-icon-drag-v4-8-0", { ref: elRef => (this.iconDragRef = elRef), class: { [`${this.focusType['icon-draggable']}`]: true }, role: "button", "aria-label": this._locales.dragPillLabel, "aria-disabled": this.disabled ? 'true' : undefined, part: "drag-icon", tabIndex: this.disabled ? -1 : 0, onKeyUp: (event) => this.onKeyUp(event, 'icon-draggable') }))) : (h(WrappedSlot, { name: "icon-start", wrapperClass: this.slotCssClasses(), onSlotchange: this.updateSlotData })), this.renderLabel(), this.checked && this.type === 'multiple' && h("wpp-icon-tick-v4-8-0", { class: "active-icon", part: "active-icon" }), this.removable && (this.type === 'display' || this.type === 'draggable') && (h("wpp-icon-cross-v4-8-0", { ref: elRef => (this.iconCrossRef = elRef), class: { [`${this.focusType['icon-close']}`]: true }, part: "remove-icon", role: "button", onClick: this.onClose, "aria-label": this._locales.removePillLabel.replace('{label}', this.label ?? '').trim(), "aria-disabled": this.disabled ? 'true' : undefined, tabIndex: this.disabled ? -1 : 0, onKeyDown: this.onCloseKeyDown, onKeyUp: (event) => this.onKeyUp(event, 'icon-close') })))));
   }
-  static get registryIs() { return "wpp-pill-v4-7-0"; }
+  static get registryIs() { return "wpp-pill-v4-8-0"; }
   get host() { return this; }
   static get style() { return wppPillCss; }
-}, [1, "wpp-pill", "wpp-pill-v4-7-0", {
+}, [1, "wpp-pill", "wpp-pill-v4-8-0", {
     "value": [520],
     "size": [1],
     "type": [1025],
@@ -423,44 +423,44 @@ function defineCustomElement() {
   if (typeof customElements === "undefined") {
     return;
   }
-  const components = ["wpp-pill-v4-7-0", "wpp-icon-cross-v4-7-0", "wpp-icon-drag-v4-7-0", "wpp-icon-error-v4-7-0", "wpp-icon-tick-v4-7-0", "wpp-icon-warning-v4-7-0", "wpp-internal-tooltip-v4-7-0", "wpp-tooltip-v4-7-0"];
+  const components = ["wpp-pill-v4-8-0", "wpp-icon-cross-v4-8-0", "wpp-icon-drag-v4-8-0", "wpp-icon-error-v4-8-0", "wpp-icon-tick-v4-8-0", "wpp-icon-warning-v4-8-0", "wpp-internal-tooltip-v4-8-0", "wpp-tooltip-v4-8-0"];
   components.forEach(tagName => { switch (tagName) {
-    case "wpp-pill-v4-7-0":
+    case "wpp-pill-v4-8-0":
       if (!customElements.get(tagName)) {
         customElements.define(tagName, WppPill);
       }
       break;
-    case "wpp-icon-cross-v4-7-0":
+    case "wpp-icon-cross-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$7();
       }
       break;
-    case "wpp-icon-drag-v4-7-0":
+    case "wpp-icon-drag-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$6();
       }
       break;
-    case "wpp-icon-error-v4-7-0":
+    case "wpp-icon-error-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$5();
       }
       break;
-    case "wpp-icon-tick-v4-7-0":
+    case "wpp-icon-tick-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$4();
       }
       break;
-    case "wpp-icon-warning-v4-7-0":
+    case "wpp-icon-warning-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$3();
       }
       break;
-    case "wpp-internal-tooltip-v4-7-0":
+    case "wpp-internal-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$2();
       }
       break;
-    case "wpp-tooltip-v4-7-0":
+    case "wpp-tooltip-v4-8-0":
       if (!customElements.get(tagName)) {
         defineCustomElement$1();
       }

@@ -168,28 +168,28 @@ describe('wpp-more-button', () => {
     it('should name the icon-only button from the default locale', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", null),
+        template: () => h("wpp-more-button-v4-8-0", null),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('More options');
     });
     it('should keep the default name when ariaProps carries other aria- props', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", { ariaProps: { controls: 'actions-menu' } }),
+        template: () => h("wpp-more-button-v4-8-0", { ariaProps: { controls: 'actions-menu' } }),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('More options');
     });
     it('should name the button from locales when ariaProps has no label', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", { locales: { label: 'Localised' } }),
+        template: () => h("wpp-more-button-v4-8-0", { locales: { label: 'Localised' } }),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('Localised');
     });
     it('should prefer ariaProps.label over locales', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => (h("wpp-more-button-v4-7-0", { ariaProps: { label: 'From ariaProps' }, locales: { label: 'Localised' } })),
+        template: () => (h("wpp-more-button-v4-8-0", { ariaProps: { label: 'From ariaProps' }, locales: { label: 'Localised' } })),
       });
       expect(getButton(page).getAttribute('aria-label')).toBe('From ariaProps');
     });
@@ -256,7 +256,7 @@ describe('wpp-more-button', () => {
     it('Testing default button with name', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", { name: "More items button", ariaProps: undefined }),
+        template: () => h("wpp-more-button-v4-8-0", { name: "More items button", ariaProps: undefined }),
       });
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
@@ -280,7 +280,7 @@ describe('wpp-more-button', () => {
     it('Testing button with aria-label', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", { ariaProps: { label: 'More items menu' } }),
+        template: () => h("wpp-more-button-v4-8-0", { ariaProps: { label: 'More items menu' } }),
       });
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
@@ -288,7 +288,7 @@ describe('wpp-more-button', () => {
     it('Testing button with aria-desribedby', async () => {
       const page = await newSpecPage({
         components: [WppMoreButton],
-        template: () => h("wpp-more-button-v4-7-0", { ariaProps: { describedby: 'More items menu' } }),
+        template: () => h("wpp-more-button-v4-8-0", { ariaProps: { describedby: 'More items menu' } }),
       });
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();

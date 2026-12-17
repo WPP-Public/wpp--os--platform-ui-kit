@@ -19,7 +19,7 @@ describe('wpp-tree: action mode on end content', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree, WppTreeItem],
-      template: () => h("wpp-tree-v4-7-0", { data: data }),
+      template: () => h("wpp-tree-v4-8-0", { data: data }),
     });
     await page.waitForChanges();
     const item = page.root?.shadowRoot?.querySelector('[data-item-id="a"]');

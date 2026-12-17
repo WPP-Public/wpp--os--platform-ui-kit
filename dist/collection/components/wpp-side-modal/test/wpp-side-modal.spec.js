@@ -44,7 +44,7 @@ describe('wpp-side-modal accessible name', () => {
   it('honours a consumer supplied ariaProps.labelledby instead of deriving a name', async () => {
     const page = await newSpecPage({
       components: [WppSideModal],
-      template: () => (h("wpp-side-modal-v4-7-0", { open: true, ariaProps: { role: 'dialog', labelledby: 'their-title' } }, h("div", { slot: "header" }, "Reports"))),
+      template: () => (h("wpp-side-modal-v4-8-0", { open: true, ariaProps: { role: 'dialog', labelledby: 'their-title' } }, h("div", { slot: "header" }, "Reports"))),
     });
     expect(page.root).toEqualAttribute('aria-labelledby', 'their-title');
     expect(page.root?.hasAttribute('aria-label')).toBe(false);
@@ -58,7 +58,7 @@ describe('wpp-side-modal headerActionsConfig accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppSideModal],
-      template: () => (h("wpp-side-modal-v4-7-0", { open: true, headerActionsConfig: config }, h("div", { slot: "header" }, "Title"))),
+      template: () => (h("wpp-side-modal-v4-8-0", { open: true, headerActionsConfig: config }, h("div", { slot: "header" }, "Title"))),
     });
     const buttons = Array.from(page.root?.shadowRoot?.querySelectorAll('.header-action-buttons-container wpp-action-button') ?? []);
     expect(buttons).toHaveLength(2);
@@ -77,7 +77,7 @@ describe('wpp-side-modal osBarCompatible', () => {
     const spy = jest.spyOn(utils, 'getOsBarOffsetHeight').mockReturnValue(72);
     const page = await newSpecPage({
       components: [WppSideModal],
-      template: () => h("wpp-side-modal-v4-7-0", { osBarCompatible: true }),
+      template: () => h("wpp-side-modal-v4-8-0", { osBarCompatible: true }),
     });
     expect(page.root?.style.getPropertyValue('--wpp-side-modal-top-offset')).toBe('72px');
     spy.mockRestore();
@@ -85,7 +85,7 @@ describe('wpp-side-modal osBarCompatible', () => {
   it('applies wpp-os-bar-compatible CSS class when osBarCompatible is true', async () => {
     const page = await newSpecPage({
       components: [WppSideModal],
-      template: () => h("wpp-side-modal-v4-7-0", { osBarCompatible: true }),
+      template: () => h("wpp-side-modal-v4-8-0", { osBarCompatible: true }),
     });
     expect(page.root).toHaveClass('wpp-os-bar-compatible');
   });
@@ -93,7 +93,7 @@ describe('wpp-side-modal osBarCompatible', () => {
     const spy = jest.spyOn(utils, 'getOsBarOffsetHeight').mockReturnValue(64);
     const page = await newSpecPage({
       components: [WppSideModal],
-      template: () => h("wpp-side-modal-v4-7-0", { osBarCompatible: true }),
+      template: () => h("wpp-side-modal-v4-8-0", { osBarCompatible: true }),
     });
     expect(page.root?.style.getPropertyValue('--wpp-side-modal-top-offset')).toBe('64px');
     spy.mockRestore();

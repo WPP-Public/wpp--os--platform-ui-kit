@@ -135,28 +135,28 @@ describe('wpp-tree', () => {
   beforeEach(async () => {
     page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: mockTree }),
+      template: () => h("wpp-tree-v4-8-0", { data: mockTree }),
     });
     instance = page.rootInstance;
   });
   it('should render tree component', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeData }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeData }),
     });
     expect(page.root).toMatchSnapshot();
   });
   it('should render multiple tree component', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeData, multiple: true }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeData, multiple: true }),
     });
     expect(page.root).toMatchSnapshot();
   });
   it('should render tree component with filtered data', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeData, search: "cars" }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeData, search: "cars" }),
     });
     expect(page.root).toMatchSnapshot();
   });
@@ -165,7 +165,7 @@ describe('wpp-tree', () => {
     const loadChildren = jest.fn().mockReturnValue(d.promise);
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
           skeleton: { height: 22, count: 1 },
         } })),
@@ -210,7 +210,7 @@ describe('wpp-tree', () => {
     const loadChildren = jest.fn();
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: data, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: data, lazyConfig: {
           loadChildren,
           skeleton: { height: 22 },
         } })),
@@ -226,7 +226,7 @@ describe('wpp-tree', () => {
     const loadChildren = jest.fn().mockResolvedValue({ items: [] });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
         } })),
     });
@@ -248,7 +248,7 @@ describe('wpp-tree', () => {
     });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
           skeleton: { height: 32, count: 1 },
         } })),
@@ -272,7 +272,7 @@ describe('wpp-tree', () => {
     const changeSpy = jest.fn();
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
         } })),
     });
@@ -307,7 +307,7 @@ describe('wpp-tree', () => {
     }));
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
         } })),
     });
@@ -326,7 +326,7 @@ describe('wpp-tree', () => {
     const loadChildren = jest.fn().mockRejectedValue(new Error('Network error'));
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
         } })),
     });
@@ -368,7 +368,7 @@ describe('wpp-tree', () => {
     });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: baseData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: baseData, lazyConfig: {
           loadChildren,
         } })),
     });
@@ -419,7 +419,7 @@ describe('wpp-tree', () => {
   it('handles multiple-mode selection actions without warnings', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { multiple: true, defaultSelectedIds: [], data: [
+      template: () => (h("wpp-tree-v4-8-0", { multiple: true, defaultSelectedIds: [], data: [
           {
             id: '1',
             title: 'Parent',
@@ -467,7 +467,7 @@ describe('wpp-tree', () => {
   it('handles defaultSelectedIds and disableOpenCloseAnimation', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           { id: '1', title: 'One' },
           { id: '2', title: 'Two' },
         ], defaultSelectedIds: ['1'], disableOpenCloseAnimation: true })),
@@ -488,7 +488,7 @@ describe('wpp-tree', () => {
     });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: [{ id: '1', title: 'Test' }] }),
+      template: () => h("wpp-tree-v4-8-0", { data: [{ id: '1', title: 'Test' }] }),
     });
     const tree = page.root;
     // attach to real DOM so parentElement exists
@@ -508,7 +508,7 @@ describe('wpp-tree', () => {
   it('uses custom isMatchingSearch', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [{ id: '1', title: 'hello' }], searchConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: [{ id: '1', title: 'hello' }], searchConfig: {
           isMatchingSearch: (item, search) => item.title === search,
         } })),
     });
@@ -519,7 +519,7 @@ describe('wpp-tree', () => {
   it('handles multiple selection update', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'Parent',
@@ -538,7 +538,7 @@ describe('wpp-tree', () => {
   it('updates tree with search', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'Parent',
@@ -553,7 +553,7 @@ describe('wpp-tree', () => {
   it('handles open change without lazy loading', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: [{ id: '1', title: 'Node', open: false }] }),
+      template: () => h("wpp-tree-v4-8-0", { data: [{ id: '1', title: 'Node', open: false }] }),
     });
     const tree = page.root;
     const instance = page.rootInstance;
@@ -567,7 +567,7 @@ describe('wpp-tree', () => {
   it('resets tree when search is empty', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'Item',
@@ -584,7 +584,7 @@ describe('wpp-tree', () => {
   it('uses custom isMatchingSearch', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [{ id: '1', title: 'hello' }], searchConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: [{ id: '1', title: 'hello' }], searchConfig: {
           isMatchingSearch: (item, search) => item.title === search,
         } })),
     });
@@ -595,7 +595,7 @@ describe('wpp-tree', () => {
   it('throws error when multiple defaultSelectedIds provided in single mode', async () => {
     await expect(newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           { id: '1', title: 'One' },
           { id: '2', title: 'Two' },
         ], defaultSelectedIds: ['1', '2'] })),
@@ -604,7 +604,7 @@ describe('wpp-tree', () => {
   it('sets isSearchResultFound when a match is found', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'MatchMe',
@@ -623,7 +623,7 @@ describe('wpp-tree', () => {
   it('covers nested match logic inside updateTreeWithSearch', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'Parent Match',
@@ -649,7 +649,7 @@ describe('wpp-tree', () => {
   it('renders icons, skeleton and empty state correctly', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { loading: true, data: [
+      template: () => (h("wpp-tree-v4-8-0", { loading: true, data: [
           {
             id: '1',
             title: 'Node',
@@ -665,7 +665,7 @@ describe('wpp-tree', () => {
   it('clears children selection when item is unselected', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { multiple: true, data: [
+      template: () => (h("wpp-tree-v4-8-0", { multiple: true, data: [
           {
             id: '1',
             title: 'Parent',
@@ -686,7 +686,7 @@ describe('wpp-tree', () => {
   it('renders parent item with start/end icons and child content', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: [
+      template: () => (h("wpp-tree-v4-8-0", { data: [
           {
             id: '1',
             title: 'Parent',
@@ -734,7 +734,7 @@ describe('wpp-tree', () => {
     });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: dataWithOpenNodes, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: dataWithOpenNodes, lazyConfig: {
           loadChildren,
           skeleton: { height: 22 },
         } })),
@@ -782,7 +782,7 @@ describe('wpp-tree expandAll/collapseAll', () => {
   it('expandAll opens all non-disabled nodes', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: staticData }),
+      template: () => h("wpp-tree-v4-8-0", { data: staticData }),
     });
     const changeSpy = jest.fn();
     page.root.addEventListener('wppChange', changeSpy);
@@ -811,7 +811,7 @@ describe('wpp-tree expandAll/collapseAll', () => {
     }));
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: openData }),
+      template: () => h("wpp-tree-v4-8-0", { data: openData }),
     });
     const changeSpy = jest.fn();
     page.root.addEventListener('wppChange', changeSpy);
@@ -847,7 +847,7 @@ describe('wpp-tree expandAll/collapseAll', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithDisabled }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithDisabled }),
     });
     await page.rootInstance.expandAll();
     await page.waitForChanges();
@@ -877,7 +877,7 @@ describe('wpp-tree expandAll/collapseAll', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithDisabledOpen }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithDisabledOpen }),
     });
     await page.rootInstance.collapseAll();
     await page.waitForChanges();
@@ -909,7 +909,7 @@ describe('wpp-tree expandAll/collapseAll', () => {
     });
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => (h("wpp-tree-v4-7-0", { data: lazyData, lazyConfig: {
+      template: () => (h("wpp-tree-v4-8-0", { data: lazyData, lazyConfig: {
           loadChildren,
           skeleton: { height: 22 },
         } })),
@@ -959,7 +959,7 @@ describe('wpp-tree open on load', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithOpenNodes }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithOpenNodes }),
     });
     await page.waitForChanges();
     const instance = page.rootInstance;
@@ -1009,7 +1009,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: nested, withVirtualisation: true, label: "Virtualised" }),
+      template: () => h("wpp-tree-v4-8-0", { data: nested, withVirtualisation: true, label: "Virtualised" }),
     });
     await page.waitForChanges();
     const items = Array.from(page.root?.shadowRoot?.querySelectorAll('wpp-tree-item') ?? []);
@@ -1034,7 +1034,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: withDisabledActions }),
+      template: () => h("wpp-tree-v4-8-0", { data: withDisabledActions }),
     });
     await page.waitForChanges();
     const triggerFor = (id) => page.root?.shadowRoot?.querySelector(`[data-item-id="${id}"] wpp-icon-more`);
@@ -1056,7 +1056,7 @@ describe('wpp-tree accessibility', () => {
     const render = async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { data: withActions }),
+        template: () => h("wpp-tree-v4-8-0", { data: withActions }),
       });
       await page.waitForChanges();
       return { page, item: page.root?.shadowRoot?.querySelector('[data-item-id="t1"]') };
@@ -1089,17 +1089,17 @@ describe('wpp-tree accessibility', () => {
   it('names the tree from locales when the consumer passes no label', async () => {
     const plain = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData }),
     });
     expect(plain.root?.shadowRoot?.querySelector('[role="tree"]')?.getAttribute('aria-label')).toBe('Tree');
     const custom = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData, locales: { treeLabel: 'arbre' } }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData, locales: { treeLabel: 'arbre' } }),
     });
     expect(custom.root?.shadowRoot?.querySelector('[role="tree"]')?.getAttribute('aria-label')).toBe('arbre');
     const explicit = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData, label: "Mine" }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData, label: "Mine" }),
     });
     // An explicit label still wins over the fallback.
     expect(explicit.root?.shadowRoot?.querySelector('[role="tree"]')?.getAttribute('aria-label')).toBe('Mine');
@@ -1111,7 +1111,7 @@ describe('wpp-tree accessibility', () => {
     // the two would match nothing and prove nothing.
     const page = await newSpecPage({
       components: [WppTree, WppTreeItem],
-      template: () => h("wpp-tree-v4-7-0", { data: withActions, locales: { itemActionsLabel: 'Actions pour {title}' } }),
+      template: () => h("wpp-tree-v4-8-0", { data: withActions, locales: { itemActionsLabel: 'Actions pour {title}' } }),
     });
     await page.waitForChanges();
     const item = page.root?.shadowRoot?.querySelector('wpp-tree-item');
@@ -1128,7 +1128,7 @@ describe('wpp-tree accessibility', () => {
   it('renders tree with role="tree" on container', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData, label: "Test tree" }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData, label: "Test tree" }),
     });
     const container = page.root.shadowRoot.querySelector('.container');
     expect(container?.getAttribute('role')).toBe('tree');
@@ -1137,7 +1137,7 @@ describe('wpp-tree accessibility', () => {
   it('renders tree with aria-multiselectable for multiple mode', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData, multiple: true, label: "Multi-select tree" }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData, multiple: true, label: "Multi-select tree" }),
     });
     const container = page.root.shadowRoot.querySelector('.container');
     expect(container?.getAttribute('aria-multiselectable')).toBe('true');
@@ -1145,7 +1145,7 @@ describe('wpp-tree accessibility', () => {
   it('renders tree container with tabindex for keyboard focus', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData }),
     });
     const container = page.root.shadowRoot.querySelector('.container');
     expect(container?.getAttribute('tabindex')).toBe('0');
@@ -1153,7 +1153,7 @@ describe('wpp-tree accessibility', () => {
   it('renders loading state with appropriate aria attributes', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData, loading: true }),
+      template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData, loading: true }),
     });
     const skeleton = page.root.shadowRoot.querySelector('.skeleton-wrapper');
     expect(skeleton?.getAttribute('role')).toBe('status');
@@ -1163,7 +1163,7 @@ describe('wpp-tree accessibility', () => {
     it('shows the no-result message outside the tree, which may only own tree items', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData }),
+        template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData }),
       });
       page.root.search = 'nothing matches this';
       await page.waitForChanges();
@@ -1176,7 +1176,7 @@ describe('wpp-tree accessibility', () => {
     it('announces the message by updating a status region that was already rendered', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { data: accessibilityTestData }),
+        template: () => h("wpp-tree-v4-8-0", { data: accessibilityTestData }),
       });
       const shadow = page.root.shadowRoot;
       const regionWithResults = shadow.querySelector('.empty-tree-text');
@@ -1191,7 +1191,7 @@ describe('wpp-tree accessibility', () => {
     it('uses the nothingFound locale for the message', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => (h("wpp-tree-v4-7-0", { data: accessibilityTestData, locales: { nothingFound: 'Nichts gefunden' } })),
+        template: () => (h("wpp-tree-v4-8-0", { data: accessibilityTestData, locales: { nothingFound: 'Nichts gefunden' } })),
       });
       page.root.search = 'nothing matches this';
       await page.waitForChanges();
@@ -1206,7 +1206,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const treeItems = page.root.shadowRoot.querySelectorAll('wpp-tree-item');
     expect(treeItems.length).toBe(3);
@@ -1222,7 +1222,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1237,7 +1237,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '2';
@@ -1253,7 +1253,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '3';
@@ -1269,7 +1269,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1288,7 +1288,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeWithParent }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeWithParent }),
     });
     const instance = page.rootInstance;
     const changeSpy = jest.fn();
@@ -1311,7 +1311,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeWithParent }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeWithParent }),
     });
     const instance = page.rootInstance;
     const changeSpy = jest.fn();
@@ -1334,7 +1334,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeWithParent }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeWithParent }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = 'c1';
@@ -1346,7 +1346,7 @@ describe('wpp-tree accessibility', () => {
     const simpleData = [{ title: 'Item 1', id: '1', selected: false }];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     const changeSpy = jest.fn();
@@ -1361,7 +1361,7 @@ describe('wpp-tree accessibility', () => {
     const simpleData = [{ title: 'Item 1', id: '1', selected: false }];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData, multiple: true }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData, multiple: true }),
     });
     const instance = page.rootInstance;
     const changeSpy = jest.fn();
@@ -1380,7 +1380,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1397,7 +1397,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithHidden }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithHidden }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1413,7 +1413,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData, loading: true }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData, loading: true }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1426,7 +1426,7 @@ describe('wpp-tree accessibility', () => {
     const dataWithDisabled = [{ title: 'Disabled Item', id: '1', disabled: true }];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithDisabled }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithDisabled }),
     });
     const instance = page.rootInstance;
     const changeSpy = jest.fn();
@@ -1445,7 +1445,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     // Trigger focus initialization
@@ -1462,7 +1462,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithSelected }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithSelected }),
     });
     const instance = page.rootInstance;
     // Trigger focus initialization
@@ -1487,7 +1487,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: nestedData }),
+      template: () => h("wpp-tree-v4-8-0", { data: nestedData }),
     });
     const instance = page.rootInstance;
     const parent = findParentOfItem(instance.currentTreeData, 'g1');
@@ -1507,7 +1507,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: dataWithSiblings }),
+      template: () => h("wpp-tree-v4-8-0", { data: dataWithSiblings }),
     });
     const instance = page.rootInstance;
     const siblings = getSiblings(instance.currentTreeData, 's2');
@@ -1525,7 +1525,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: treeWithChildren }),
+      template: () => h("wpp-tree-v4-8-0", { data: treeWithChildren }),
     });
     const groupContainer = page.root.shadowRoot.querySelector('[role="group"]');
     expect(groupContainer).toBeTruthy();
@@ -1540,7 +1540,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     expect(instance.isFocusOnAction).toBe(false);
@@ -1552,7 +1552,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     const actions = instance.getActionElementsInItem('1');
@@ -1566,7 +1566,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.enterActionMode('1');
@@ -1579,7 +1579,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     const container = page.root.shadowRoot.querySelector('.container');
@@ -1597,7 +1597,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     const externalEl = document.createElement('div');
@@ -1610,7 +1610,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.isFocusOnAction = true;
@@ -1626,7 +1626,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1643,7 +1643,7 @@ describe('wpp-tree accessibility', () => {
     ];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     instance.focusedItemId = '1';
@@ -1658,7 +1658,7 @@ describe('wpp-tree accessibility', () => {
     const simpleData = [{ title: 'Item 1', id: '1' }];
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { data: simpleData }),
+      template: () => h("wpp-tree-v4-8-0", { data: simpleData }),
     });
     const instance = page.rootInstance;
     const result = instance.getFocusableElements([]);
@@ -1672,7 +1672,7 @@ describe('Testing withVirtualisation', () => {
   it('Testing that `visibleItemsList` and `totalHeight` are set correctly when component loads', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeData }),
+      template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeData }),
     });
     expect(page.rootInstance.visibleItemsList.length).toBe(6);
     expect(page.rootInstance.totalHeight).toBe(6 * TREE_ITEM_HEIGHT + TREE_PADDING_TOP);
@@ -1680,7 +1680,7 @@ describe('Testing withVirtualisation', () => {
   it('Testing that `visibleItemsList` and `totalHeight` are set correctly when `updateData` is called (data changes dynamically)', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeData }),
+      template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeData }),
     });
     expect(page.rootInstance.visibleItemsList.length).toBe(6);
     expect(page.rootInstance.totalHeight).toBe(6 * TREE_ITEM_HEIGHT + TREE_PADDING_TOP);
@@ -1712,7 +1712,7 @@ describe('Testing withVirtualisation', () => {
     it('keeps the scroll position when `data` is replaced by a list of the same length (expand/collapse round-trip)', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
       });
       await scrollTo(page, 2000);
       expect(renderedIds(page)[0]).toBe('a-61');
@@ -1726,7 +1726,7 @@ describe('Testing withVirtualisation', () => {
     it('clamps the offset so the window still renders items when the new `data` is shorter', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
       });
       await scrollTo(page, 2000);
       treeOf(page).data = flatData('b', 5);
@@ -1739,7 +1739,7 @@ describe('Testing withVirtualisation', () => {
     it('drops `aria-activedescendant` when the replacement `data` no longer has the focused item', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
       });
       await expandItem(page, 'a-0', 'a 0');
       expect(containerOf(page).getAttribute('aria-activedescendant')).toBe('tree-item-a-0');
@@ -1752,7 +1752,7 @@ describe('Testing withVirtualisation', () => {
     it('keeps the focused item rendered, and referenced, when it scrolls out of the window', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
       });
       await expandItem(page, 'a-0', 'a 0');
       expect(containerOf(page).getAttribute('aria-activedescendant')).toBe('tree-item-a-0');
@@ -1771,7 +1771,7 @@ describe('Testing withVirtualisation', () => {
     it('keeps `aria-activedescendant` when the focused item survives the `data` change', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
       });
       await expandItem(page, 'a-0', 'a 0');
       treeOf(page).data = flatData('a', 50);
@@ -1782,7 +1782,7 @@ describe('Testing withVirtualisation', () => {
       it('resets the shadow scroll container and re-renders the window from the first item', async () => {
         const page = await newSpecPage({
           components: [WppTree],
-          template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: flatData('a', 100) }),
+          template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: flatData('a', 100) }),
         });
         await scrollTo(page, 2000);
         expect(renderedIds(page)[0]).toBe('a-61');
@@ -1794,7 +1794,7 @@ describe('Testing withVirtualisation', () => {
       it('resets the host scroll offset when virtualisation is disabled', async () => {
         const page = await newSpecPage({
           components: [WppTree],
-          template: () => h("wpp-tree-v4-7-0", { data: flatData('a', 100) }),
+          template: () => h("wpp-tree-v4-8-0", { data: flatData('a', 100) }),
         });
         // Without virtualisation the host is the element that scrolls.
         page.root.scrollTop = 2000;
@@ -1810,7 +1810,7 @@ describe('Testing withVirtualisation', () => {
     it('handles keyboard navigation - Home moves focus to first item and updates scrollContainer.scrollTop value to 0', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       page.rootInstance.focusedItemId = '0-2';
       const event = new KeyboardEvent('keydown', { key: 'Home' });
@@ -1822,7 +1822,7 @@ describe('Testing withVirtualisation', () => {
     it('handles keyboard navigation - Arrow left moves to parent from child and updates scrollContainer.scrollTop', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       page.rootInstance.focusedItemId = '0-0-2';
       const event = new KeyboardEvent('keydown', { key: 'ArrowLeft' });
@@ -1835,7 +1835,7 @@ describe('Testing withVirtualisation', () => {
     it('handles keyboard navigation - End moves to last non-disabled element in the list and updates scrollContainer.scrollTop', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       page.rootInstance.focusedItemId = '0';
       const event = new KeyboardEvent('keydown', { key: 'End' });
@@ -1857,7 +1857,7 @@ describe('Testing withVirtualisation', () => {
     it('Testing that it start from index 0 when scrollTop is 0 and renders first 17 items with overscan = 1 (default)', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       const flatNodes = generateMockNodes(100);
       page.rootInstance.scrollTop = 0;
@@ -1869,7 +1869,7 @@ describe('Testing withVirtualisation', () => {
     it('Testing that it computes bufferStart correctly when scrollTop = 200', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       const flatNodes = generateMockNodes(100);
       page.rootInstance.scrollTop = 200;
@@ -1883,7 +1883,7 @@ describe('Testing withVirtualisation', () => {
   it('Testing handleScroll sets correct value', async () => {
     const page = await newSpecPage({
       components: [WppTree],
-      template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+      template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
     });
     const event = new Event('scroll');
     Object.defineProperty(event, 'target', {
@@ -1897,7 +1897,7 @@ describe('Testing withVirtualisation', () => {
     it('Testing that renderTree is called with virtualisedNodes when withVirtualisation is enabled', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { withVirtualisation: true, data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { withVirtualisation: true, data: treeDataSample }),
       });
       const flatNodes = getAllVisibleItems(treeDataSample);
       page.rootInstance.renderTree = jest.fn();
@@ -1910,7 +1910,7 @@ describe('Testing withVirtualisation', () => {
     it('Testing that renderTree is called with currentTreeData when withVirtualisation is disabled', async () => {
       const page = await newSpecPage({
         components: [WppTree],
-        template: () => h("wpp-tree-v4-7-0", { data: treeDataSample }),
+        template: () => h("wpp-tree-v4-8-0", { data: treeDataSample }),
       });
       page.rootInstance.renderTree = jest.fn();
       page.rootInstance.handleTreeRender(true);

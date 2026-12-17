@@ -5,7 +5,7 @@ describe('wpp-internal-label', () => {
   const renderLabel = async (typography) => {
     const page = await newSpecPage({
       components: [WppInternalLabel],
-      template: () => h("wpp-internal-label-v4-7-0", { labelText: "Label", typography: typography }),
+      template: () => h("wpp-internal-label-v4-8-0", { labelText: "Label", typography: typography }),
     });
     return page.root;
   };

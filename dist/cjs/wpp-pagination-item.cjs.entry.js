@@ -53,9 +53,9 @@ const WppPaginationItem = class {
     this.themeSubscription.stop();
   }
   render() {
-    return (index.h(index.Host, { class: this.hostCssClasses(), role: "button", "aria-label": this.pageLabel(this.number), "aria-current": this.selected ? 'page' : undefined, onClick: this.handleClick, onBlur: this.onBlur, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp, tabIndex: 0, exportparts: "number" }, index.h("wpp-typography-v4-7-0", { type: "s-body", part: "number" }, this.number)));
+    return (index.h(index.Host, { class: this.hostCssClasses(), role: "button", "aria-label": this.pageLabel(this.number), "aria-current": this.selected ? 'page' : undefined, onClick: this.handleClick, onBlur: this.onBlur, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp, tabIndex: 0, exportparts: "number" }, index.h("wpp-typography-v4-8-0", { type: "s-body", part: "number" }, this.number)));
   }
-  static get registryIs() { return "wpp-pagination-item-v4-7-0"; }
+  static get registryIs() { return "wpp-pagination-item-v4-8-0"; }
   get host() { return index.getElement(this); }
 };
 WppPaginationItem.style = wppPaginationItemCss;

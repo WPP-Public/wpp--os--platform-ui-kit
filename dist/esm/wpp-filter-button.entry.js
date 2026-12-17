@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host, g as getElement } from './index-a0877c3d.js';
-import { E as getAriaProps } from './utils-711e1d1b.js';
+import { E as getAriaProps } from './utils-83b264f3.js';
 import { F as FOCUS_TYPE } from './common-69c8ea89.js';
 import './consts-744c144f.js';
 
@@ -78,9 +78,9 @@ const WppFilterButton = class {
     this.validAriaProps = getAriaProps(this.ariaProps);
   }
   render() {
-    return (h(Host, { class: this.hostCssClasses(), exportparts: "button, icon, text, inner, counter", onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), autoFocus: this.autoFocus, disabled: this.disabled, name: this.name, type: "button", "data-testid": "wppFilterButton", ...this.validAriaProps, part: "button" }, h("wpp-icon-tune-v4-7-0", { class: "icon", part: "icon" }), h("span", { class: "text", part: "text" }, h("slot", { part: "inner" })), this.counter > 0 && (h("wpp-typography-v4-7-0", { class: "counter", type: "s-body", part: "counter" }, `(${this.counter})`)))));
+    return (h(Host, { class: this.hostCssClasses(), exportparts: "button, icon, text, inner, counter", onBlur: this.onBlur, onFocus: this.onFocus, onMouseDown: this.onMouseDown, onKeyDown: this.onKeyDown, onKeyUp: this.onKeyUp }, h("button", { ref: el => (this.buttonRef = el), class: this.buttonCssClasses(), autoFocus: this.autoFocus, disabled: this.disabled, name: this.name, type: "button", "data-testid": "wppFilterButton", ...this.validAriaProps, part: "button" }, h("wpp-icon-tune-v4-8-0", { class: "icon", part: "icon" }), h("span", { class: "text", part: "text" }, h("slot", { part: "inner" })), this.counter > 0 && (h("wpp-typography-v4-8-0", { class: "counter", type: "s-body", part: "counter" }, `(${this.counter})`)))));
   }
-  static get registryIs() { return "wpp-filter-button-v4-7-0"; }
+  static get registryIs() { return "wpp-filter-button-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "ariaProps": ["onUpdateAriaProps"]

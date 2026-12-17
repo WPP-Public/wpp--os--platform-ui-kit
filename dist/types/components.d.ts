@@ -44,7 +44,7 @@ import { RangeOf } from "./types/numberRange";
 import { CustomHandleType } from "./components/wpp-handle/types";
 import { SortDirection } from "./components/wpp-icon/components/arrows/table-sort/wpp-icon-table-sort-wrapper/wpp-icon-table-sort-wrapper";
 import { InlineEditChangeModeEventDetail, InlineEditConfirmDetail, InlineEditLocales, InlineEditMode } from "./components/wpp-inline-edit/types";
-import { InlineMessageLocalesType } from "./components/wpp-inline-message/types";
+import { InlineMessageLinkEventDetail, InlineMessageLocalesType } from "./components/wpp-inline-message/types";
 import { InputChangeEventDetail, InputLabelConfig, InputLocaleInterface, InputTypes, InputValue, MaskOptions, WppChangeExtraEventDetail } from "./components/wpp-input/types";
 import { Color, TypographyType } from "./components/wpp-typography/types";
 import { TooltipThemeTypes } from "./components/wpp-tooltip/types";
@@ -122,7 +122,7 @@ export { RangeOf } from "./types/numberRange";
 export { CustomHandleType } from "./components/wpp-handle/types";
 export { SortDirection } from "./components/wpp-icon/components/arrows/table-sort/wpp-icon-table-sort-wrapper/wpp-icon-table-sort-wrapper";
 export { InlineEditChangeModeEventDetail, InlineEditConfirmDetail, InlineEditLocales, InlineEditMode } from "./components/wpp-inline-edit/types";
-export { InlineMessageLocalesType } from "./components/wpp-inline-message/types";
+export { InlineMessageLinkEventDetail, InlineMessageLocalesType } from "./components/wpp-inline-message/types";
 export { InputChangeEventDetail, InputLabelConfig, InputLocaleInterface, InputTypes, InputValue, MaskOptions, WppChangeExtraEventDetail } from "./components/wpp-input/types";
 export { Color, TypographyType } from "./components/wpp-typography/types";
 export { TooltipThemeTypes } from "./components/wpp-tooltip/types";
@@ -718,9 +718,9 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Method that sets focus on the native button.
+          * Method that sets focus on the native button. The keyboard focus ring shows unless `focusVisible` is false, which suits focus moved in response to a pointer press.
          */
-        "setFocus": () => Promise<void>;
+        "setFocus": (options?: { focusVisible?: boolean; }) => Promise<void>;
         /**
           * Defines the button size. Setting this attribute changes the button height and padding.
          */
@@ -11715,7 +11715,11 @@ export namespace Components {
          */
         "message": string;
         /**
-          * Controls message truncation behavior. When set to a number, limits visible characters to that value. When set to 'auto' (default), truncates based on input width. In both cases, full message appears in tooltip when truncated.
+          * If the links in a `withMarkdown` message behave as an `a` tag. If the app uses `client side render`, leave as `false` and navigate on `wppClickLink`, and if the app uses `server side render`, change to `true`.
+         */
+        "nativeLink": boolean;
+        /**
+          * Controls message truncation behavior. When set to a number, limits visible characters to that value. When set to 'auto' (default), truncates based on input width. In both cases, full message appears in tooltip when truncated. Ignored for a `withMarkdown` message that contains a link: that message always wraps, because a link cannot be reached inside a tooltip or once it is cut off.
          */
         "showTooltipFrom": number | 'auto';
         /**
@@ -11734,6 +11738,10 @@ export namespace Components {
           * Defines the inline message style based on the available types.
          */
         "type": MessageTypes;
+        /**
+          * If `true`, `message` is read as markdown and three formats are rendered: `**bold**`, `*italic*` and `[link text](url)`. Anything else (inline code, images, HTML, bare URLs) is shown as written. Links only accept `http:`, `https:`, `mailto:` and relative URLs; any other link is shown as its text. A message that contains a link always wraps and is never cut short, whatever `showTooltipFrom` is. Use it for messages your app writes, not for text that comes from users.
+         */
+        "withMarkdown": boolean;
     }
     interface WppInput {
         /**
@@ -13608,7 +13616,7 @@ export namespace Components {
          */
         "labelConfig"?: SelectLabelConfig;
         /**
-          * Tooltip config for label, under the hood tooltip using tippy.js, all information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/`
+          * Tooltip config for label, under the hood tooltip using tippy.js, all information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/` The label info icon is keyboard-focusable by default; set `tabIndex: -1` to remove it from the tab order.
          */
         "labelTooltipConfig": DropdownConfig;
         /**
@@ -31403,6 +31411,10 @@ declare namespace LocalJSX {
          */
         "message"?: string;
         /**
+          * If the links in a `withMarkdown` message behave as an `a` tag. If the app uses `client side render`, leave as `false` and navigate on `wppClickLink`, and if the app uses `server side render`, change to `true`.
+         */
+        "nativeLink"?: boolean;
+        /**
           * Emitted when the action button is clicked. This event is emitted only for the inline-messages with size="l".
          */
         "onWppClickActionBtn"?: (event: WppInlineMessageCustomEvent<void>) => void;
@@ -31411,7 +31423,11 @@ declare namespace LocalJSX {
          */
         "onWppClickCloseBtn"?: (event: WppInlineMessageCustomEvent<void>) => void;
         /**
-          * Controls message truncation behavior. When set to a number, limits visible characters to that value. When set to 'auto' (default), truncates based on input width. In both cases, full message appears in tooltip when truncated.
+          * Emitted when a link in a `withMarkdown` message is clicked and `nativeLink` is `false`. Returns an object like { path: '/licences', label: 'View licences' }.
+         */
+        "onWppClickLink"?: (event: WppInlineMessageCustomEvent<InlineMessageLinkEventDetail>) => void;
+        /**
+          * Controls message truncation behavior. When set to a number, limits visible characters to that value. When set to 'auto' (default), truncates based on input width. In both cases, full message appears in tooltip when truncated. Ignored for a `withMarkdown` message that contains a link: that message always wraps, because a link cannot be reached inside a tooltip or once it is cut off.
          */
         "showTooltipFrom"?: number | 'auto';
         /**
@@ -31430,6 +31446,10 @@ declare namespace LocalJSX {
           * Defines the inline message style based on the available types.
          */
         "type"?: MessageTypes;
+        /**
+          * If `true`, `message` is read as markdown and three formats are rendered: `**bold**`, `*italic*` and `[link text](url)`. Anything else (inline code, images, HTML, bare URLs) is shown as written. Links only accept `http:`, `https:`, `mailto:` and relative URLs; any other link is shown as its text. A message that contains a link always wraps and is never cut short, whatever `showTooltipFrom` is. Use it for messages your app writes, not for text that comes from users.
+         */
+        "withMarkdown"?: boolean;
     }
     interface WppInput {
         /**
@@ -33452,7 +33472,7 @@ declare namespace LocalJSX {
          */
         "labelConfig"?: SelectLabelConfig;
         /**
-          * Tooltip config for label, under the hood tooltip using tippy.js, all information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/`
+          * Tooltip config for label, under the hood tooltip using tippy.js, all information about this library and available props you can see via this link `https://atomiks.github.io/tippyjs/v6/all-props/` The label info icon is keyboard-focusable by default; set `tabIndex: -1` to remove it from the tab order.
          */
         "labelTooltipConfig"?: DropdownConfig;
         /**

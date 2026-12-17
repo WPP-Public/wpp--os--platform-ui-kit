@@ -1,7 +1,7 @@
 import { r as registerInstance, h, c as createEvent, H as Host, g as getElement } from './index-a0877c3d.js';
 import { W as WppIcon } from './WppIcon-bb52ef53.js';
 import { F as FOCUS_TYPE } from './common-69c8ea89.js';
-import { g as getSlotEmptyStates, o as autoFocusElement, z as mergeLocales } from './utils-711e1d1b.js';
+import { g as getSlotEmptyStates, o as autoFocusElement, z as mergeLocales } from './utils-83b264f3.js';
 import { W as WrappedSlot } from './WrappedSlot-ed0f29d7.js';
 import './consts-744c144f.js';
 
@@ -23,7 +23,7 @@ const WppIconSearch = class {
   render() {
     return (h(WppIcon, { name: "wpp-icon-search", width: this.width, height: this.height, size: this.size, color: this.color }, h("path", { "fill-rule": "evenodd", "clip-rule": "evenodd", d: "M3.875 8.54167C3.875 5.96434 5.96434 3.875 8.54167 3.875C11.119 3.875 13.2083 5.96434 13.2083 8.54167C13.2083 9.82314 12.6918 10.984 11.8556 11.8273C11.8508 11.8319 11.846 11.8366 11.8413 11.8413C11.8365 11.846 11.8319 11.8508 11.8273 11.8556C10.9839 12.6918 9.82312 13.2083 8.54167 13.2083C5.96434 13.2083 3.875 11.119 3.875 8.54167ZM12.3396 13.4003C11.2927 14.2198 9.97424 14.7083 8.54167 14.7083C5.13591 14.7083 2.375 11.9474 2.375 8.54167C2.375 5.13591 5.13591 2.375 8.54167 2.375C11.9474 2.375 14.7083 5.13591 14.7083 8.54167C14.7083 9.97427 14.2198 11.2928 13.4003 12.3397L17.4052 16.3446C17.6981 16.6375 17.6981 17.1124 17.4052 17.4053C17.1124 17.6982 16.6375 17.6982 16.3446 17.4053L12.3396 13.4003Z", fill: "currentColor" })));
   }
-  static get registryIs() { return "wpp-icon-search-v4-7-0"; }
+  static get registryIs() { return "wpp-icon-search-v4-8-0"; }
 };
 WppIconSearch.style = wppIconCss;
 
@@ -8118,7 +8118,7 @@ const WppInput = class {
     this.renderInput = () => (h("input", { id: this.inputId, class: this.inputCssClasses(), name: this.name, type: this.getInputType(), value: this.renderedValue, required: this.required, disabled: this.disabled, onInput: this.onInput, onKeyPress: this.onKeyPress,
       // Listened for here rather than on the host: a Tab that lands on the label's info icon also bubbles to
       // the host, and would give the input its focus ring while the icon has focus.
-      onKeyUp: (event) => this.onKeyUp(event, 'input'), readOnly: this.readOnly, ref: inputRef => this.updateInputRef(inputRef), "aria-label": this.ariaProps.label, defaultValue: this.defaultValue, part: "input", title: "", placeholder: this.placeholder, autocomplete: getValidAutocomplete(this.autocomplete), "aria-disabled": this.disabled ? 'true' : 'false', "aria-required": this.required ? 'true' : undefined, "aria-labelledby": this.labelConfig?.text ? this.labelId : undefined, "aria-invalid": this.lengthValidationError || this.messageType === 'error' || this.ariaProps.invalid ? 'true' : undefined, "aria-describedby": this.getDescribedBy(), "aria-activedescendant": this.ariaProps.activedescendant ?? undefined,
+      onKeyUp: (event) => this.onKeyUp(event, 'input'), readOnly: this.readOnly, ref: inputRef => this.updateInputRef(inputRef), tabIndex: this.ariaProps.tabIndex, "aria-label": this.ariaProps.label, defaultValue: this.defaultValue, part: "input", title: "", placeholder: this.placeholder, autocomplete: getValidAutocomplete(this.autocomplete), "aria-disabled": this.disabled ? 'true' : 'false', "aria-required": this.required ? 'true' : undefined, "aria-labelledby": this.labelConfig?.text ? this.labelId : undefined, "aria-invalid": this.lengthValidationError || this.messageType === 'error' || this.ariaProps.invalid ? 'true' : undefined, "aria-describedby": this.getDescribedBy(), "aria-activedescendant": this.ariaProps.activedescendant ?? undefined,
       // Composite widgets (e.g. autocomplete) must place their combobox semantics on the native
       // input itself — attributes set on the wpp-input host never cross the shadow boundary, so
       // assistive tech would see a plain textbox. All default to undefined (no attribute).
@@ -8128,9 +8128,9 @@ const WppInput = class {
         return null;
       if (this.loading && !this.disabled) {
         // wpp-spinner only exposes itself when given `ariaProps.label`; a plain aria-label left it hidden.
-        return h("wpp-spinner-v4-7-0", { class: this.iconStartCssClasses(), slot: "left", ariaProps: { label: this._locales.loading } });
+        return h("wpp-spinner-v4-8-0", { class: this.iconStartCssClasses(), slot: "left", ariaProps: { label: this._locales.loading } });
       }
-      return h("wpp-icon-search-v4-7-0", { class: this.iconStartCssClasses(), part: "icon-search" });
+      return h("wpp-icon-search-v4-8-0", { class: this.iconStartCssClasses(), part: "icon-search" });
     };
     this.shouldRenderCrossIcon = false;
     this.hasActiveEllipses = false;
@@ -8288,7 +8288,7 @@ const WppInput = class {
       }, onMouseLeave: () => {
         this.isHovered = false;
         this.updateCrossIcon();
-      }, exportparts: "label, body, icon-search, input, icon-cross, message, icon-start, icon-start-wrapper, icon-end, icon-end-wrapper" }, this.labelConfig?.text && (h("wpp-label-v4-7-0", { class: "label", id: this.labelId, htmlFor: this.inputId, optional: !this.required, disabled: this.disabled, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, part: "label" })), h("div", { class: this.inputWithIconsCssClasses(), part: "body" }, h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), this.renderSearchIconOrSpinner(), h("wpp-tooltip-v4-7-0", { part: "anchor", text: this.renderedValue, class: "with-tooltip", anchorTabIndex: -1, config: {
+      }, exportparts: "label, body, icon-search, input, icon-cross, message, icon-start, icon-start-wrapper, icon-end, icon-end-wrapper" }, this.labelConfig?.text && (h("wpp-label-v4-8-0", { class: "label", id: this.labelId, htmlFor: this.inputId, optional: !this.required, disabled: this.disabled, config: this.labelConfig, tooltipConfig: this.labelTooltipConfig, part: "label" })), h("div", { class: this.inputWithIconsCssClasses(), part: "body" }, h(WrappedSlot, { wrapperClass: this.iconStartCssClasses(), name: "icon-start", onSlotchange: this.updateSlotData }), this.renderSearchIconOrSpinner(), h("wpp-tooltip-v4-8-0", { part: "anchor", text: this.renderedValue, class: "with-tooltip", anchorTabIndex: -1, config: {
         ...this.truncationTooltipConfig,
         onShow: (instance) => {
           if (!this.hasActiveEllipses || this.type === 'password')
@@ -8297,9 +8297,9 @@ const WppInput = class {
             return this.truncationTooltipConfig?.onShow(instance);
           }
         },
-      } }, this.renderInput()), this.shouldRenderCrossIcon && this.withCrossIcon && (h("wpp-icon-cross-v4-7-0", { class: this.iconEndCssClasses('native'), "aria-label": this._locales.clearInput, role: "button", "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: 0, part: "icon-cross", onMouseDown: event => event.preventDefault(), onClick: event => this.onClear(event), onKeyUp: (event) => this.onKeyUp(event, 'icon'), onKeyDown: (event) => this.onKeyDown(event, 'icon') })), h(WrappedSlot, { wrapperClass: this.iconEndCssClasses('slot'), name: "icon-end", onSlotchange: this.updateSlotData, tabIndex: this.hasIconEndSlot ? 0 : -1, "aria-label": this._locales.clearInput, role: "button" })), this.lengthValidationError && (h("wpp-inline-message-v4-7-0", { id: this.validationMessageId, message: this.lengthValidationError, type: 'error', showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message", onKeyUp: (event) => this.onKeyUp(event, 'inlineMessage') })), this.message && (h("wpp-inline-message-v4-7-0", { id: this.messageId, message: this.message, type: this.messageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message", onKeyUp: (event) => this.onKeyUp(event, 'inlineMessage') }))));
+      } }, this.renderInput()), this.shouldRenderCrossIcon && this.withCrossIcon && (h("wpp-icon-cross-v4-8-0", { class: this.iconEndCssClasses('native'), "aria-label": this._locales.clearInput, role: "button", "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: 0, part: "icon-cross", onMouseDown: event => event.preventDefault(), onClick: event => this.onClear(event), onKeyUp: (event) => this.onKeyUp(event, 'icon'), onKeyDown: (event) => this.onKeyDown(event, 'icon') })), h(WrappedSlot, { wrapperClass: this.iconEndCssClasses('slot'), name: "icon-end", onSlotchange: this.updateSlotData, tabIndex: this.hasIconEndSlot ? 0 : -1, "aria-label": this._locales.clearInput, role: "button" })), this.lengthValidationError && (h("wpp-inline-message-v4-8-0", { id: this.validationMessageId, message: this.lengthValidationError, type: 'error', showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message", onKeyUp: (event) => this.onKeyUp(event, 'inlineMessage') })), this.message && (h("wpp-inline-message-v4-8-0", { id: this.messageId, message: this.message, type: this.messageType, showTooltipFrom: this.maxMessageLength, tooltipConfig: this.tooltipConfig, part: "message", onKeyUp: (event) => this.onKeyUp(event, 'inlineMessage') }))));
   }
-  static get registryIs() { return "wpp-input-v4-7-0"; }
+  static get registryIs() { return "wpp-input-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "maskOptions": ["onUpdateMaskOptions"],

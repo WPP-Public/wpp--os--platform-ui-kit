@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-a0877c3d.js';
-import { l as getTagSelector, z as mergeLocales } from './utils-711e1d1b.js';
-import { g as getNavigableSteps, s as setStepTabIndexes } from './utils-8f4b6e64.js';
+import { l as getTagSelector, z as mergeLocales } from './utils-83b264f3.js';
+import { g as getNavigableSteps, s as setStepTabIndexes } from './utils-5b9864dc.js';
 import './consts-744c144f.js';
 
 const LOCALES_DEFAULTS = {
@@ -514,7 +514,7 @@ const WppStepper = class {
     const isHorizontalOrientation = this.orientation === 'horizontal';
     return (h(Host, { class: this.hostCssClasses(), role: "list", exportparts: "wrapper, inner, indicator" }, h("div", { class: this.stepperWrapperCssClasses(), part: "wrapper", role: "presentation" }, h("slot", { part: "inner" })), isHorizontalOrientation && this.stepAmount ? (h("div", { class: { 'step-indicator': true, hide: this.stepIndicator <= 0 }, part: "indicator" }, "+", this.stepIndicator || 1)) : null));
   }
-  static get registryIs() { return "wpp-stepper-v4-7-0"; }
+  static get registryIs() { return "wpp-stepper-v4-8-0"; }
   get host() { return getElement(this); }
   static get watchers() { return {
     "activeStep": ["watchActiveStep"],

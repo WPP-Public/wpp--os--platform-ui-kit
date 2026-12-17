@@ -13,7 +13,7 @@ describe('wpp-opacity-slider', () => {
   const setup = async (opacity) => {
     const page = await newSpecPage({
       components: [OpacitySlider],
-      template: () => h("wpp-opacity-slider-v4-7-0", { hexColor: "#FF0000", opacity: opacity, label: "Opacity" }),
+      template: () => h("wpp-opacity-slider-v4-8-0", { hexColor: "#FF0000", opacity: opacity, label: "Opacity" }),
     });
     const slider = page.root?.shadowRoot?.querySelector('[role="slider"]');
     const emitted = [];
